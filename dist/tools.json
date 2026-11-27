@@ -911,214 +911,38 @@
       {
         "version": "1.5",
         "date": "2026-09-28",
-        "text": "v1.5 - Bonjour ships with the driver, Wi-Fi iPhones found over Bonjour",
+        "text": "• 新增通过 Bonjour/mDNS 发现 Wi-Fi iPhone 的能力。\n• 新增 flc devices pair-host，支持 iOS 27+ 无线配对流程。\n• 统一便携包与源码包运行时，完善无线设备浏览说明。",
         "meta": "测试版 · Gitee Release"
       },
       {
         "version": "1.4",
         "date": "2026-09-26",
-        "text": "v1.4 - wireless folded into flc devices / 无线并入 flc devices",
+        "text": "• 将无线功能整合进 flc devices 命令组。\n• 加入结构化日志与坐标边界校验。\n• 精简便携包，只保留必要的 cryptexd DDI 组件。",
         "meta": "测试版 · Gitee Release"
       },
       {
         "version": "1.3",
         "date": "2026-09-26",
-        "text": "v1.3 - Wireless (Wi-Fi) iPhone support / 支持无线连接 iPhone",
+        "text": "• 新增 Wi-Fi iPhone 支持与 flc wifi 命令组。\n• set/ddi 命令新增 --wifi 与 --udid 参数。\n• 完善驱动卸载、配对重置及更新时自动清理旧配对。",
         "meta": "测试版 · Gitee Release"
       },
       {
         "version": "1.2",
         "date": "2026-09-26",
-        "text": "v1.2",
+        "text": "• 修复卸载流程与 PATH 清理。\n• 完善 Apple Mobile Device Service 检测。\n• 优化便携包运行体验。",
         "meta": "正式版 · Gitee Release"
       },
       {
         "version": "1.1",
         "date": "2026-09-25",
-        "text": "v1.1",
+        "text": "• 新增自定义保活间隔 --keep/-k。\n• 新增 flc make update 更新命令。",
         "meta": "测试版 · Gitee Release"
       },
       {
         "version": "1.0",
         "date": "2026-09-23",
-        "text": "v1.0 - First release of Fake Location CLI (flc)",
+        "text": "• 首次发布便携式 Windows iPhone GPS 模拟工具。\n• 内置 Python、pymobiledevice3、Apple USB 驱动与 DDI。\n• 添加 GPL-3.0 许可证。",
         "meta": "测试版 · Gitee Release"
-      }
-    ]
-  },
-  {
-    "id": "miwifi-tools",
-    "name": "MiWiFi 工具集",
-    "shortName": "MiWiFi Tools",
-    "category": "路由器工具",
-    "tagline": "小米路由器 SSH、Alist 与开机自启脚本",
-    "description": "面向小米路由器的轻量 Shell 工具集，包含自动运行入口、开启 SSH 和启动 Alist 等脚本，适合在可写 /data 的设备上集中管理开机任务。",
-    "version": "2025.03",
-    "updated": "2025-03-23",
-    "platforms": [
-      "Linux",
-      "Shell"
-    ],
-    "accent": "#f97316",
-    "iconURL": "/assets/icons/miwifi.svg",
-    "developerName": "DavidDengHui",
-    "page": "software.html?id=miwifi-tools",
-    "downloads": [
-      {
-        "label": "源码压缩包",
-        "detail": "Gitee master 分支",
-        "file": "https://gitee.com/DavidDengHui/miwifi/repository/archive/master.zip",
-        "size": "ZIP"
-      }
-    ],
-    "features": [
-      {
-        "title": "开机自启",
-        "text": "通过 /data/auto_run 统一管理启动脚本。"
-      },
-      {
-        "title": "SSH 管理",
-        "text": "提供开启 SSH 的便捷脚本。"
-      },
-      {
-        "title": "Alist 集成",
-        "text": "包含 Alist 启动脚本与 ARM 程序包。"
-      }
-    ],
-    "steps": [
-      "下载源码并上传到路由器可写目录。",
-      "将脚本放入 /data/auto_run 并赋予执行权限。",
-      "重启路由器或手动运行 auto_run.sh 验证。"
-    ],
-    "requirements": [
-      "支持 root 或可写 /data 的小米路由器",
-      "BusyBox 或兼容 Shell 环境",
-      "使用前请备份设备配置"
-    ],
-    "changelog": [
-      {
-        "version": "2025.03",
-        "date": "2025-03-23",
-        "text": "整理自动运行、SSH 与 Alist 脚本。",
-        "meta": "Gitee master"
-      }
-    ]
-  },
-  {
-    "id": "palera1n-cn",
-    "name": "palera1n_cn",
-    "shortName": "palera1n_cn",
-    "category": "iOS 越狱",
-    "tagline": "iOS 15–16 无根越狱工具中文版",
-    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备，附带 Linux 与 macOS 二进制、引导组件和 rootless 资源，方便在兼容设备上使用。",
-    "version": "2023.02",
-    "updated": "2023-02-10",
-    "platforms": [
-      "Linux",
-      "macOS"
-    ],
-    "accent": "#7c3aed",
-    "iconURL": "/assets/icons/palera1n.svg",
-    "developerName": "DavidDengHui",
-    "page": "software.html?id=palera1n-cn",
-    "downloads": [
-      {
-        "label": "完整源码包",
-        "detail": "含 binaries 与 rootless 资源",
-        "file": "https://gitee.com/DavidDengHui/palera1n_cn/repository/archive/master.zip",
-        "size": "ZIP"
-      }
-    ],
-    "features": [
-      {
-        "title": "无根越狱",
-        "text": "基于 palera1n 的 rootless 方案。"
-      },
-      {
-        "title": "广泛兼容",
-        "text": "支持 A9–A11 与 iOS 15–16。"
-      },
-      {
-        "title": "跨平台",
-        "text": "附带 Linux 与 macOS 运行组件。"
-      }
-    ],
-    "steps": [
-      "下载完整源码包并解压。",
-      "按照 README 准备系统依赖与设备连接。",
-      "运行 palera1n.sh 并按照终端提示完成越狱。"
-    ],
-    "requirements": [
-      "A9–A11 设备",
-      "iOS 15–16",
-      "Linux 或 macOS",
-      "USB 数据线与必要依赖"
-    ],
-    "changelog": [
-      {
-        "version": "2023.02",
-        "date": "2023-02-10",
-        "text": "整理 palera1n 中文版二进制与 rootless 资源。",
-        "meta": "Gitee master"
-      }
-    ]
-  },
-  {
-    "id": "git-sync",
-    "name": "git_sync",
-    "shortName": "git_sync",
-    "category": "效率工具",
-    "tagline": "轻量 Git 仓库同步 Shell 脚本",
-    "description": "用于同步代码仓库的简单 Shell 脚本，适合在服务器或本地环境中定期拉取、推送多个仓库，并可结合 cron 实现自动同步。",
-    "version": "2022.04",
-    "updated": "2022-04-10",
-    "platforms": [
-      "Linux",
-      "macOS",
-      "Shell"
-    ],
-    "accent": "#059669",
-    "iconURL": "/assets/icons/git-sync.svg",
-    "developerName": "DavidDengHui",
-    "page": "software.html?id=git-sync",
-    "downloads": [
-      {
-        "label": "源码压缩包",
-        "detail": "Gitee master 分支",
-        "file": "https://gitee.com/DavidDengHui/git_sync/repository/archive/master.zip",
-        "size": "ZIP"
-      }
-    ],
-    "features": [
-      {
-        "title": "多仓库同步",
-        "text": "集中管理多个 Git 仓库的同步任务。"
-      },
-      {
-        "title": "简单配置",
-        "text": "修改仓库地址与分支即可使用。"
-      },
-      {
-        "title": "定时运行",
-        "text": "可配合 cron 或 systemd 定时执行。"
-      }
-    ],
-    "steps": [
-      "下载 git_sync.sh 并查看脚本内容。",
-      "修改仓库地址、分支与同步目录。",
-      "手动运行验证后加入定时任务。"
-    ],
-    "requirements": [
-      "已安装 Git",
-      "Bash 或兼容 Shell",
-      "具备对应仓库的读取或推送权限"
-    ],
-    "changelog": [
-      {
-        "version": "2022.04",
-        "date": "2022-04-10",
-        "text": "发布轻量 Git 仓库同步脚本。",
-        "meta": "Gitee master"
       }
     ]
   },
@@ -1272,10 +1096,270 @@
     ],
     "changelog": [
       {
-        "version": "2024.03",
+        "version": "2024",
         "date": "2024-03-03",
-        "text": "整理全部 Shell 脚本。",
-        "meta": "Gitee master"
+        "text": "• 增加 .gitignore 与脚本参数化执行方式。\n• 支持 GitHub/Gitee 镜像选择。\n• 修复生成脚本执行错误并补充退出提示。",
+        "meta": "9 commits · Gitee"
+      },
+      {
+        "version": "2023",
+        "date": "2023-12-03",
+        "text": "• 初始化并完善 get_sysinfo.sh。\n• 修复内存、Swap、CPU 核心数、帮助提示与脚本头信息。",
+        "meta": "7 commits · Gitee"
+      },
+      {
+        "version": "2022",
+        "date": "2022-05-29",
+        "text": "• 新增系统信息脚本、中文翻译、磁盘与虚拟化架构检测。\n• 增加权限判断并修复磁盘空间获取。\n• 更新 bench.sh、speedtest-cli 与 Gitee 同步地址。",
+        "meta": "20 commits · Gitee"
+      },
+      {
+        "version": "2021",
+        "date": "2021-11-20",
+        "text": "• 增加 AlmaLinux、Rocky Linux 与 CentOS RPM 构建环境。\n• 更新 WireGuard、BBR、V2Ray 构建脚本与 Dockerfile。",
+        "meta": "24 commits · Gitee"
+      },
+      {
+        "version": "2020",
+        "date": "2020-12-31",
+        "text": "• 增加 Xray、Trojan-Go、V2Ray、Brook、Caddy 等 Docker 镜像。\n• 支持多架构构建并移除 MTProxy。\n• 完善 WireGuard、L2TP/IPsec、备份上传与问题修复。",
+        "meta": "84 commits · Gitee"
+      },
+      {
+        "version": "2019",
+        "date": "2019-12-31",
+        "text": "• 新增并持续完善 wireguard.sh。\n• 增加 V2Ray 与 Brook Docker 镜像。\n• 更新 bench.sh、ELRepo 与 L2TP 控制脚本。",
+        "meta": "58 commits · Gitee"
+      },
+      {
+        "version": "2018",
+        "date": "2018-12-25",
+        "text": "• 新增 KMS 一键脚本与 KMS Docker 镜像。\n• 增加基于 Alpine 的 L2TP/IPsec Docker 镜像。\n• 修复 BBR 内核、FTP 端口占用与脚本编译问题。",
+        "meta": "50 commits · Gitee"
+      },
+      {
+        "version": "2017",
+        "date": "2017-10-28",
+        "text": "• 持续更新 L2TP、PPTP、IPsec 依赖与版本。\n• 修复磁盘空间、内核版本、ELRepo 与 xl2tpd 问题。",
+        "meta": "30 commits · Gitee"
+      },
+      {
+        "version": "2016",
+        "date": "2016-12-29",
+        "text": "• 新增 bbr.sh 与 FTP 上传脚本。\n• 增加备份自动传输、磁盘/IO/系统信息展示。\n• 重写 L2TP 自动安装脚本并修复多项兼容性问题。",
+        "meta": "91 commits · Gitee"
+      },
+      {
+        "version": "2015",
+        "date": "2015-12-27",
+        "text": "• 初始化 bench、unixbench 与系统信息脚本。\n• 增加 IPv6 检测、内存/Swap/磁盘信息与显示优化。",
+        "meta": "31 commits · Gitee"
+      }
+    ]
+  },
+  {
+    "id": "miwifi-tools",
+    "name": "MiWiFi 工具集",
+    "shortName": "MiWiFi Tools",
+    "category": "路由器工具",
+    "tagline": "小米路由器 SSH、Alist 与开机自启脚本",
+    "description": "面向小米路由器的轻量 Shell 工具集，包含自动运行入口、开启 SSH 和启动 Alist 等脚本，适合在可写 /data 的设备上集中管理开机任务。",
+    "version": "2025.03",
+    "updated": "2025-03-23",
+    "platforms": [
+      "Linux",
+      "Shell"
+    ],
+    "accent": "#f97316",
+    "iconURL": "/assets/icons/miwifi.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=miwifi-tools",
+    "downloads": [
+      {
+        "label": "源码压缩包",
+        "detail": "Gitee master 分支",
+        "file": "https://gitee.com/DavidDengHui/miwifi/repository/archive/master.zip",
+        "size": "ZIP"
+      }
+    ],
+    "features": [
+      {
+        "title": "开机自启",
+        "text": "通过 /data/auto_run 统一管理启动脚本。"
+      },
+      {
+        "title": "SSH 管理",
+        "text": "提供开启 SSH 的便捷脚本。"
+      },
+      {
+        "title": "Alist 集成",
+        "text": "包含 Alist 启动脚本与 ARM 程序包。"
+      }
+    ],
+    "steps": [
+      "下载源码并上传到路由器可写目录。",
+      "将脚本放入 /data/auto_run 并赋予执行权限。",
+      "重启路由器或手动运行 auto_run.sh 验证。"
+    ],
+    "requirements": [
+      "支持 root 或可写 /data 的小米路由器",
+      "BusyBox 或兼容 Shell 环境",
+      "使用前请备份设备配置"
+    ],
+    "changelog": [
+      {
+        "version": "2025.03.23",
+        "date": "2025-03-23",
+        "text": "• 更新 Alist 程序包。\n• 调整 Alist 启动与升级脚本。",
+        "meta": "2 commits · Gitee"
+      },
+      {
+        "version": "2025.03.09",
+        "date": "2025-03-09",
+        "text": "• 新增 20_start_alist.sh。\n• 多次完善 Alist 启动脚本。",
+        "meta": "3 commits · Gitee"
+      },
+      {
+        "version": "2025.03.06",
+        "date": "2025-03-06",
+        "text": "• 新增 auto_run.sh 开机自动运行入口。\n• 新增 10_open_ssh.sh SSH 开启脚本。\n• 更新中文 README 并移除旧英文说明。",
+        "meta": "8 commits · Gitee"
+      }
+    ]
+  },
+  {
+    "id": "palera1n-cn",
+    "name": "palera1n_cn",
+    "shortName": "palera1n_cn",
+    "category": "iOS 越狱",
+    "tagline": "iOS 15–16 无根越狱工具中文版",
+    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备，附带 Linux 与 macOS 二进制、引导组件和 rootless 资源，方便在兼容设备上使用。",
+    "version": "2023.02",
+    "updated": "2023-02-10",
+    "platforms": [
+      "Linux",
+      "macOS"
+    ],
+    "accent": "#7c3aed",
+    "iconURL": "/assets/icons/palera1n.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=palera1n-cn",
+    "downloads": [
+      {
+        "label": "完整源码包",
+        "detail": "含 binaries 与 rootless 资源",
+        "file": "https://gitee.com/DavidDengHui/palera1n_cn/repository/archive/master.zip",
+        "size": "ZIP"
+      }
+    ],
+    "features": [
+      {
+        "title": "无根越狱",
+        "text": "基于 palera1n 的 rootless 方案。"
+      },
+      {
+        "title": "广泛兼容",
+        "text": "支持 A9–A11 与 iOS 15–16。"
+      },
+      {
+        "title": "跨平台",
+        "text": "附带 Linux 与 macOS 运行组件。"
+      }
+    ],
+    "steps": [
+      "下载完整源码包并解压。",
+      "按照 README 准备系统依赖与设备连接。",
+      "运行 palera1n.sh 并按照终端提示完成越狱。"
+    ],
+    "requirements": [
+      "A9–A11 设备",
+      "iOS 15–16",
+      "Linux 或 macOS",
+      "USB 数据线与必要依赖"
+    ],
+    "changelog": [
+      {
+        "version": "2.0.0",
+        "date": "2023-02-10",
+        "text": "• 构建并发布 v2.0.0。\n• 更新 palera1n  binaries 与 rootless 资源。",
+        "meta": "1 commit · Gitee"
+      },
+      {
+        "version": "2.0.0-clean",
+        "date": "2023-02-10",
+        "text": "• 删除日志与无用文件。\n• 清理仓库结构，保留运行所需组件。",
+        "meta": "2 commits · Gitee"
+      }
+    ]
+  },
+  {
+    "id": "git-sync",
+    "name": "git_sync",
+    "shortName": "git_sync",
+    "category": "效率工具",
+    "tagline": "轻量 Git 仓库同步 Shell 脚本",
+    "description": "用于同步代码仓库的简单 Shell 脚本，适合在服务器或本地环境中定期拉取、推送多个仓库，并可结合 cron 实现自动同步。",
+    "version": "2022.04",
+    "updated": "2022-04-10",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Shell"
+    ],
+    "accent": "#059669",
+    "iconURL": "/assets/icons/git-sync.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=git-sync",
+    "downloads": [
+      {
+        "label": "源码压缩包",
+        "detail": "Gitee master 分支",
+        "file": "https://gitee.com/DavidDengHui/git_sync/repository/archive/master.zip",
+        "size": "ZIP"
+      }
+    ],
+    "features": [
+      {
+        "title": "多仓库同步",
+        "text": "集中管理多个 Git 仓库的同步任务。"
+      },
+      {
+        "title": "简单配置",
+        "text": "修改仓库地址与分支即可使用。"
+      },
+      {
+        "title": "定时运行",
+        "text": "可配合 cron 或 systemd 定时执行。"
+      }
+    ],
+    "steps": [
+      "下载 git_sync.sh 并查看脚本内容。",
+      "修改仓库地址、分支与同步目录。",
+      "手动运行验证后加入定时任务。"
+    ],
+    "requirements": [
+      "已安装 Git",
+      "Bash 或兼容 Shell",
+      "具备对应仓库的读取或推送权限"
+    ],
+    "changelog": [
+      {
+        "version": "2022.04",
+        "date": "2022-04-10",
+        "text": "• 完成最后的仓库文件同步调整。",
+        "meta": "1 commit · Gitee"
+      },
+      {
+        "version": "2022.02",
+        "date": "2022-02-08",
+        "text": "• 修正 Gitee 仓库同步地址。\n• 优化上传流程。\n• 支持推送时同步到 Gitee。",
+        "meta": "3 commits · Gitee"
+      },
+      {
+        "version": "2018.02",
+        "date": "2018-02-11",
+        "text": "• 修复仓库同步相关 BUG。\n• 完善基础同步逻辑。",
+        "meta": "2 commits · Gitee"
       }
     ]
   }
