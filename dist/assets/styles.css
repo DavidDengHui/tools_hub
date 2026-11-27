@@ -189,7 +189,11 @@ svg { display: block; width: 1.25em; height: 1.25em; }
 .content-section h2 { margin: 0 0 18px; font-size: 25px; letter-spacing: -0.03em; }
 .altstore-source-card { padding: 32px 36px; border: 1px solid var(--site-border); border-radius: 20px; background: linear-gradient(135deg, var(--accent-soft), var(--site-surface)); }
 .altstore-source-card > * { width: 100%; max-width: 760px; margin-left: auto; margin-right: auto; }
+.source-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
 .source-link { display: inline-flex; align-items: center; gap: 6px; color: var(--site-accent); font-size: 13px; font-weight: 750; }
+.source-copy { min-height: 34px; padding: 0 12px; border: 1px solid var(--site-border); border-radius: 999px; background: var(--site-surface); color: var(--site-fg); font-size: 12px; font-weight: 750; cursor: pointer; box-shadow: var(--shadow-sm); transition: border-color calc(180ms * var(--site-motion, 1)) ease, color calc(180ms * var(--site-motion, 1)) ease; }
+.source-copy:hover { border-color: var(--site-accent); color: var(--site-accent); }
+.source-copy.copied { border-color: #12b76a; color: #12b76a; }
 .source-description { max-width: 72ch; margin: 12px auto 0; color: var(--site-muted); font-size: 14px; line-height: 1.75; }
 .source-news { display: grid; gap: 10px; }
 .source-news-item { padding: 14px 16px; border: 1px solid var(--site-border); border-radius: 13px; background: var(--site-surface); }

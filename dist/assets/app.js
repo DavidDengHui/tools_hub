@@ -319,6 +319,49 @@
     });
   }
 
+  function setupSubscriptionCopy() {
+    document.querySelectorAll(".source-copy").forEach(function (button) {
+      button.addEventListener("click", async function () {
+        const path = button.dataset.subscriptionPath;
+        if (!path) return;
+        const url = new URL(path, window.location.origin).href;
+        try {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(url);
+              copied = true;
+            } catch (_error) {
+              copied = false;
+            }
+          }
+          if (!copied) {
+            const textarea = document.createElement("textarea");
+            textarea.value = url;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            copied = document.execCommand("copy");
+            textarea.remove();
+          }
+          if (copied) {
+            button.textContent = "已复制";
+            button.classList.add("copied");
+          } else {
+            button.textContent = "复制失败";
+          }
+        } catch (_error) {
+          button.textContent = "复制失败";
+        }
+        window.setTimeout(function () {
+          button.textContent = "复制订阅链接";
+          button.classList.remove("copied");
+        }, 1800);
+      });
+    });
+  }
+
   function changelogTimeline(entries) {
     if (!Array.isArray(entries) || !entries.length) return "";
     return '<div class="changelog-timeline">' + entries.map(function (entry) {
@@ -353,7 +396,10 @@
         '<div class="eyebrow">AltStore 软件源</div>' +
         "<h2>" + escapeHtml(item.sourceName) + "</h2>" +
         (item.sourceDescription ? '<div class="source-description description-content">' + formatDescription(item.sourceDescription) + "</div>" : "") +
-        (item.sourceWebsite ? '<a class="source-link" href="' + safeUrl(item.sourceWebsite) + '" target="_blank" rel="noopener noreferrer">访问软件源网站 ↗</a>' : "") +
+        (item.sourceWebsite || item.id ? '<div class="source-actions">' +
+          (item.sourceWebsite ? '<a class="source-link" href="' + safeUrl(item.sourceWebsite) + '" target="_blank" rel="noopener noreferrer">访问软件源网站 ↗</a>' : "") +
+          '<button class="source-copy" type="button" data-subscription-path="/functions/v1/app/altstore/' + encodeURIComponent(item.id) + '.json">复制订阅链接</button>' +
+        "</div>" : "") +
         '<div class="source-facts">' +
           (item.developerName ? "<div><span>开发者</span><strong>" + escapeHtml(item.developerName) + "</strong></div>" : "") +
           (item.minOSVersion ? "<div><span>最低系统</span><strong>" + escapeHtml(item.minOSVersion) + "</strong></div>" : "") +
@@ -415,6 +461,7 @@
             "</aside>") +
         "</div>";
       setupAltstoreVersionPicker(item);
+      setupSubscriptionCopy();
     } catch (error) {
       root.innerHTML = '<div class="empty-state"><h1>详情加载失败</h1><p>' + escapeHtml(error.message) + "</p></div>";
     }
