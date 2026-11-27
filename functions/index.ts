@@ -49,15 +49,21 @@ function extractSourceUrl(body) {
 }
 
 async function fetchSourcePayload(url) {
-  const response = await fetch(url, {
-    cache: "no-store",
-    headers: { accept: "application/json" },
-    signal: AbortSignal.timeout(15000)
-  });
-  if (!response.ok) throw new Error("source_unavailable");
-  const text = await response.text();
-  if (text.length > 2_000_000) throw new Error("source_too_large");
-  return JSON.parse(text);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(url, {
+      cache: "no-store",
+      headers: { accept: "application/json" },
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error("source_unavailable");
+    const text = await response.text();
+    if (text.length > 2_000_000) throw new Error("source_too_large");
+    return JSON.parse(text);
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 function normalizeAltStore(source) {
@@ -144,7 +150,8 @@ async function fetchTools() {
       if (!sourceUrl) continue;
       try {
         payload = await fetchSourcePayload(sourceUrl);
-      } catch (_error) {
+      } catch (error) {
+        console.error("source_fetch_failed", sourceUrl, String(error));
         continue;
       }
     }
