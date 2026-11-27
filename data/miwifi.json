@@ -1,0 +1,72 @@
+[
+  {
+    "id": "miwifi-tools",
+    "name": "MiWiFi 工具集",
+    "shortName": "MiWiFi Tools",
+    "category": "路由器工具",
+    "tagline": "小米路由器 SSH、Alist 与开机自启脚本",
+    "description": "面向小米路由器的轻量 Shell 工具集，包含自动运行入口、开启 SSH 和启动 Alist 等脚本，适合在可写 /data 的设备上集中管理开机任务。",
+    "version": "2025.03",
+    "updated": "2025-03-23",
+    "platforms": [
+      "Linux",
+      "Shell"
+    ],
+    "accent": "#f97316",
+    "iconURL": "/assets/icons/miwifi.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=miwifi-tools",
+    "downloads": [
+      {
+        "label": "源码压缩包",
+        "detail": "Gitee master 分支",
+        "file": "https://gitee.com/DavidDengHui/miwifi/repository/archive/master.zip",
+        "size": "ZIP"
+      }
+    ],
+    "features": [
+      {
+        "title": "开机自启",
+        "text": "通过 /data/auto_run 统一管理启动脚本。"
+      },
+      {
+        "title": "SSH 管理",
+        "text": "提供开启 SSH 的便捷脚本。"
+      },
+      {
+        "title": "Alist 集成",
+        "text": "包含 Alist 启动脚本与 ARM 程序包。"
+      }
+    ],
+    "steps": [
+      "下载源码并上传到路由器可写目录。",
+      "将脚本放入 /data/auto_run 并赋予执行权限。",
+      "重启路由器或手动运行 auto_run.sh 验证。"
+    ],
+    "requirements": [
+      "支持 root 或可写 /data 的小米路由器",
+      "BusyBox 或兼容 Shell 环境",
+      "使用前请备份设备配置"
+    ],
+    "changelog": [
+      {
+        "version": "2025.03.23",
+        "date": "2025-03-23",
+        "text": "• 更新 Alist 程序包。\n• 调整 Alist 启动与升级脚本。",
+        "meta": "2 commits · Gitee"
+      },
+      {
+        "version": "2025.03.09",
+        "date": "2025-03-09",
+        "text": "• 新增 20_start_alist.sh。\n• 多次完善 Alist 启动脚本。",
+        "meta": "3 commits · Gitee"
+      },
+      {
+        "version": "2025.03.06",
+        "date": "2025-03-06",
+        "text": "• 新增 auto_run.sh 开机自动运行入口。\n• 新增 10_open_ssh.sh SSH 开启脚本。\n• 更新中文 README 并移除旧英文说明。",
+        "meta": "8 commits · Gitee"
+      }
+    ]
+  }
+]

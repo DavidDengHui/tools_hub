@@ -1,0 +1,73 @@
+[
+  {
+    "id": "git-sync",
+    "name": "git_sync",
+    "shortName": "git_sync",
+    "category": "效率工具",
+    "tagline": "轻量 Git 仓库同步 Shell 脚本",
+    "description": "用于同步代码仓库的简单 Shell 脚本，适合在服务器或本地环境中定期拉取、推送多个仓库，并可结合 cron 实现自动同步。",
+    "version": "2022.04",
+    "updated": "2022-04-10",
+    "platforms": [
+      "Linux",
+      "macOS",
+      "Shell"
+    ],
+    "accent": "#059669",
+    "iconURL": "/assets/icons/git-sync.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=git-sync",
+    "downloads": [
+      {
+        "label": "源码压缩包",
+        "detail": "Gitee master 分支",
+        "file": "https://gitee.com/DavidDengHui/git_sync/repository/archive/master.zip",
+        "size": "ZIP"
+      }
+    ],
+    "features": [
+      {
+        "title": "多仓库同步",
+        "text": "集中管理多个 Git 仓库的同步任务。"
+      },
+      {
+        "title": "简单配置",
+        "text": "修改仓库地址与分支即可使用。"
+      },
+      {
+        "title": "定时运行",
+        "text": "可配合 cron 或 systemd 定时执行。"
+      }
+    ],
+    "steps": [
+      "下载 git_sync.sh 并查看脚本内容。",
+      "修改仓库地址、分支与同步目录。",
+      "手动运行验证后加入定时任务。"
+    ],
+    "requirements": [
+      "已安装 Git",
+      "Bash 或兼容 Shell",
+      "具备对应仓库的读取或推送权限"
+    ],
+    "changelog": [
+      {
+        "version": "2022.04",
+        "date": "2022-04-10",
+        "text": "• 完成最后的仓库文件同步调整。",
+        "meta": "1 commit · Gitee"
+      },
+      {
+        "version": "2022.02",
+        "date": "2022-02-08",
+        "text": "• 修正 Gitee 仓库同步地址。\n• 优化上传流程。\n• 支持推送时同步到 Gitee。",
+        "meta": "3 commits · Gitee"
+      },
+      {
+        "version": "2018.02",
+        "date": "2018-02-11",
+        "text": "• 修复仓库同步相关 BUG。\n• 完善基础同步逻辑。",
+        "meta": "2 commits · Gitee"
+      }
+    ]
+  }
+]

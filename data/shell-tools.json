@@ -149,10 +149,64 @@
     ],
     "changelog": [
       {
-        "version": "2024.03",
+        "version": "2024",
         "date": "2024-03-03",
-        "text": "整理全部 Shell 脚本。",
-        "meta": "Gitee master"
+        "text": "• 增加 .gitignore 与脚本参数化执行方式。\n• 支持 GitHub/Gitee 镜像选择。\n• 修复生成脚本执行错误并补充退出提示。",
+        "meta": "9 commits · Gitee"
+      },
+      {
+        "version": "2023",
+        "date": "2023-12-03",
+        "text": "• 初始化并完善 get_sysinfo.sh。\n• 修复内存、Swap、CPU 核心数、帮助提示与脚本头信息。",
+        "meta": "7 commits · Gitee"
+      },
+      {
+        "version": "2022",
+        "date": "2022-05-29",
+        "text": "• 新增系统信息脚本、中文翻译、磁盘与虚拟化架构检测。\n• 增加权限判断并修复磁盘空间获取。\n• 更新 bench.sh、speedtest-cli 与 Gitee 同步地址。",
+        "meta": "20 commits · Gitee"
+      },
+      {
+        "version": "2021",
+        "date": "2021-11-20",
+        "text": "• 增加 AlmaLinux、Rocky Linux 与 CentOS RPM 构建环境。\n• 更新 WireGuard、BBR、V2Ray 构建脚本与 Dockerfile。",
+        "meta": "24 commits · Gitee"
+      },
+      {
+        "version": "2020",
+        "date": "2020-12-31",
+        "text": "• 增加 Xray、Trojan-Go、V2Ray、Brook、Caddy 等 Docker 镜像。\n• 支持多架构构建并移除 MTProxy。\n• 完善 WireGuard、L2TP/IPsec、备份上传与问题修复。",
+        "meta": "84 commits · Gitee"
+      },
+      {
+        "version": "2019",
+        "date": "2019-12-31",
+        "text": "• 新增并持续完善 wireguard.sh。\n• 增加 V2Ray 与 Brook Docker 镜像。\n• 更新 bench.sh、ELRepo 与 L2TP 控制脚本。",
+        "meta": "58 commits · Gitee"
+      },
+      {
+        "version": "2018",
+        "date": "2018-12-25",
+        "text": "• 新增 KMS 一键脚本与 KMS Docker 镜像。\n• 增加基于 Alpine 的 L2TP/IPsec Docker 镜像。\n• 修复 BBR 内核、FTP 端口占用与脚本编译问题。",
+        "meta": "50 commits · Gitee"
+      },
+      {
+        "version": "2017",
+        "date": "2017-10-28",
+        "text": "• 持续更新 L2TP、PPTP、IPsec 依赖与版本。\n• 修复磁盘空间、内核版本、ELRepo 与 xl2tpd 问题。",
+        "meta": "30 commits · Gitee"
+      },
+      {
+        "version": "2016",
+        "date": "2016-12-29",
+        "text": "• 新增 bbr.sh 与 FTP 上传脚本。\n• 增加备份自动传输、磁盘/IO/系统信息展示。\n• 重写 L2TP 自动安装脚本并修复多项兼容性问题。",
+        "meta": "91 commits · Gitee"
+      },
+      {
+        "version": "2015",
+        "date": "2015-12-27",
+        "text": "• 初始化 bench、unixbench 与系统信息脚本。\n• 增加 IPv6 检测、内存/Swap/磁盘信息与显示优化。",
+        "meta": "31 commits · Gitee"
       }
     ]
   }

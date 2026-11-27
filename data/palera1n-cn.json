@@ -1,0 +1,67 @@
+[
+  {
+    "id": "palera1n-cn",
+    "name": "palera1n_cn",
+    "shortName": "palera1n_cn",
+    "category": "iOS 越狱",
+    "tagline": "iOS 15–16 无根越狱工具中文版",
+    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备，附带 Linux 与 macOS 二进制、引导组件和 rootless 资源，方便在兼容设备上使用。",
+    "version": "2023.02",
+    "updated": "2023-02-10",
+    "platforms": [
+      "Linux",
+      "macOS"
+    ],
+    "accent": "#7c3aed",
+    "iconURL": "/assets/icons/palera1n.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=palera1n-cn",
+    "downloads": [
+      {
+        "label": "完整源码包",
+        "detail": "含 binaries 与 rootless 资源",
+        "file": "https://gitee.com/DavidDengHui/palera1n_cn/repository/archive/master.zip",
+        "size": "ZIP"
+      }
+    ],
+    "features": [
+      {
+        "title": "无根越狱",
+        "text": "基于 palera1n 的 rootless 方案。"
+      },
+      {
+        "title": "广泛兼容",
+        "text": "支持 A9–A11 与 iOS 15–16。"
+      },
+      {
+        "title": "跨平台",
+        "text": "附带 Linux 与 macOS 运行组件。"
+      }
+    ],
+    "steps": [
+      "下载完整源码包并解压。",
+      "按照 README 准备系统依赖与设备连接。",
+      "运行 palera1n.sh 并按照终端提示完成越狱。"
+    ],
+    "requirements": [
+      "A9–A11 设备",
+      "iOS 15–16",
+      "Linux 或 macOS",
+      "USB 数据线与必要依赖"
+    ],
+    "changelog": [
+      {
+        "version": "2.0.0",
+        "date": "2023-02-10",
+        "text": "• 构建并发布 v2.0.0。\n• 更新 palera1n  binaries 与 rootless 资源。",
+        "meta": "1 commit · Gitee"
+      },
+      {
+        "version": "2.0.0-clean",
+        "date": "2023-02-10",
+        "text": "• 删除日志与无用文件。\n• 清理仓库结构，保留运行所需组件。",
+        "meta": "2 commits · Gitee"
+      }
+    ]
+  }
+]
