@@ -4,15 +4,20 @@
 
 - 在线站点：https://thub-sajbma2ryjz.qoder.zone
 - Gitee：https://gitee.com/DavidDengHui/tools_hub
-- GitHub：https://github.com/DavidDengHui
+- GitHub：https://github.com/DavidDengHui/tools_hub
+- 标语：小工具，解决大问题！
 
 ## 功能
 
 - 首页直接展示全部工具，每页最多 6 个，超出自动分页。
-- 工具列表由网站根目录的 `dist/tools.json` 控制。
+- **运行时直接读取 Gitee `TOOLS_LIST` Issue 评论区**，不需要本地修改或重新编译页面。
+- 同时识别两种评论格式：
+  1. 本站工具数组 JSON；
+  2. 完整 AltStore 软件源 JSON，自动展示其中每个 App、图标、开发者、权限、版本和下载。
 - 支持浅色、深色、跟随系统三种主题，并在浏览器本地保存选择。
 - 响应式布局，适配电脑、平板和手机。
 - 工具详情页统一展示介绍、功能、使用步骤、运行要求和下载链接。
+- 提供 `/altstore.json` 与 `/altstore/<id>.json` 运行时 AltStore 软件源导出。
 - 大文件由 Qoder Sites Storage 与 Function 提供下载，网站静态资源保持轻量。
 
 ## 目录结构
@@ -22,15 +27,15 @@ ddhs-site/
 ├── dist/                      # Qoder Sites 静态发布目录
 │   ├── index.html              # 首页
 │   ├── software.html           # 通用工具详情页
-│   ├── tools.json              # 工具列表数据源
+│   ├── tools.json              # 仅作为离线回退种子，日常无需修改
 │   └── assets/
-│       ├── app.js              # 列表、分页、详情、主题切换
+│       ├── app.js              # Gitee 评论读取、AltStore 识别、分页、主题
 │       ├── styles.css          # 响应式与主题样式
 │       └── favicon.svg
 ├── functions/
-│   └── index.ts                # 下载接口，读取平台 Storage
+│   └── index.ts                # Gitee API 代理、AltStore 导出、下载接口
 ├── scripts/
-│   └── sync_tools_from_gitee.py # 从 TOOLS_LIST Issue 评论同步 JSON
+│   └── sync_tools_from_gitee.py # 可选：把评论同步成本地回退 JSON
 ├── README.md
 └── .gitignore
 ```
@@ -46,17 +51,19 @@ python3 -m http.server 4173 --directory dist
 
 打开 `http://127.0.0.1:4173/`。
 
-本地静态服务器不会执行 `functions/index.ts`，所以下载按钮在本地可能返回 404；线上部署后下载功能正常。
+本地静态服务器不会执行 `functions/index.ts`。如果浏览器直连 Gitee API 受 CORS 限制，本地预览会显示代理不可用；线上部署后自动使用同源 Function 代理。
 
-## 新增或更新工具
-
-### 1. 通过 Gitee Issue 评论提交
+## 评论更新规则
 
 以后工具箱页面内容统一从本仓库名为 **TOOLS_LIST** 的 Issue 评论区获取。
 
-每条评论需要提供一个**完整的工具数组**，建议放在 `json` 代码块中。最新一条通过校验的评论会作为正式 `tools.json`。
+- 每条评论必须是**完整 JSON**，建议放在 `json` 代码块中。
+- 页面会从最新一条开始查找，使用第一条能识别的完整数据。
+- 普通工具数组会覆盖整个工具列表。
+- AltStore 软件源会展开成多个 App 卡片，并完整显示版本记录。
+- 无效 JSON 会被忽略，不会破坏线上页面。
 
-单条工具 JSON 格式：
+### 格式一：普通工具数组
 
 ```json
 [
@@ -71,7 +78,7 @@ python3 -m http.server 4173 --directory dist
     "updated": "2026-11-27",
     "platforms": ["Windows", "macOS", "Linux"],
     "accent": "#2563eb",
-    "featured": true,
+    "iconURL": "https://example.com/icon.png",
     "page": "software.html?id=tool-id",
     "downloads": [
       {
@@ -84,13 +91,8 @@ python3 -m http.server 4173 --directory dist
     "features": [
       { "title": "功能名称", "text": "功能说明" }
     ],
-    "steps": [
-      "使用步骤一",
-      "使用步骤二"
-    ],
-    "requirements": [
-      "运行环境或设备要求"
-    ],
+    "steps": ["步骤一", "步骤二"],
+    "requirements": ["运行环境或设备要求"],
     "changelog": [
       { "version": "1.0.0", "date": "2026-11-27", "text": "首次发布" }
     ]
@@ -98,42 +100,62 @@ python3 -m http.server 4173 --directory dist
 ]
 ```
 
-说明：
+### 格式二：直接粘贴 AltStore 软件源
 
-- `id` 必须唯一。
-- `name`、`tagline`、`description`、`downloads` 为必填内容。
-- `page` 可省略，默认使用 `software.html?id=<id>`。
-- 如果工具有独立介绍页，可在 `page` 中填写相对路径，例如 `tools/my-tool.html`。
-- 下载地址可使用站内 Function，也可使用合法的 HTTPS 地址。
-- 评论必须包含完整数组，不要只提交新增的一项；同步脚本会用最新完整数组覆盖旧列表。
+可以直接粘贴完整 AltStore 源，页面会自动识别 `apps` 与 `versions`：
 
-### 2. 同步到本地
+```json
+{
+  "name": "我的 AltStore 源",
+  "identifier": "com.example.altstore",
+  "subtitle": "我的软件集合",
+  "iconURL": "https://example.com/source-icon.png",
+  "website": "https://example.com",
+  "tintColor": "#2563eb",
+  "apps": [
+    {
+      "name": "示例 App",
+      "identifier": "com.example.app",
+      "subtitle": "示例应用",
+      "developerName": "DavidDengHui",
+      "iconURL": "https://example.com/app-icon.png",
+      "minOSVersion": "13.0",
+      "permissions": [
+        { "name": "camera", "usageDescription": "用于扫描设备" }
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-27",
+          "description": "首个版本",
+          "minOSVersion": "13.0",
+          "downloadURL": "https://example.com/app.ipa",
+          "size": 10485760,
+          "sha256": "替换为真实 SHA256"
+        }
+      ]
+    }
+  ]
+}
+```
 
-创建 Gitee 个人访问令牌后，设置环境变量：
+页面会展示：
+
+- App 图标、名称、副标题、开发者；
+- 最低系统版本与权限说明；
+- 最新版本与下载按钮；
+- 全部版本更新时间与更新记录；
+- 软件源名称与网站链接。
+
+### 可选：同步成本地回退文件
 
 ```bash
 export GITEE_ACCESS_TOKEN=你的令牌
-export GITEE_TOOLS_LIST_ISSUE=Issue编号
-python3 scripts/sync_tools_from_gitee.py
+export GITEE_TOOLS_LIST_ISSUE=IKYJ9W
+python3 scripts/sync_tools_from_gitee.py --write
 ```
 
-也可以显式指定：
-
-```bash
-python3 scripts/sync_tools_from_gitee.py --issue-number 1 --write
-```
-
-仅检查、不写入：
-
-```bash
-python3 scripts/sync_tools_from_gitee.py --issue-number 1 --check
-```
-
-公开仓库的公开 Issue 通常无需令牌；私有仓库或遇到 API 限流时使用 `GITEE_ACCESS_TOKEN`。
-
-### 3. 发布
-
-同步生成新的 `dist/tools.json` 后，提交并推送仓库，再通过 Qoder Sites 重新发布静态目录。
+公开仓库通常无需令牌。此步骤只用于生成本地 `dist/tools.json` 回退种子，**不是线上更新流程的必要步骤**。
 
 ## 部署
 
@@ -147,7 +169,7 @@ python3 scripts/sync_tools_from_gitee.py --issue-number 1 --check
 
 - 工具箱仅用于你拥有或明确获授权的设备。
 - 不要在 Issue、README 或仓库中提交路由器密码、私钥、访问令牌等敏感信息。
-- Gitee 访问令牌只应通过环境变量或本地安全配置提供。
+- Gitee/GitHub 访问令牌只应通过环境变量或本地安全配置提供。
 
 ## 作者
 

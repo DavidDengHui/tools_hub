@@ -20,7 +20,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="从 Gitee TOOLS_LIST Issue 评论同步 tools.json")
     parser.add_argument("--owner", default=DEFAULT_OWNER)
     parser.add_argument("--repo", default=DEFAULT_REPO)
-    parser.add_argument("--issue-number", type=int, default=int(os.environ.get("GITEE_TOOLS_LIST_ISSUE", "0")) or None)
+    parser.add_argument("--issue-number", default=os.environ.get("GITEE_TOOLS_LIST_ISSUE") or None)
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "dist" / "tools.json")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="写入 tools.json（默认行为）")
@@ -63,6 +63,58 @@ def extract_json(body: str) -> Any | None:
     return None
 
 
+def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
+    tools = []
+    for app in source.get("apps", []):
+        versions = sorted(app.get("versions", []), key=lambda item: str(item.get("date", "")), reverse=True)
+        latest = versions[0] if versions else {}
+        tool_id = str(app.get("identifier") or app.get("name") or "").strip()
+        if not tool_id:
+            continue
+        tools.append({
+            "id": tool_id,
+            "name": app.get("name") or tool_id,
+            "category": "AltStore 软件源",
+            "tagline": app.get("subtitle") or source.get("subtitle") or "来自 AltStore 软件源",
+            "description": latest.get("description") or app.get("description") or source.get("subtitle") or "",
+            "version": latest.get("version", ""),
+            "updated": latest.get("date", ""),
+            "platforms": ["iOS", "iPadOS"],
+            "accent": app.get("tintColor") or source.get("tintColor") or "#2563eb",
+            "iconURL": app.get("iconURL") or source.get("iconURL") or "",
+            "developerName": app.get("developerName", ""),
+            "minOSVersion": latest.get("minOSVersion") or app.get("minOSVersion", ""),
+            "permissions": app.get("permissions", []),
+            "sourceName": source.get("name", "AltStore 软件源"),
+            "sourceWebsite": source.get("website", ""),
+            "kind": "altstore",
+            "altstore": app,
+            "downloads": [{
+                "label": "下载 v" + str(latest.get("version", "最新版")),
+                "detail": latest.get("minOSVersion", ""),
+                "file": latest.get("downloadURL", ""),
+                "size": latest.get("size", "")
+            }] if latest.get("downloadURL") else [],
+            "features": [],
+            "steps": ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
+            "requirements": [latest.get("minOSVersion", "支持 AltStore 的 iOS/iPadOS 设备")],
+            "changelog": [{
+                "version": version.get("version", ""),
+                "date": version.get("date", ""),
+                "text": version.get("description") or version.get("releaseNotes", "")
+            } for version in versions]
+        })
+    return tools
+
+
+def normalize_payload(value: Any) -> Any:
+    if isinstance(value, dict) and isinstance(value.get("apps"), list):
+        return normalize_altstore(value)
+    if isinstance(value, dict) and isinstance(value.get("tools"), list):
+        return value["tools"]
+    return value
+
+
 def validate_tools(value: Any) -> list[dict[str, Any]]:
     if isinstance(value, dict):
         value = value.get("tools")
@@ -90,7 +142,7 @@ def main() -> int:
     comments = fetch_comments(args.owner, args.repo, args.issue_number)
     for comment in reversed(comments):
         try:
-            tools = validate_tools(extract_json(str(comment.get("body", ""))))
+            tools = validate_tools(normalize_payload(extract_json(str(comment.get("body", "")))))
         except ValueError:
             continue
         if args.check:

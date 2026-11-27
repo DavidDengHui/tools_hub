@@ -1,16 +1,17 @@
 import { storage } from "./_qoder/storage.mjs";
 
+const GITEE_COMMENTS_URL = "https://gitee.com/api/v5/repos/DavidDengHui/tools_hub/issues/IKYJ9W/comments?per_page=100";
 const downloads = {
   windows: {
     parts: ["downloads/hg5382a/windows7.part1", "downloads/hg5382a/windows7.part2"],
     filename: "HG5382A_ConfigTool.exe",
-    contentType: "application/vnd.microsoft.portable-executable",
+    contentType: "application/vnd.microsoft.portable-executable"
   },
   unix: {
     parts: ["downloads/hg5382a/unix.sh"],
     filename: "HG5382A_ConfigTool.sh",
-    contentType: "application/x-sh",
-  },
+    contentType: "application/x-sh"
+  }
 };
 
 function relativePath(pathname) {
@@ -21,12 +22,149 @@ function notFound() {
   return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
 }
 
-Deno.serve(async (request) => {
+function extractJson(body) {
+  const blocks = String(body || "").match(/```json\s*([\s\S]*?)```/gi) || [];
+  const candidates = blocks.length ? blocks : [String(body || "")];
+  for (const candidate of candidates) {
+    const text = candidate.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
+    try {
+      return JSON.parse(text);
+    } catch (_error) {
+      continue;
+    }
+  }
+  return null;
+}
+
+function normalizeAltStore(source) {
+  if (!source || !Array.isArray(source.apps)) return null;
+  return source.apps.map(function (app) {
+    const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
+    versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+    const latest = versions[0] || {};
+    const id = String(app.identifier || app.name || "").trim();
+    return {
+      id: id,
+      name: String(app.name || id),
+      shortName: String(app.name || id),
+      category: "AltStore 软件源",
+      tagline: String(app.subtitle || source.subtitle || "来自 AltStore 软件源"),
+      description: String(latest.description || app.description || source.subtitle || ""),
+      version: String(latest.version || ""),
+      updated: String(latest.date || ""),
+      platforms: ["iOS", "iPadOS"],
+      accent: String(app.tintColor || source.tintColor || "#2563eb"),
+      iconURL: app.iconURL || source.iconURL || "",
+      developerName: String(app.developerName || ""),
+      minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
+      permissions: app.permissions || [],
+      sourceName: String(source.name || "AltStore 软件源"),
+      sourceWebsite: String(source.website || ""),
+      kind: "altstore",
+      altstore: app,
+      downloads: latest.downloadURL ? [{
+        label: "下载 v" + String(latest.version || "最新版"),
+        detail: [latest.size ? formatSize(latest.size) : "", latest.minOSVersion ? "最低 " + latest.minOSVersion : ""].filter(Boolean).join(" · "),
+        file: latest.downloadURL,
+        size: formatSize(latest.size)
+      }] : [],
+      features: [],
+      steps: ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
+      requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源"].filter(Boolean),
+      changelog: versions.map(function (version) {
+        return { version: version.version || "", date: version.date || "", text: version.description || version.releaseNotes || "" };
+      })
+    };
+  }).filter(function (item) { return item.id; });
+}
+
+function formatSize(value) {
+  if (value === undefined || value === null || value === "") return "";
+  const bytes = Number(value);
+  if (!Number.isFinite(bytes) || bytes <= 0) return String(value);
+  if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1) + " MB";
+  return Math.max(1, Math.round(bytes / 1024)) + " KB";
+}
+
+function normalizePayload(value) {
+  if (value && Array.isArray(value.apps)) {
+    const normalized = normalizeAltStore(value);
+    if (normalized) return normalized;
+  }
+  if (Array.isArray(value)) return value;
+  if (value && Array.isArray(value.tools)) return value.tools;
+  return null;
+}
+
+async function fetchTools() {
+  const response = await fetch(GITEE_COMMENTS_URL, { cache: "no-store" });
+  if (!response.ok) throw new Error("gitee_unavailable");
+  const comments = await response.json();
+  if (!Array.isArray(comments)) throw new Error("gitee_invalid_response");
+  for (const comment of comments.slice().reverse()) {
+    const tools = normalizePayload(extractJson(comment.body));
+    if (tools && tools.length) return tools;
+  }
+  throw new Error("tools_not_found");
+}
+
+function altstoreSource(tools) {
+  const altstoreTools = tools.filter(function (item) { return item.kind === "altstore"; });
+  const first = altstoreTools[0] || {};
+  return {
+    name: first.sourceName || "阿灰de小黑屋",
+    identifier: "com.daviddenghui.toolshub",
+    subtitle: "小工具，解决大问题！",
+    website: first.sourceWebsite || "https://thub-sajbma2ryjz.qoder.zone",
+    tintColor: first.accent || "#2563eb",
+    apps: altstoreTools.map(function (item) {
+      return {
+        name: item.name,
+        identifier: item.id,
+        subtitle: item.tagline,
+        developerName: item.developerName,
+        iconURL: item.iconURL,
+        versions: item.altstore && Array.isArray(item.altstore.versions) ? item.altstore.versions : []
+      };
+    })
+  };
+}
+
+Deno.serve(async function (request) {
   const url = new URL(request.url);
   const path = relativePath(url.pathname);
 
   if (path === "/health" && request.method === "GET") {
     return Response.json({ ok: true });
+  }
+
+  if (path === "/api/tools" && request.method === "GET") {
+    try {
+      const tools = await fetchTools();
+      return Response.json({ tools: tools }, { headers: { "cache-control": "public, max-age=60" } });
+    } catch (_error) {
+      return new Response("Tool data temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
+    }
+  }
+
+  if (path === "/altstore.json" && request.method === "GET") {
+    try {
+      return Response.json(altstoreSource(await fetchTools()), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json" } });
+    } catch (_error) {
+      return new Response("AltStore source temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
+    }
+  }
+
+  const altstoreMatch = path.match(/^\/altstore\/([^/]+)\.json$/);
+  if (altstoreMatch && request.method === "GET") {
+    try {
+      const id = decodeURIComponent(altstoreMatch[1]);
+      const tools = (await fetchTools()).filter(function (item) { return item.id === id; });
+      if (!tools.length) return notFound();
+      return Response.json(altstoreSource(tools), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json" } });
+    } catch (_error) {
+      return new Response("AltStore source temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
+    }
   }
 
   if (path !== "/download" || (request.method !== "GET" && request.method !== "HEAD")) {
@@ -47,23 +185,16 @@ Deno.serve(async (request) => {
       buffers.push(bytes);
       total += bytes.byteLength;
     }
-
     const headers = new Headers({
       "content-type": item.contentType,
       "content-disposition": `attachment; filename="${item.filename}"`,
       "content-length": String(total),
       "cache-control": "public, max-age=3600",
-      "x-content-type-options": "nosniff",
+      "x-content-type-options": "nosniff"
     });
-
     if (request.method === "HEAD") return new Response(null, { headers });
-
-    const body = new Blob(buffers);
-    return new Response(body.stream(), { headers });
-  } catch (error) {
-    return new Response("Download temporarily unavailable", {
-      status: 503,
-      headers: { "cache-control": "no-store" },
-    });
+    return new Response(new Blob(buffers).stream(), { headers });
+  } catch (_error) {
+    return new Response("Download temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
   }
 });

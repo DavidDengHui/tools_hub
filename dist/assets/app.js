@@ -2,6 +2,7 @@
   "use strict";
 
   const PAGE_SIZE = 6;
+  const GITEE_COMMENTS_URL = "https://gitee.com/api/v5/repos/DavidDengHui/tools_hub/issues/IKYJ9W/comments?per_page=100";
   const state = { tools: [], page: 1 };
 
   const icons = {
@@ -16,7 +17,7 @@
   };
 
   function escapeHtml(value) {
-    return String(value)
+    return String(value == null ? "" : value)
       .replaceAll("&", "&amp;")
       .replaceAll("<", "&lt;")
       .replaceAll(">", "&gt;")
@@ -24,11 +25,114 @@
       .replaceAll("'", "&#039;");
   }
 
+  function safeUrl(value) {
+    const url = String(value || "").trim();
+    return /^(https?:\/\/|\/(?!\/))/i.test(url) ? escapeHtml(url) : "";
+  }
+
+  function formatSize(value) {
+    if (value === undefined || value === null || value === "") return "";
+    const bytes = Number(value);
+    if (!Number.isFinite(bytes) || bytes <= 0) return String(value);
+    if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1) + " MB";
+    return Math.max(1, Math.round(bytes / 1024)) + " KB";
+  }
+
+  function extractJson(body) {
+    const blocks = String(body || "").match(/```json\s*([\s\S]*?)```/gi) || [];
+    const candidates = blocks.length ? blocks : [String(body || "")];
+    for (const candidate of candidates) {
+      const text = candidate.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
+      try {
+        return JSON.parse(text);
+      } catch (_error) {
+        continue;
+      }
+    }
+    return null;
+  }
+
+  function normalizeAltStore(source) {
+    if (!source || !Array.isArray(source.apps)) return null;
+    return source.apps.map(function (app) {
+      const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
+      versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+      const latest = versions[0] || {};
+      const id = String(app.identifier || app.name || "").trim();
+      return {
+        id: id,
+        name: String(app.name || id),
+        shortName: String(app.name || id),
+        category: "AltStore 软件源",
+        tagline: String(app.subtitle || source.subtitle || "来自 AltStore 软件源"),
+        description: String(latest.description || app.description || source.subtitle || ""),
+        version: String(latest.version || ""),
+        updated: String(latest.date || ""),
+        platforms: ["iOS", "iPadOS"],
+        accent: String(app.tintColor || source.tintColor || "#2563eb"),
+        iconURL: app.iconURL || source.iconURL || "",
+        developerName: String(app.developerName || ""),
+        minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
+        permissions: app.permissions || [],
+        sourceName: String(source.name || "AltStore 软件源"),
+        sourceWebsite: String(source.website || ""),
+        kind: "altstore",
+        altstore: app,
+        downloads: latest.downloadURL ? [{
+          label: "下载 v" + String(latest.version || "最新版"),
+          detail: [formatSize(latest.size), latest.minOSVersion ? "最低 " + latest.minOSVersion : ""].filter(Boolean).join(" · "),
+          file: latest.downloadURL,
+          size: formatSize(latest.size)
+        }] : [],
+        features: [],
+        steps: ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
+        requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源"].filter(Boolean),
+        changelog: versions.map(function (version) {
+          return { version: version.version || "", date: version.date || "", text: version.description || version.releaseNotes || "" };
+        })
+      };
+    }).filter(function (item) { return item.id; });
+  }
+
+  function normalizePayload(value) {
+    if (value && Array.isArray(value.apps)) {
+      const normalized = normalizeAltStore(value);
+      if (normalized) return normalized;
+    }
+    if (Array.isArray(value)) return value;
+    if (value && Array.isArray(value.tools)) return value.tools;
+    return null;
+  }
+
+  function latestToolsFromComments(comments) {
+    for (const comment of comments.slice().reverse()) {
+      const tools = normalizePayload(extractJson(comment.body));
+      if (tools && tools.length) return tools;
+    }
+    throw new Error("TOOLS_LIST 评论中还没有可识别的工具或 AltStore 软件源 JSON");
+  }
+
   async function loadTools() {
-    const response = await fetch("tools.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("工具数据读取失败");
-    const data = await response.json();
-    return Array.isArray(data) ? data : (Array.isArray(data.tools) ? data.tools : []);
+    try {
+      const response = await fetch(GITEE_COMMENTS_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("Gitee 直连失败");
+      return latestToolsFromComments(await response.json());
+    } catch (_error) {
+      try {
+        const response = await fetch("/functions/v1/app/api/tools", { cache: "no-store" });
+        if (!response.ok) throw new Error("工具数据代理读取失败");
+        const data = await response.json();
+        const tools = Array.isArray(data) ? data : data.tools;
+        if (!Array.isArray(tools)) throw new Error("工具数据格式不正确");
+        return tools;
+      } catch (_proxyError) {
+        const response = await fetch("tools.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("工具数据读取失败");
+        const tools = normalizePayload(await response.json());
+        if (!tools) throw new Error("工具数据格式不正确");
+        return tools;
+      }
+    }
   }
 
   function platformLabels(item) {
@@ -37,16 +141,25 @@
     }).join("");
   }
 
+  function appIcon(item, large) {
+    const url = safeUrl(item.iconURL);
+    if (url) {
+      return '<div class="app-icon' + (large ? " large" : "") + ' image-icon"><img src="' + url + '" alt="" loading="lazy"></div>';
+    }
+    return '<div class="app-icon' + (large ? " large" : "") + '">' + icons.router + "</div>";
+  }
+
   function softwareCard(item) {
     const href = item.page || ("software.html?id=" + encodeURIComponent(item.id));
+    const meta = item.kind === "altstore"
+      ? '<span>AltStore</span><span>v' + escapeHtml(item.version || "—") + "</span>"
+      : '<span>' + escapeHtml(item.category || "工具") + "</span><span>v" + escapeHtml(item.version || "1.0") + "</span>";
     return (
       '<article class="software-card" style="--card-accent:' + escapeHtml(item.accent || "#2563eb") + '">' +
-        '<div class="card-top">' +
-          '<div class="app-icon">' + icons.router + "</div>" +
-          '<div class="card-meta"><span>' + escapeHtml(item.category || "工具") + "</span><span>v" + escapeHtml(item.version || "1.0") + "</span></div>" +
-        "</div>" +
+        '<div class="card-top">' + appIcon(item, false) + '<div class="card-meta">' + meta + "</div></div>" +
         "<h2>" + escapeHtml(item.name) + "</h2>" +
         '<p class="card-tagline">' + escapeHtml(item.tagline || item.description || "") + "</p>" +
+        (item.developerName ? '<p class="card-developer">' + escapeHtml(item.developerName) + "</p>" : "") +
         '<div class="platform-row">' + platformLabels(item) + "</div>" +
         '<a class="card-link" href="' + escapeHtml(href) + '">查看详情 <span>' + icons.arrow + "</span></a>" +
       "</article>"
@@ -79,8 +192,7 @@
       const pages = Math.max(1, Math.ceil(state.tools.length / PAGE_SIZE));
       state.page = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), pages) : 1;
       const start = (state.page - 1) * PAGE_SIZE;
-      const visible = state.tools.slice(start, start + PAGE_SIZE);
-      grid.innerHTML = visible.map(softwareCard).join("");
+      grid.innerHTML = state.tools.slice(start, start + PAGE_SIZE).map(softwareCard).join("");
       const count = document.querySelector("#tool-count");
       if (count) count.textContent = String(state.tools.length);
       renderPagination(state.tools.length);
@@ -93,9 +205,32 @@
     return (
       '<a class="download-button' + (primary ? " primary" : "") + '" href="' + escapeHtml(download.file) + '" download>' +
         '<span class="download-icon">' + icons.download + "</span>" +
-        '<span class="download-copy"><strong>' + escapeHtml(download.label) + "</strong><small>" + escapeHtml(download.detail) + " · " + escapeHtml(download.size) + "</small></span>" +
+        '<span class="download-copy"><strong>' + escapeHtml(download.label) + "</strong><small>" + escapeHtml(download.detail) + (download.size ? " · " + escapeHtml(download.size) : "") + "</small></span>" +
         '<span class="download-arrow">' + icons.arrow + "</span>" +
       "</a>"
+    );
+  }
+
+  function altstoreDetails(item) {
+    if (item.kind !== "altstore") return "";
+    const permissions = Array.isArray(item.permissions)
+      ? item.permissions.map(function (permission) {
+          if (typeof permission === "string") return "<li>" + escapeHtml(permission) + "</li>";
+          return "<li>" + escapeHtml(permission.name || permission.title || JSON.stringify(permission)) + "</li>";
+        }).join("")
+      : "";
+    return (
+      '<section class="content-section altstore-source-card">' +
+        '<div class="eyebrow">AltStore 软件源</div>' +
+        "<h2>" + escapeHtml(item.sourceName) + "</h2>" +
+        (item.sourceWebsite ? '<a class="source-link" href="' + safeUrl(item.sourceWebsite) + '" target="_blank" rel="noopener noreferrer">访问软件源网站 ↗</a>' : "") +
+        '<div class="source-facts">' +
+          (item.developerName ? "<div><span>开发者</span><strong>" + escapeHtml(item.developerName) + "</strong></div>" : "") +
+          (item.minOSVersion ? "<div><span>最低系统</span><strong>" + escapeHtml(item.minOSVersion) + "</strong></div>" : "") +
+          "<div><span>当前版本</span><strong>v" + escapeHtml(item.version || "—") + "</strong></div>" +
+        "</div>" +
+        (permissions ? '<h3>权限说明</h3><ul class="permission-list">' + permissions + "</ul>" : "") +
+      "</section>"
     );
   }
 
@@ -112,13 +247,12 @@
         return;
       }
 
-      document.title = item.name + " · 阿灰de小黑屋";
+      document.title = item.name + " · 阿灰de小黑屋 · 小工具，解决大问题！";
       root.style.setProperty("--detail-accent", item.accent || "#2563eb");
       root.innerHTML =
         '<section class="detail-hero">' +
           '<a class="back-link" href="index.html"><span>←</span> 返回软件库</a>' +
-          '<div class="detail-heading">' +
-            '<div class="app-icon large">' + icons.router + "</div>" +
+          '<div class="detail-heading">' + appIcon(item, true) +
             "<div>" +
               '<div class="eyebrow">' + escapeHtml(item.category || "工具") + " · v" + escapeHtml(item.version || "1.0") + "</div>" +
               "<h1>" + escapeHtml(item.name) + "</h1>" +
@@ -130,9 +264,10 @@
         '<div class="detail-layout">' +
           '<div class="detail-content">' +
             '<section class="content-section"><h2>软件介绍</h2><p class="lead">' + escapeHtml(item.description || "") + "</p></section>" +
-            '<section class="content-section"><h2>功能概览</h2><div class="feature-grid">' + (item.features || []).map(function (feature) {
+            altstoreDetails(item) +
+            (item.features && item.features.length ? '<section class="content-section"><h2>功能概览</h2><div class="feature-grid">' + item.features.map(function (feature) {
               return '<article class="feature-card"><span class="feature-icon">' + icons.check + "</span><h3>" + escapeHtml(feature.title) + "</h3><p>" + escapeHtml(feature.text) + "</p></article>";
-            }).join("") + "</div></section>" +
+            }).join("") + "</div></section>" : "") +
             '<section class="content-section"><h2>使用步骤</h2><ol class="step-list">' + (item.steps || []).map(function (step, index) {
               return '<li><span class="step-number">' + String(index + 1).padStart(2, "0") + "</span><p>" + escapeHtml(step) + "</p></li>";
             }).join("") + "</ol></section>" +
@@ -147,7 +282,7 @@
             '<div class="download-panel-head"><span class="feature-icon">' + icons.shield + "</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div>" +
             "<h2>选择你的平台</h2>" +
             '<div class="download-list">' + (item.downloads || []).map(function (download, index) { return downloadButton(download, index === 0); }).join("") + "</div>" +
-            '<p class="download-note">下载前请确认设备型号与固件版本。工具仅用于你拥有或明确获授权的设备。</p>' +
+            '<p class="download-note">下载前请确认设备型号与系统版本。工具仅供自有或获授权设备使用。</p>' +
           "</aside>" +
         "</div>";
     } catch (error) {
@@ -160,7 +295,6 @@
     if (!button) return;
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     let mode = localStorage.getItem("hm-theme") || "auto";
-
     function apply(next) {
       mode = next;
       localStorage.setItem("hm-theme", mode);
@@ -170,14 +304,11 @@
       button.querySelector(".theme-icon").innerHTML = icons[mode];
       button.setAttribute("aria-label", "当前主题：" + label + "，点击切换");
     }
-
     button.addEventListener("click", function () {
       const order = ["auto", "light", "dark"];
       apply(order[(order.indexOf(mode) + 1) % order.length]);
     });
-    media.addEventListener("change", function () {
-      if (mode === "auto") apply("auto");
-    });
+    media.addEventListener("change", function () { if (mode === "auto") apply("auto"); });
     apply(mode);
   }
 
