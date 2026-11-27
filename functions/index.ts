@@ -38,6 +38,28 @@ function extractJson(body) {
   return null;
 }
 
+function extractSourceUrl(body) {
+  const raw = String(body || "").trim().replace(/^`+|`+$/g, "");
+  try {
+    const url = new URL(raw);
+    return url.protocol === "https:" ? url.href : null;
+  } catch (_error) {
+    return null;
+  }
+}
+
+async function fetchSourcePayload(url) {
+  const response = await fetch(url, {
+    cache: "no-store",
+    headers: { accept: "application/json" },
+    signal: AbortSignal.timeout(15000)
+  });
+  if (!response.ok) throw new Error("source_unavailable");
+  const text = await response.text();
+  if (text.length > 2_000_000) throw new Error("source_too_large");
+  return JSON.parse(text);
+}
+
 function normalizeAltStore(source) {
   if (!source || !Array.isArray(source.apps)) return null;
   return source.apps.map(function (app) {
@@ -116,7 +138,17 @@ async function fetchTools() {
   if (!Array.isArray(comments)) throw new Error("gitee_invalid_response");
   const merged = new Map();
   for (const comment of comments) {
-    const tools = normalizePayload(extractJson(comment.body));
+    let payload = extractJson(comment.body);
+    if (!payload) {
+      const sourceUrl = extractSourceUrl(comment.body);
+      if (!sourceUrl) continue;
+      try {
+        payload = await fetchSourcePayload(sourceUrl);
+      } catch (_error) {
+        continue;
+      }
+    }
+    const tools = normalizePayload(payload);
     if (!tools) continue;
     for (const item of tools) {
       if (item && item.id) merged.set(String(item.id), item);

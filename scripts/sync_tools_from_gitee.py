@@ -66,6 +66,21 @@ def extract_json(body: str) -> Any | None:
     return None
 
 
+def extract_source_url(body: str) -> str | None:
+    raw = str(body or "").strip().strip("`")
+    if not raw.startswith("https://"):
+        return None
+    return raw
+
+
+def fetch_json_url(url: str) -> Any:
+    response = requests.get(url, timeout=20)
+    response.raise_for_status()
+    if len(response.content) > 2_000_000:
+        raise ValueError("软件源内容过大")
+    return response.json()
+
+
 def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
     tools = []
     for app in source.get("apps", []):
@@ -160,14 +175,21 @@ def main() -> int:
     source_comment_ids = []
     for comment in comments:
         try:
-            tools = validate_tools(normalize_payload(extract_json(str(comment.get("body", "")))))
-        except ValueError:
+            body = str(comment.get("body", ""))
+            payload = extract_json(body)
+            if payload is None:
+                source_url = extract_source_url(body)
+                if not source_url:
+                    continue
+                payload = fetch_json_url(source_url)
+            tools = validate_tools(normalize_payload(payload))
+        except (ValueError, requests.RequestException):
             continue
         source_comment_ids.append(str(comment.get("id")))
         for item in tools:
             merged[str(item["id"])] = item
     if not merged:
-        raise RuntimeError("TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组或 AltStore 软件源")
+        raise RuntimeError("TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组、AltStore 软件源或软件源地址")
     tools = list(merged.values())
     if args.check:
         print(f"校验通过：{len(source_comment_ids)} 条有效评论，合并后共 {len(tools)} 个工具")
