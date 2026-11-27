@@ -8,20 +8,52 @@
     "description": "面向 FiberHome HG5382A 的图形化配置工具。自动发现设备，集中管理 Telnet、SSH、统一密码、WAN/IPTV、远控清理与开机持久化，并提供 Windows 与 macOS/Linux 版本。",
     "version": "1.0.0",
     "updated": "2026-11-27",
-    "platforms": ["Windows", "macOS", "Linux"],
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Linux"
+    ],
     "accent": "#2563eb",
     "featured": true,
     "downloads": [
-      { "label": "Windows 版", "detail": "双击运行 · 无需安装 Python", "file": "/functions/v1/app/download?file=windows", "size": "14 MB" },
-      { "label": "macOS / Linux 版", "detail": "自解压 Shell · 自动准备依赖", "file": "/functions/v1/app/download?file=unix", "size": "2.5 MB" }
+      {
+        "label": "Windows 版",
+        "detail": "双击运行 · 无需安装 Python",
+        "file": "/functions/v1/app/download?file=windows",
+        "size": "14 MB"
+      },
+      {
+        "label": "macOS / Linux 版",
+        "detail": "自解压 Shell · 自动准备依赖",
+        "file": "/functions/v1/app/download?file=unix",
+        "size": "2.5 MB"
+      }
     ],
     "features": [
-      { "title": "自动发现设备", "text": "通过默认网关、ARP 与设备 API 自动获取 IP、MAC 和型号。" },
-      { "title": "图形化一键配置", "text": "默认勾选 Telnet、SSH、远控清理和无线关闭，执行过程全程可见。" },
-      { "title": "统一密码管理", "text": "同时维护 Web、Telnet、SSH 与 root 密码，支持导入导出配置。" },
-      { "title": "开机持久化", "text": "安装 SSH、清理脚本和 Framework 启动钩子，重启后自动恢复。" },
-      { "title": "接口灵活配置", "text": "可自定义 SN、MAC、LOID、PPPoE、VLAN、组播与 LAN 端口。" },
-      { "title": "跨平台分发", "text": "提供 Windows EXE 和 macOS/Linux 自解压 Shell。" }
+      {
+        "title": "自动发现设备",
+        "text": "通过默认网关、ARP 与设备 API 自动获取 IP、MAC 和型号。"
+      },
+      {
+        "title": "图形化一键配置",
+        "text": "默认勾选 Telnet、SSH、远控清理和无线关闭，执行过程全程可见。"
+      },
+      {
+        "title": "统一密码管理",
+        "text": "同时维护 Web、Telnet、SSH 与 root 密码，支持导入导出配置。"
+      },
+      {
+        "title": "开机持久化",
+        "text": "安装 SSH、清理脚本和 Framework 启动钩子，重启后自动恢复。"
+      },
+      {
+        "title": "接口灵活配置",
+        "text": "可自定义 SN、MAC、LOID、PPPoE、VLAN、组播与 LAN 端口。"
+      },
+      {
+        "title": "跨平台分发",
+        "text": "提供 Windows EXE 和 macOS/Linux 自解压 Shell。"
+      }
     ],
     "steps": [
       "使用网线将电脑连接到光猫 LAN 口。",
@@ -37,7 +69,219 @@
       "macOS/Linux：Python 3、Tkinter；Shell 会尝试自动准备依赖"
     ],
     "changelog": [
-      { "version": "1.0.0", "date": "2026-11-27", "text": "首个公开版本：自动发现、统一密码、SSH/Telnet 持久化、远控清理、接口配置与跨平台打包。" }
+      {
+        "version": "1.0.0",
+        "date": "2026-11-27",
+        "text": "首个公开版本：自动发现、统一密码、SSH/Telnet 持久化、远控清理、接口配置与跨平台打包。"
+      }
+    ]
+  },
+  {
+    "id": "app.twoyi",
+    "name": "twoyi",
+    "category": "AltStore 软件源",
+    "tagline": "iOS 全版本归档 · 官方直链",
+    "description": "• 手机横过来，安卓跟着转；竖回来就竖屏。同时遵守你在 iOS 里打开的方向锁，不会跟系统对着干。\n• 银行、视频会员、正版游戏这类要证书的 App 能正常登录了。补齐了系统级的密钥与证书服务，之前一登录就报错、DRM 视频黑屏的问题解决。\n• 容器里能拿 root、能刷模块，内置 KernelSU。\n• 能装「一个游戏拆好几个包」的格式（.apks / .xapk / .apkm），游戏的数据包自动放进共享文件夹，不用手动折腾 OBB；包里如果没有 64 位 ARM 代码，会直接拒装并提示，而不是装完闪退。\n• 和 iPhone 互通文件：安卓的 /sdcard 出现在「文件」App 的「我的 iPhone › twoyi › Android」，拖进去安卓立刻能看到；安卓数据默认不进 iCloud、不进电脑备份，不会偷吃空间。\n• 修了一批莫名闪退。补齐几个常用但容器之前没实现的系统接口，某些 App 一打开就退、某些按钮点了没反应的情况一并解决；还修了一处 64 位指令执行错误。\n• 启动更快、后台更省电；App 里能自己检查更新，不用每次来官网。\n• 开始收费：先免费试用，试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定天数；到期在设置里输授权码激活。买下的版本永久可用，含一年更新，一年内发布的新版本都能用；一个授权码可绑有限台设备，设置里能看设备、解绑、续费。",
+    "version": "1.2.6",
+    "updated": "2026-11-25T22:30:11+08:00",
+    "platforms": [
+      "iOS",
+      "iPadOS"
+    ],
+    "accent": "#2563eb",
+    "iconURL": "https://twoyi.app/assets/logo.png",
+    "developerName": "维术 weishu",
+    "minOSVersion": "15.0",
+    "permissions": [],
+    "sourceName": "两仪 iOS 版本库",
+    "sourceDescription": "两仪（twoyi）iOS 版单版本归档。每个版本单独一条，方便在 SideStore / LiveContainer 里直接选装任意一版，不受客户端是否支持「历史版本」影响。全部指向官方 dl.twoyi.ai 直链，不转存、不改包。安装包约 600 MB。注意：各条目对应同一个 twoyi App，装第二个会覆盖第一个。",
+    "sourceWebsite": "https://twoyi.app/",
+    "sourceNews": [
+      {
+        "title": "两仪 1.2.6：自动旋转、证书类 App、root、分包安装",
+        "identifier": "twoyi-126",
+        "caption": "同时开始收费，先试用后输授权码；1.2.5 及更早仍然免费。",
+        "date": "2026-11-25T22:30:11+08:00",
+        "tintColor": "#111111",
+        "notify": false
+      }
+    ],
+    "kind": "altstore",
+    "altstore": {
+      "name": "twoyi",
+      "bundleIdentifier": "app.twoyi",
+      "developerName": "维术 weishu",
+      "subtitle": "iOS 全版本归档 · 官方直链",
+      "localizedDescription": "两仪（twoyi）iOS 版单版本归档。每个版本单独一条，方便在 SideStore / LiveContainer 里直接选装任意一版，不受客户端是否支持「历史版本」影响。全部指向官方 dl.twoyi.ai 直链，不转存、不改包。安装包约 600 MB。注意：各条目对应同一个 twoyi App，装第二个会覆盖第一个。",
+      "iconURL": "https://twoyi.app/assets/logo.png",
+      "tintColor": "#2563eb",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "1.2.6",
+          "buildVersion": "940",
+          "date": "2026-11-25T22:30:11+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.6_940.ipa",
+          "size": 612990792,
+          "minOSVersion": "15.0",
+          "tagline": "自动旋转 · root · 分包安装 · 需授权",
+          "requiresLicense": true,
+          "trialNote": "试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定值；到期需输授权码，买下的版本永久可用并含一年更新。",
+          "systemImage": "127 版",
+          "localizedDescription": "• 手机横过来，安卓跟着转；竖回来就竖屏。同时遵守你在 iOS 里打开的方向锁，不会跟系统对着干。\n• 银行、视频会员、正版游戏这类要证书的 App 能正常登录了。补齐了系统级的密钥与证书服务，之前一登录就报错、DRM 视频黑屏的问题解决。\n• 容器里能拿 root、能刷模块，内置 KernelSU。\n• 能装「一个游戏拆好几个包」的格式（.apks / .xapk / .apkm），游戏的数据包自动放进共享文件夹，不用手动折腾 OBB；包里如果没有 64 位 ARM 代码，会直接拒装并提示，而不是装完闪退。\n• 和 iPhone 互通文件：安卓的 /sdcard 出现在「文件」App 的「我的 iPhone › twoyi › Android」，拖进去安卓立刻能看到；安卓数据默认不进 iCloud、不进电脑备份，不会偷吃空间。\n• 修了一批莫名闪退。补齐几个常用但容器之前没实现的系统接口，某些 App 一打开就退、某些按钮点了没反应的情况一并解决；还修了一处 64 位指令执行错误。\n• 启动更快、后台更省电；App 里能自己检查更新，不用每次来官网。\n• 开始收费：先免费试用，试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定天数；到期在设置里输授权码激活。买下的版本永久可用，含一年更新，一年内发布的新版本都能用；一个授权码可绑有限台设备，设置里能看设备、解绑、续费。"
+        },
+        {
+          "version": "1.2.5",
+          "buildVersion": "939",
+          "date": "2026-11-23T14:07:22+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.5_939.ipa",
+          "size": 609568533,
+          "minOSVersion": "15.0",
+          "tagline": "最后一个免费版",
+          "requiresLicense": false,
+          "systemImage": "127 版",
+          "localizedDescription": "• 修输入法：安卓 13 里候选条被裁掉一半、候选字位置错乱，选词很别扭，这一版正常了。\n• 界面和 1.2.4 一模一样，设置项、按钮、页面没有任何新增，升级后看不出区别。\n• 系统镜像换成 127 版，和 1.2.6 是同一套底层，只是还没接上那些新功能。\n• 最后一个不需要授权码的版本。想一直免费用就装它，并关掉自动更新。\n• 比 1.2.4 小约 110 KB，属于换镜像的正常波动。"
+        },
+        {
+          "version": "1.2.4",
+          "buildVersion": "938",
+          "date": "2026-11-22T21:16:08+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.4_938.ipa",
+          "size": 609682100,
+          "minOSVersion": "15.0",
+          "tagline": "首个完整可用版",
+          "requiresLicense": false,
+          "systemImage": "122 版",
+          "localizedDescription": "• 第一次有完整设置页：显示、存储、日志、反馈、抹掉安卓数据、系统镜像、权限与语言、关于、隐私政策、官方交流群，全都在里面。\n• 能自己调刷新率上限，最高到屏幕支持的那一档（30–240Hz），重启后生效，设置项写着「下次启动生效」，免得以为没作用；低电量时自动退回 60Hz；可以保持屏幕常亮。\n• 长按桌面图标直接进设置，不用先启动再找入口。\n• 出问题能自己取证：日志一键分享、一键清空；能一键抹掉安卓数据重来，不用重装整个 App。\n• 高刷真正放开，之前容器只按 60 帧画，这台 iPhone 的 120Hz 一直闲着。\n• 界面细节：容器面板改成圆角，刘海两侧状态栏图标对称居中，观感更接近 iPhone 原生。\n• 从这一版起，1.2.x 才算真正能日常用。"
+        },
+        {
+          "version": "1.2.3",
+          "buildVersion": "936",
+          "date": "2026-11-22T12:52:22+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.3_936.ipa",
+          "size": 609792124,
+          "minOSVersion": "15.0",
+          "tagline": "高刷底座",
+          "requiresLicense": false,
+          "systemImage": "116 版",
+          "localizedDescription": "• 给高刷打地基：画面刷新的节奏交给一个系统开关控制，可以设 30 到 240Hz，没设置时按 60 走。\n• 界面、设置、功能全都没变，装上去看不出差别，它只是让 1.2.4 的高刷选项有地方落。\n• 不打算升到 1.2.4 的话，这一版没有单独安装的理由。"
+        },
+        {
+          "version": "1.2.2",
+          "buildVersion": "935",
+          "date": "2026-11-22T11:43:32+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.2_935.ipa",
+          "size": 609790200,
+          "minOSVersion": "15.0",
+          "tagline": "微修",
+          "requiresLicense": false,
+          "systemImage": "115 版",
+          "localizedDescription": "• 和 1.2.1 相比只多了 4.5 KB，系统镜像还是同一版。\n• 属于 11 月 22 日上午连着发的热修之一，普通用户看不出任何变化。\n• 要装免费版直接去 1.2.5，这一档可以跳过。"
+        },
+        {
+          "version": "1.2.1",
+          "buildVersion": "934",
+          "date": "2026-11-22T10:08:53+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.1_934.ipa",
+          "size": 609785719,
+          "minOSVersion": "15.0",
+          "tagline": "去符号瘦身",
+          "requiresLicense": false,
+          "systemImage": "115 版",
+          "localizedDescription": "• 瘦身 5.5 MB：1.2.0 里塞的那堆调试用崩溃符号被删掉了，正常使用完全不需要。\n• 更省内存、更稳：安卓内部开的线程调少了；系统起来后先等 8 秒再宣布「启动完成」，避免刚进桌面就卡一阵。\n• 后台不会越用越胀：常驻后台进程上限定为 8 个，叠着开十几个 App 也不至于把内存吃满。\n• 界面还是老样子：没有设置页，装完只能启动和装 APK。\n• 想体验 1.2.x 早期形态，选它而不是 1.2.0。"
+        },
+        {
+          "version": "1.2.0",
+          "buildVersion": "933",
+          "date": "2026-11-21T10:19:09+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.0_933.ipa",
+          "size": 615295173,
+          "minOSVersion": "15.0",
+          "tagline": "调试包",
+          "requiresLicense": false,
+          "systemImage": "115 版",
+          "localizedDescription": "• 功能和 1.2.1 一样，但多带了一份崩溃符号（约 5.5 MB），包体涨到 615 MB。\n• 那份符号的作用只是让崩溃记录能翻译成人能看的函数名，作者排查才用得到，对运行速度、省电没有任何帮助。\n• 普通用户别装，除非在帮作者复现某个崩溃。"
+        },
+        {
+          "version": "1.1.0",
+          "buildVersion": "932",
+          "date": "2026-11-20T08:09:25+08:00",
+          "downloadURL": "https://dl.twoyi.ai/twoyi_1.1.0_932.ipa",
+          "size": 609751736,
+          "minOSVersion": "15.0",
+          "tagline": "最初公开版",
+          "requiresLicense": false,
+          "systemImage": "113 版",
+          "localizedDescription": "• 修 Wi-Fi：把安卓系统里自带的 Wi-Fi 组件补进系统分区，解决联网时相关的崩溃和不稳定。\n• 能用，但很简陋：打开只有一条启动进度，进去只有「选 APK 安装」，没有设置页。\n• 调不了刷新率、导不出日志、不能抹数据、也看不到镜像版本，出问题只能整个删了重装。\n• 比它更早的 1.0.x 只发在 TestFlight，包拿不到，所以这是目前唯一能自己装的「最初形态」。\n• 拿它做新旧对比可以，日常用不建议。"
+        }
+      ]
+    },
+    "downloads": [
+      {
+        "label": "下载 v1.2.6",
+        "detail": "15.0",
+        "file": "https://dl.twoyi.ai/twoyi_1.2.6_940.ipa",
+        "size": 612990792
+      }
+    ],
+    "features": [],
+    "steps": [
+      "在 AltStore 中添加该软件源。",
+      "选择此应用并下载最新版本。"
+    ],
+    "requirements": [
+      "15.0",
+      "需要授权；试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定值；到期需输授权码，买下的版本永久可用并含一年更新。"
+    ],
+    "changelog": [
+      {
+        "version": "1.2.6",
+        "date": "2026-11-25T22:30:11+08:00",
+        "text": "• 手机横过来，安卓跟着转；竖回来就竖屏。同时遵守你在 iOS 里打开的方向锁，不会跟系统对着干。\n• 银行、视频会员、正版游戏这类要证书的 App 能正常登录了。补齐了系统级的密钥与证书服务，之前一登录就报错、DRM 视频黑屏的问题解决。\n• 容器里能拿 root、能刷模块，内置 KernelSU。\n• 能装「一个游戏拆好几个包」的格式（.apks / .xapk / .apkm），游戏的数据包自动放进共享文件夹，不用手动折腾 OBB；包里如果没有 64 位 ARM 代码，会直接拒装并提示，而不是装完闪退。\n• 和 iPhone 互通文件：安卓的 /sdcard 出现在「文件」App 的「我的 iPhone › twoyi › Android」，拖进去安卓立刻能看到；安卓数据默认不进 iCloud、不进电脑备份，不会偷吃空间。\n• 修了一批莫名闪退。补齐几个常用但容器之前没实现的系统接口，某些 App 一打开就退、某些按钮点了没反应的情况一并解决；还修了一处 64 位指令执行错误。\n• 启动更快、后台更省电；App 里能自己检查更新，不用每次来官网。\n• 开始收费：先免费试用，试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定天数；到期在设置里输授权码激活。买下的版本永久可用，含一年更新，一年内发布的新版本都能用；一个授权码可绑有限台设备，设置里能看设备、解绑、续费。",
+        "meta": "Build 940 · 127 版 · 需要授权 · 试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定值；到期需输授权码，买下的版本永久可用并含一年更新。"
+      },
+      {
+        "version": "1.2.5",
+        "date": "2026-11-23T14:07:22+08:00",
+        "text": "• 修输入法：安卓 13 里候选条被裁掉一半、候选字位置错乱，选词很别扭，这一版正常了。\n• 界面和 1.2.4 一模一样，设置项、按钮、页面没有任何新增，升级后看不出区别。\n• 系统镜像换成 127 版，和 1.2.6 是同一套底层，只是还没接上那些新功能。\n• 最后一个不需要授权码的版本。想一直免费用就装它，并关掉自动更新。\n• 比 1.2.4 小约 110 KB，属于换镜像的正常波动。",
+        "meta": "Build 939 · 127 版 · 免费版"
+      },
+      {
+        "version": "1.2.4",
+        "date": "2026-11-22T21:16:08+08:00",
+        "text": "• 第一次有完整设置页：显示、存储、日志、反馈、抹掉安卓数据、系统镜像、权限与语言、关于、隐私政策、官方交流群，全都在里面。\n• 能自己调刷新率上限，最高到屏幕支持的那一档（30–240Hz），重启后生效，设置项写着「下次启动生效」，免得以为没作用；低电量时自动退回 60Hz；可以保持屏幕常亮。\n• 长按桌面图标直接进设置，不用先启动再找入口。\n• 出问题能自己取证：日志一键分享、一键清空；能一键抹掉安卓数据重来，不用重装整个 App。\n• 高刷真正放开，之前容器只按 60 帧画，这台 iPhone 的 120Hz 一直闲着。\n• 界面细节：容器面板改成圆角，刘海两侧状态栏图标对称居中，观感更接近 iPhone 原生。\n• 从这一版起，1.2.x 才算真正能日常用。",
+        "meta": "Build 938 · 122 版 · 免费版"
+      },
+      {
+        "version": "1.2.3",
+        "date": "2026-11-22T12:52:22+08:00",
+        "text": "• 给高刷打地基：画面刷新的节奏交给一个系统开关控制，可以设 30 到 240Hz，没设置时按 60 走。\n• 界面、设置、功能全都没变，装上去看不出差别，它只是让 1.2.4 的高刷选项有地方落。\n• 不打算升到 1.2.4 的话，这一版没有单独安装的理由。",
+        "meta": "Build 936 · 116 版 · 免费版"
+      },
+      {
+        "version": "1.2.2",
+        "date": "2026-11-22T11:43:32+08:00",
+        "text": "• 和 1.2.1 相比只多了 4.5 KB，系统镜像还是同一版。\n• 属于 11 月 22 日上午连着发的热修之一，普通用户看不出任何变化。\n• 要装免费版直接去 1.2.5，这一档可以跳过。",
+        "meta": "Build 935 · 115 版 · 免费版"
+      },
+      {
+        "version": "1.2.1",
+        "date": "2026-11-22T10:08:53+08:00",
+        "text": "• 瘦身 5.5 MB：1.2.0 里塞的那堆调试用崩溃符号被删掉了，正常使用完全不需要。\n• 更省内存、更稳：安卓内部开的线程调少了；系统起来后先等 8 秒再宣布「启动完成」，避免刚进桌面就卡一阵。\n• 后台不会越用越胀：常驻后台进程上限定为 8 个，叠着开十几个 App 也不至于把内存吃满。\n• 界面还是老样子：没有设置页，装完只能启动和装 APK。\n• 想体验 1.2.x 早期形态，选它而不是 1.2.0。",
+        "meta": "Build 934 · 115 版 · 免费版"
+      },
+      {
+        "version": "1.2.0",
+        "date": "2026-11-21T10:19:09+08:00",
+        "text": "• 功能和 1.2.1 一样，但多带了一份崩溃符号（约 5.5 MB），包体涨到 615 MB。\n• 那份符号的作用只是让崩溃记录能翻译成人能看的函数名，作者排查才用得到，对运行速度、省电没有任何帮助。\n• 普通用户别装，除非在帮作者复现某个崩溃。",
+        "meta": "Build 933 · 115 版 · 免费版"
+      },
+      {
+        "version": "1.1.0",
+        "date": "2026-11-20T08:09:25+08:00",
+        "text": "• 修 Wi-Fi：把安卓系统里自带的 Wi-Fi 组件补进系统分区，解决联网时相关的崩溃和不稳定。\n• 能用，但很简陋：打开只有一条启动进度，进去只有「选 APK 安装」，没有设置页。\n• 调不了刷新率、导不出日志、不能抹数据、也看不到镜像版本，出问题只能整个删了重装。\n• 比它更早的 1.0.x 只发在 TestFlight，包拿不到，所以这是目前唯一能自己装的「最初形态」。\n• 拿它做新旧对比可以，日常用不建议。",
+        "meta": "Build 932 · 113 版 · 免费版"
+      }
     ]
   }
 ]

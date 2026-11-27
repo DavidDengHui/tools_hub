@@ -30,6 +30,28 @@
     return /^(https?:\/\/|\/(?!\/))/i.test(url) ? escapeHtml(url) : "";
   }
 
+  function formatDescription(value) {
+    const lines = String(value || "").replace(/\\r\\n|\\n|\\r/g, "\n").split(/\r?\n/).map(function (line) { return line.trim(); }).filter(Boolean);
+    let html = "";
+    let list = "";
+    function flushList() {
+      if (!list) return;
+      html += '<ul class="description-list">' + list + "</ul>";
+      list = "";
+    }
+    for (const line of lines) {
+      const bullet = line.match(/^[•·\-]\s*(.+)$/);
+      if (bullet) {
+        list += "<li>" + escapeHtml(bullet[1]) + "</li>";
+      } else {
+        flushList();
+        html += "<p>" + escapeHtml(line) + "</p>";
+      }
+    }
+    flushList();
+    return html || "<p>暂无详细介绍。</p>";
+  }
+
   function formatSize(value) {
     if (value === undefined || value === null || value === "") return "";
     const bytes = Number(value);
@@ -174,7 +196,7 @@
       ? '<span>AltStore</span><span>v' + escapeHtml(item.version || "—") + "</span>"
       : '<span>' + escapeHtml(item.category || "工具") + "</span><span>v" + escapeHtml(item.version || "1.0") + "</span>";
     return (
-      '<article class="software-card" style="--card-accent:' + escapeHtml(item.accent || "#2563eb") + '">' +
+      '<article class="software-card" style="--card-accent:' + (item.kind === "altstore" ? "var(--site-accent)" : escapeHtml(item.accent || "#2563eb")) + '">' +
         '<div class="card-top">' + appIcon(item, false) + '<div class="card-meta">' + meta + "</div></div>" +
         "<h2>" + escapeHtml(item.name) + "</h2>" +
         '<p class="card-tagline">' + escapeHtml(item.tagline || item.description || "") + "</p>" +
@@ -248,7 +270,7 @@
       '<section class="content-section altstore-source-card">' +
         '<div class="eyebrow">AltStore 软件源</div>' +
         "<h2>" + escapeHtml(item.sourceName) + "</h2>" +
-        (item.sourceDescription ? '<p class="source-description">' + escapeHtml(item.sourceDescription) + "</p>" : "") +
+        (item.sourceDescription ? '<div class="source-description description-content">' + formatDescription(item.sourceDescription) + "</div>" : "") +
         (item.sourceWebsite ? '<a class="source-link" href="' + safeUrl(item.sourceWebsite) + '" target="_blank" rel="noopener noreferrer">访问软件源网站 ↗</a>' : "") +
         '<div class="source-facts">' +
           (item.developerName ? "<div><span>开发者</span><strong>" + escapeHtml(item.developerName) + "</strong></div>" : "") +
@@ -275,7 +297,7 @@
       }
 
       document.title = item.name + " · 阿灰de小黑屋 · 小工具，解决大问题！";
-      root.style.setProperty("--detail-accent", item.accent || "#2563eb");
+      root.style.setProperty("--detail-accent", item.kind === "altstore" ? "var(--site-accent)" : (item.accent || "#2563eb"));
       root.innerHTML =
         '<section class="detail-hero">' +
           '<a class="back-link" href="index.html"><span>←</span> 返回软件库</a>' +
@@ -290,19 +312,19 @@
         "</section>" +
         '<div class="detail-layout">' +
           '<div class="detail-content">' +
-            '<section class="content-section"><h2>软件介绍</h2><p class="lead">' + escapeHtml(item.description || "") + "</p></section>" +
+            '<section class="content-section"><h2>软件介绍</h2><div class="description-content">' + formatDescription(item.description) + "</div></section>" +
             altstoreDetails(item) +
             (item.features && item.features.length ? '<section class="content-section"><h2>功能概览</h2><div class="feature-grid">' + item.features.map(function (feature) {
               return '<article class="feature-card"><span class="feature-icon">' + icons.check + "</span><h3>" + escapeHtml(feature.title) + "</h3><p>" + escapeHtml(feature.text) + "</p></article>";
             }).join("") + "</div></section>" : "") +
-            '<section class="content-section"><h2>使用步骤</h2><ol class="step-list">' + (item.steps || []).map(function (step, index) {
+            (item.kind === "altstore" ? "" : '<section class="content-section"><h2>使用步骤</h2><ol class="step-list">' + (item.steps || []).map(function (step, index) {
               return '<li><span class="step-number">' + String(index + 1).padStart(2, "0") + "</span><p>" + escapeHtml(step) + "</p></li>";
-            }).join("") + "</ol></section>" +
+            }).join("") + "</ol></section>") +
             '<section class="content-section"><h2>运行要求</h2><ul class="requirement-list">' + (item.requirements || []).map(function (requirement) {
               return "<li>" + icons.check + "<span>" + escapeHtml(requirement) + "</span></li>";
             }).join("") + "</ul></section>" +
             '<section class="content-section"><h2>更新日志</h2><div class="changelog">' + (item.changelog || []).map(function (entry) {
-              return '<article><div class="changelog-head"><strong>v' + escapeHtml(entry.version) + "</strong><time>" + escapeHtml(entry.date) + "</time></div>" + (entry.meta ? '<div class="changelog-meta">' + escapeHtml(entry.meta) + "</div>" : "") + "<p>" + escapeHtml(entry.text) + "</p></article>";
+              return '<article><div class="changelog-head"><strong>v' + escapeHtml(entry.version) + "</strong><time>" + escapeHtml(entry.date) + "</time></div>" + (entry.meta ? '<div class="changelog-meta">' + escapeHtml(entry.meta) + "</div>" : "") + '<div class="changelog-description description-content">' + formatDescription(entry.text) + "</div></article>";
             }).join("") + "</div></section>" +
           "</div>" +
           '<aside class="download-panel">' +

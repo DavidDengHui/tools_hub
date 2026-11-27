@@ -18,30 +18,30 @@
   <script defer src="assets/app.js"></script>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="index.html" aria-label="阿灰de小黑屋首页">
-          <span class="brand-mark">
-            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 13 5 5l8 4a13 13 0 0 1 6 0l8-4-2 8v6c0 5-4 8-9 8s-9-3-9-8v-6Z" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="var(--site-on-accent)"/><circle cx="20" cy="17" r="1.6" fill="var(--site-on-accent)"/><path d="m14 22 2 1.5L18 22" stroke="var(--site-on-accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </span>
-          <span class="brand-text"><strong>阿灰de小黑屋</strong><small>AHUI'S TOOLBOX</small></span>
-        </a>
-        <nav class="site-nav" aria-label="主导航">
-          <a class="nav-link" href="#library">软件库</a>
-          <a class="nav-link" href="#about">关于</a>
-          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
-            <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">自动</span>
-          </button>
-        </nav>
-      </div>
-    </header>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="阿灰de小黑屋首页">
+        <span class="brand-mark">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 13 5 5l8 4a13 13 0 0 1 6 0l8-4-2 8v6c0 5-4 8-9 8s-9-3-9-8v-6Z" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="var(--site-on-accent)"/><circle cx="20" cy="17" r="1.6" fill="var(--site-on-accent)"/><path d="m14 22 2 1.5L18 22" stroke="var(--site-on-accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </span>
+        <span class="brand-text"><strong>阿灰de小黑屋</strong><small>AHUI'S TOOLBOX</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a class="nav-link" href="#library">软件库</a>
+        <a class="nav-about" href="#about">关于</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+          <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">自动</span>
+        </button>
+      </nav>
+    </div>
+  </header>
 
+  <div class="page-shell">
     <main>
       <section class="library" id="library">
         <div class="section-heading">
           <div><div class="eyebrow">软件库</div><h1>全部工具 <span class="tool-count" id="tool-count">0</span></h1></div>
-          <p>少而精的独立工具。新增工具只需修改根目录 <code>tools.json</code> 并补充介绍内容。</p>
+          <p>少而精的独立工具。新增工具只需在 Gitee 的 TOOLS_LIST Issue 评论区发布完整 JSON。</p>
         </div>
         <div class="software-grid" id="software-grid" aria-live="polite"></div>
         <div class="pagination" id="pagination" aria-label="工具分页"></div>
@@ -64,7 +64,7 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-inner"><span class="footer-brand">阿灰de小黑屋 · AHUI'S TOOLBOX</span><span>© <span id="year"></span> DavidDengHui. 工具仅供自有或获授权设备使用。</span></div>
+      <div class="footer-inner"><span class="footer-brand">阿灰de小黑屋</span><span>© <span id="year"></span> 小工具，解决大问题！</span></div>
     </footer>
   </div>
 </body>
