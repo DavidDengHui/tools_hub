@@ -5,7 +5,7 @@
     "shortName": "git_sync",
     "category": "效率工具",
     "tagline": "轻量 Git 仓库同步 Shell 脚本",
-    "description": "用于同步代码仓库的简单 Shell 脚本，适合在服务器或本地环境中定期拉取、推送多个仓库，并可结合 cron 实现自动同步。",
+    "description": "用于同步本地目录到远程 Git 仓库的 Shell 脚本，支持批量推送、失败重试与定时执行。\n\n• git_sync.sh：读取仓库配置并执行拉取、提交、推送与同步校验。",
     "version": "2022.04",
     "updated": "2022-04-10",
     "platforms": [
@@ -23,6 +23,12 @@
         "detail": "GitHub master 分支",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/git_sync/archive/refs/heads/master.zip",
         "size": "ZIP"
+      },
+      {
+        "label": "git_sync.sh",
+        "detail": "同步本地目录到远程 Git 仓库，支持批量推送与定时执行。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/git_sync/master/git_sync.sh",
+        "size": ""
       }
     ],
     "features": [

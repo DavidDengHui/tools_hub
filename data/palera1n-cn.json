@@ -5,7 +5,7 @@
     "shortName": "palera1n_cn",
     "category": "iOS 越狱",
     "tagline": "iOS 15–16 无根越狱工具中文版",
-    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备，附带 Linux 与 macOS 二进制、引导组件和 rootless 资源，方便在兼容设备上使用。",
+    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备。\n\n• palera1n.sh：主入口脚本，负责检测设备、准备依赖、调用 checkra1n 并引导 rootless 越狱流程。\n• binaries/：Linux 与 macOS 越狱组件。\n• rootless/：rootless 引导、SSH 与插件部署资源。",
     "version": "2023.02",
     "updated": "2023-02-10",
     "platforms": [
@@ -22,6 +22,12 @@
         "detail": "含 binaries 与 rootless 资源",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/palera1n_cn/archive/refs/heads/master.zip",
         "size": "ZIP"
+      },
+      {
+        "label": "palera1n.sh",
+        "detail": "palera1n 主入口脚本，检测设备并引导无根越狱流程。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/palera1n_cn/master/palera1n.sh",
+        "size": ""
       }
     ],
     "features": [
