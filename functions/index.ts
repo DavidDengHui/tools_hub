@@ -38,6 +38,16 @@ function proxyToolItem(item) {
       return { ...download, file: proxyGithubUrl(download.file) };
     });
   }
+  if (Array.isArray(copy.downloadVersions)) {
+    copy.downloadVersions = copy.downloadVersions.map(function (entry) {
+      return {
+        ...entry,
+        downloads: Array.isArray(entry.downloads) ? entry.downloads.map(function (download) {
+          return { ...download, file: proxyGithubUrl(download.file) };
+        }) : []
+      };
+    });
+  }
   if (copy.altstore && typeof copy.altstore === "object") {
     copy.altstore = { ...copy.altstore, iconURL: proxyGithubUrl(copy.altstore.iconURL) };
     if (Array.isArray(copy.altstore.versions)) {

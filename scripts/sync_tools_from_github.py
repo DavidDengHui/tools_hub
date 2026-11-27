@@ -171,6 +171,12 @@ def proxy_tool_item(item: dict[str, Any]) -> dict[str, Any]:
         for download in result["downloads"]:
             if isinstance(download, dict):
                 download["file"] = proxy_github_url(download.get("file"))
+    if isinstance(result.get("downloadVersions"), list):
+        for entry in result["downloadVersions"]:
+            if isinstance(entry, dict) and isinstance(entry.get("downloads"), list):
+                for download in entry["downloads"]:
+                    if isinstance(download, dict):
+                        download["file"] = proxy_github_url(download.get("file"))
     altstore = result.get("altstore")
     if isinstance(altstore, dict):
         altstore["iconURL"] = proxy_github_url(altstore.get("iconURL"))

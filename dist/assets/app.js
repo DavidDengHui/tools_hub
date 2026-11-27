@@ -46,6 +46,16 @@
         return { ...download, file: proxyGithubUrl(download.file) };
       });
     }
+    if (Array.isArray(copy.downloadVersions)) {
+      copy.downloadVersions = copy.downloadVersions.map(function (entry) {
+        return {
+          ...entry,
+          downloads: Array.isArray(entry.downloads) ? entry.downloads.map(function (download) {
+            return { ...download, file: proxyGithubUrl(download.file) };
+          }) : []
+        };
+      });
+    }
     if (copy.altstore && typeof copy.altstore === "object") {
       copy.altstore = { ...copy.altstore, iconURL: proxyGithubUrl(copy.altstore.iconURL) };
       if (Array.isArray(copy.altstore.versions)) {
@@ -331,6 +341,37 @@
     );
   }
 
+  function versionedDownloadPanel(item) {
+    const versions = Array.isArray(item.downloadVersions) ? item.downloadVersions : [];
+    const selectedIndex = Math.max(0, versions.findIndex(function (entry) { return !entry.prerelease; }));
+    const options = versions.map(function (entry, index) {
+      const stage = entry.prerelease ? "测试版" : "正式版";
+      return '<option value="' + index + '">v' + escapeHtml(entry.version || "—") + " · " + stage + (entry.date ? " · " + escapeHtml(entry.date) : "") + "</option>";
+    }).join("");
+    return (
+      '<aside class="download-panel">' +
+        '<div class="download-panel-head"><span class="feature-icon">' + icons.shield + '</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div>' +
+        "<h2>选择版本</h2>" +
+        '<label class="version-select-label" for="download-version-select">版本号</label>' +
+        '<select class="version-select" id="download-version-select">' + options + "</select>" +
+        '<div class="download-list" id="versioned-download-list">' + (versions[selectedIndex]?.downloads || []).map(function (download, index) { return downloadButton(download, index === 0); }).join("") + "</div>" +
+        '<p class="download-note">默认选择最新正式版；测试版会在版本号中标注。</p>' +
+      "</aside>"
+    );
+  }
+
+  function setupVersionedDownloads(item) {
+    if (!Array.isArray(item.downloadVersions) || !item.downloadVersions.length) return;
+    const select = document.querySelector("#download-version-select");
+    const list = document.querySelector("#versioned-download-list");
+    if (!select || !list) return;
+    select.addEventListener("change", function () {
+      const entry = item.downloadVersions[Number(select.value)];
+      if (!entry) return;
+      list.innerHTML = (entry.downloads || []).map(function (download, index) { return downloadButton(download, index === 0); }).join("");
+    });
+  }
+
   function shortDate(value) {
     return String(value || "").slice(0, 10);
   }
@@ -530,14 +571,16 @@
             (item.changelog && item.changelog.length ? '<section class="content-section"><h2>更新日志</h2>' + changelogTimeline(item.changelog) + "</section>" : "") +
           "</div>" +
           (item.kind === "altstore" ? altstoreDownloadPanel(item) :
+            (Array.isArray(item.downloadVersions) && item.downloadVersions.length ? versionedDownloadPanel(item) :
             '<aside class="download-panel">' +
               '<div class="download-panel-head"><span class="feature-icon">' + icons.shield + "</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div>" +
               "<h2>选择你的平台</h2>" +
               '<div class="download-list">' + (item.downloads || []).map(function (download, index) { return downloadButton(download, index === 0); }).join("") + "</div>" +
               '<p class="download-note">下载前请确认设备型号与系统版本。工具仅供自有或获授权设备使用。</p>' +
-            "</aside>") +
+            "</aside>")) +
         "</div>";
       setupAltstoreVersionPicker(item);
+      setupVersionedDownloads(item);
       setupSubscriptionCopy();
     } catch (error) {
       root.innerHTML = '<div class="empty-state"><h1>详情加载失败</h1><p>' + escapeHtml(error.message) + "</p></div>";

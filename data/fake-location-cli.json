@@ -17,75 +17,15 @@
     "page": "software.html?id=fake-location-cli",
     "downloads": [
       {
-        "label": "v1.5 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-28",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-protable.tar.gz",
-        "size": "82.2 MB"
-      },
-      {
-        "label": "v1.5 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-28",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.4 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-protable.tar.gz",
-        "size": "83.4 MB"
-      },
-      {
-        "label": "v1.4 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.3 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-protable.tar.gz",
-        "size": "83.4 MB"
-      },
-      {
-        "label": "v1.3 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.2 Windows 便携版（正式版）",
+        "label": "Windows 便携版",
         "detail": "GitHub Release · 2026-09-26",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-protable.tar.gz",
         "size": "98.5 MB"
       },
       {
-        "label": "v1.2 源码包（正式版）",
+        "label": "源码包",
         "detail": "GitHub Release · 2026-09-26",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.1 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-25",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-protable.tar.gz",
-        "size": "98.3 MB"
-      },
-      {
-        "label": "v1.1 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-25",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.0 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-23",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-protable.tar.gz",
-        "size": "98.4 MB"
-      },
-      {
-        "label": "v1.0 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-23",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-master.tar.gz",
         "size": ""
       }
     ],
@@ -149,6 +89,122 @@
         "date": "2026-09-23",
         "text": "• 首次发布便携式 Windows iPhone GPS 模拟工具。\n• 内置 Python、pymobiledevice3、Apple USB 驱动与 DDI。\n• 添加 GPL-3.0 许可证。",
         "meta": "测试版 · GitHub Release"
+      }
+    ],
+    "downloadVersions": [
+      {
+        "version": "1.5",
+        "date": "2026-09-28",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-28",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-protable.tar.gz",
+            "size": "82.2 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-28",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.4",
+        "date": "2026-09-26",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-protable.tar.gz",
+            "size": "83.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.3",
+        "date": "2026-09-26",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-protable.tar.gz",
+            "size": "83.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.2",
+        "date": "2026-09-26",
+        "prerelease": false,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-protable.tar.gz",
+            "size": "98.5 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.1",
+        "date": "2026-09-25",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-25",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-protable.tar.gz",
+            "size": "98.3 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-25",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-09-23",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-23",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-protable.tar.gz",
+            "size": "98.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-23",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
       }
     ]
   }
