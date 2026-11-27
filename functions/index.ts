@@ -42,14 +42,17 @@ function normalizeAltStore(source) {
     const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
     versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
     const latest = versions[0] || {};
-    const id = String(app.identifier || app.name || "").trim();
+    const id = String(app.identifier || app.bundleIdentifier || app.name || "").trim();
+    const licenseNotes = versions.map(function (version) {
+      return [version.requiresLicense ? "需要授权" : "", version.trialNote || ""].filter(Boolean).join("；");
+    }).filter(Boolean);
     return {
       id: id,
       name: String(app.name || id),
       shortName: String(app.name || id),
       category: "AltStore 软件源",
-      tagline: String(app.subtitle || source.subtitle || "来自 AltStore 软件源"),
-      description: String(latest.description || app.description || source.subtitle || ""),
+      tagline: String(app.subtitle || latest.tagline || source.subtitle || "来自 AltStore 软件源"),
+      description: String(latest.localizedDescription || latest.description || app.localizedDescription || app.description || source.description || source.subtitle || ""),
       version: String(latest.version || ""),
       updated: String(latest.date || ""),
       platforms: ["iOS", "iPadOS"],
@@ -59,20 +62,28 @@ function normalizeAltStore(source) {
       minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
       permissions: app.permissions || [],
       sourceName: String(source.name || "AltStore 软件源"),
+      sourceDescription: String(source.description || ""),
       sourceWebsite: String(source.website || ""),
+      sourceNews: Array.isArray(source.news) ? source.news : [],
       kind: "altstore",
       altstore: app,
       downloads: latest.downloadURL ? [{
         label: "下载 v" + String(latest.version || "最新版"),
-        detail: [latest.size ? formatSize(latest.size) : "", latest.minOSVersion ? "最低 " + latest.minOSVersion : ""].filter(Boolean).join(" · "),
+        detail: [latest.size ? formatSize(latest.size) : "", latest.minOSVersion ? "最低 " + latest.minOSVersion : "", latest.buildVersion ? "Build " + latest.buildVersion : ""].filter(Boolean).join(" · "),
         file: latest.downloadURL,
         size: formatSize(latest.size)
       }] : [],
       features: [],
       steps: ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
-      requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源"].filter(Boolean),
+      requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源", licenseNotes[0] || ""].filter(Boolean),
       changelog: versions.map(function (version) {
-        return { version: version.version || "", date: version.date || "", text: version.description || version.releaseNotes || "" };
+        const meta = [version.buildVersion ? "Build " + version.buildVersion : "", version.systemImage || "", version.requiresLicense ? "需要授权" : "免费版", version.trialNote || ""].filter(Boolean).join(" · ");
+        return {
+          version: version.version || "",
+          date: version.date || "",
+          text: version.localizedDescription || version.description || version.releaseNotes || "",
+          meta: meta
+        };
       })
     };
   }).filter(function (item) { return item.id; });
@@ -101,11 +112,16 @@ async function fetchTools() {
   if (!response.ok) throw new Error("gitee_unavailable");
   const comments = await response.json();
   if (!Array.isArray(comments)) throw new Error("gitee_invalid_response");
-  for (const comment of comments.slice().reverse()) {
+  const merged = new Map();
+  for (const comment of comments) {
     const tools = normalizePayload(extractJson(comment.body));
-    if (tools && tools.length) return tools;
+    if (!tools) continue;
+    for (const item of tools) {
+      if (item && item.id) merged.set(String(item.id), item);
+    }
   }
-  throw new Error("tools_not_found");
+  if (!merged.size) throw new Error("tools_not_found");
+  return Array.from(merged.values());
 }
 
 function altstoreSource(tools) {

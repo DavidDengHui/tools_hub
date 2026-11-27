@@ -58,14 +58,17 @@
       const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
       versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
       const latest = versions[0] || {};
-      const id = String(app.identifier || app.name || "").trim();
+      const id = String(app.identifier || app.bundleIdentifier || app.name || "").trim();
+      const licenseNotes = versions.map(function (version) {
+        return [version.requiresLicense ? "需要授权" : "", version.trialNote || ""].filter(Boolean).join("；");
+      }).filter(Boolean);
       return {
         id: id,
         name: String(app.name || id),
         shortName: String(app.name || id),
         category: "AltStore 软件源",
-        tagline: String(app.subtitle || source.subtitle || "来自 AltStore 软件源"),
-        description: String(latest.description || app.description || source.subtitle || ""),
+        tagline: String(app.subtitle || latest.tagline || source.subtitle || "来自 AltStore 软件源"),
+        description: String(latest.localizedDescription || latest.description || app.localizedDescription || app.description || source.description || source.subtitle || ""),
         version: String(latest.version || ""),
         updated: String(latest.date || ""),
         platforms: ["iOS", "iPadOS"],
@@ -75,20 +78,29 @@
         minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
         permissions: app.permissions || [],
         sourceName: String(source.name || "AltStore 软件源"),
+        sourceDescription: String(source.description || ""),
         sourceWebsite: String(source.website || ""),
+        sourceNews: Array.isArray(source.news) ? source.news : [],
         kind: "altstore",
         altstore: app,
         downloads: latest.downloadURL ? [{
           label: "下载 v" + String(latest.version || "最新版"),
-          detail: [formatSize(latest.size), latest.minOSVersion ? "最低 " + latest.minOSVersion : ""].filter(Boolean).join(" · "),
+          detail: [formatSize(latest.size), latest.minOSVersion ? "最低 " + latest.minOSVersion : "", latest.buildVersion ? "Build " + latest.buildVersion : ""].filter(Boolean).join(" · "),
           file: latest.downloadURL,
           size: formatSize(latest.size)
         }] : [],
         features: [],
         steps: ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
-        requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源"].filter(Boolean),
-        changelog: versions.map(function (version) {
-          return { version: version.version || "", date: version.date || "", text: version.description || version.releaseNotes || "" };
+        requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源", licenseNotes[0] || ""].filter(Boolean),
+        changelog: versions.map(function (version, index) {
+          const meta = [version.buildVersion ? "Build " + version.buildVersion : "", version.systemImage || "", version.requiresLicense ? "需要授权" : "免费版", version.trialNote || ""].filter(Boolean).join(" · ");
+          return {
+            version: version.version || "",
+            date: version.date || "",
+            text: version.localizedDescription || version.description || version.releaseNotes || "",
+            meta: meta,
+            licenseNote: index === 0 ? licenseNotes[index] : ""
+          };
         })
       };
     }).filter(function (item) { return item.id; });
@@ -104,19 +116,24 @@
     return null;
   }
 
-  function latestToolsFromComments(comments) {
-    for (const comment of comments.slice().reverse()) {
+  function toolsFromComments(comments) {
+    const merged = new Map();
+    for (const comment of comments) {
       const tools = normalizePayload(extractJson(comment.body));
-      if (tools && tools.length) return tools;
+      if (!tools) continue;
+      for (const item of tools) {
+        if (item && item.id) merged.set(String(item.id), item);
+      }
     }
-    throw new Error("TOOLS_LIST 评论中还没有可识别的工具或 AltStore 软件源 JSON");
+    if (!merged.size) throw new Error("TOOLS_LIST 评论中还没有可识别的工具或 AltStore 软件源 JSON");
+    return Array.from(merged.values());
   }
 
   async function loadTools() {
     try {
       const response = await fetch(GITEE_COMMENTS_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("Gitee 直连失败");
-      return latestToolsFromComments(await response.json());
+      return toolsFromComments(await response.json());
     } catch (_error) {
       try {
         const response = await fetch("/functions/v1/app/api/tools", { cache: "no-store" });
@@ -216,13 +233,20 @@
     const permissions = Array.isArray(item.permissions)
       ? item.permissions.map(function (permission) {
           if (typeof permission === "string") return "<li>" + escapeHtml(permission) + "</li>";
-          return "<li>" + escapeHtml(permission.name || permission.title || JSON.stringify(permission)) + "</li>";
+          const label = [permission.name || permission.title || "", permission.usageDescription || ""].filter(Boolean).join(" — ");
+          return "<li>" + escapeHtml(label || JSON.stringify(permission)) + "</li>";
+        }).join("")
+      : "";
+    const news = Array.isArray(item.sourceNews)
+      ? item.sourceNews.map(function (entry) {
+          return '<article class="source-news-item"><strong>' + escapeHtml(entry.title || "") + "</strong><time>" + escapeHtml(entry.date || "") + "</time><p>" + escapeHtml(entry.caption || "") + "</p></article>";
         }).join("")
       : "";
     return (
       '<section class="content-section altstore-source-card">' +
         '<div class="eyebrow">AltStore 软件源</div>' +
         "<h2>" + escapeHtml(item.sourceName) + "</h2>" +
+        (item.sourceDescription ? '<p class="source-description">' + escapeHtml(item.sourceDescription) + "</p>" : "") +
         (item.sourceWebsite ? '<a class="source-link" href="' + safeUrl(item.sourceWebsite) + '" target="_blank" rel="noopener noreferrer">访问软件源网站 ↗</a>' : "") +
         '<div class="source-facts">' +
           (item.developerName ? "<div><span>开发者</span><strong>" + escapeHtml(item.developerName) + "</strong></div>" : "") +
@@ -230,6 +254,7 @@
           "<div><span>当前版本</span><strong>v" + escapeHtml(item.version || "—") + "</strong></div>" +
         "</div>" +
         (permissions ? '<h3>权限说明</h3><ul class="permission-list">' + permissions + "</ul>" : "") +
+        (news ? '<h3>软件源动态</h3><div class="source-news">' + news + "</div>" : "") +
       "</section>"
     );
   }
@@ -275,7 +300,7 @@
               return "<li>" + icons.check + "<span>" + escapeHtml(requirement) + "</span></li>";
             }).join("") + "</ul></section>" +
             '<section class="content-section"><h2>更新日志</h2><div class="changelog">' + (item.changelog || []).map(function (entry) {
-              return '<article><div class="changelog-head"><strong>v' + escapeHtml(entry.version) + "</strong><time>" + escapeHtml(entry.date) + "</time></div><p>" + escapeHtml(entry.text) + "</p></article>";
+              return '<article><div class="changelog-head"><strong>v' + escapeHtml(entry.version) + "</strong><time>" + escapeHtml(entry.date) + "</time></div>" + (entry.meta ? '<div class="changelog-meta">' + escapeHtml(entry.meta) + "</div>" : "") + "<p>" + escapeHtml(entry.text) + "</p></article>";
             }).join("") + "</div></section>" +
           "</div>" +
           '<aside class="download-panel">' +

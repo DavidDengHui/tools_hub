@@ -184,6 +184,12 @@ svg { display: block; width: 1.25em; height: 1.25em; }
 .content-section h2 { margin: 0 0 18px; font-size: 25px; letter-spacing: -0.03em; }
 .altstore-source-card { padding: 26px; border: 1px solid var(--site-border); border-radius: 20px; background: linear-gradient(135deg, var(--accent-soft), var(--site-surface)); }
 .source-link { display: inline-flex; align-items: center; gap: 6px; color: var(--site-accent); font-size: 13px; font-weight: 750; }
+.source-description { margin: 12px 0 0; color: var(--site-muted); font-size: 14px; line-height: 1.75; }
+.source-news { display: grid; gap: 10px; }
+.source-news-item { padding: 14px 16px; border: 1px solid var(--site-border); border-radius: 13px; background: var(--site-surface); }
+.source-news-item strong { display: block; font-size: 14px; }
+.source-news-item time { display: block; margin-top: 3px; color: var(--site-muted); font-size: 11px; }
+.source-news-item p { margin: 7px 0 0; color: var(--site-muted); font-size: 13px; }
 .source-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
 .source-facts div { padding: 13px 14px; border: 1px solid var(--site-border); border-radius: 13px; background: var(--site-surface); }
 .source-facts span { display: block; color: var(--site-muted); font-size: 11px; }
@@ -208,7 +214,8 @@ svg { display: block; width: 1.25em; height: 1.25em; }
 .changelog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .changelog-head strong { font-size: 14px; }
 .changelog-head time { color: var(--site-muted); font-size: 12px; }
-.changelog p { margin: 7px 0 0; color: var(--site-fg); font-size: 14px; }
+.changelog-meta { margin-top: 6px; color: var(--site-accent); font-size: 11px; font-weight: 700; }
+.changelog p { margin: 7px 0 0; color: var(--site-fg); font-size: 14px; white-space: pre-line; }
 .download-panel { position: sticky; top: 100px; padding: 24px; border: 1px solid var(--site-border); border-radius: calc(var(--site-radius) + 2px); background: var(--site-surface); box-shadow: var(--shadow-lg); }
 .download-panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
 .download-panel-head strong { display: block; font-size: 14px; }

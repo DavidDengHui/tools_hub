@@ -68,15 +68,20 @@ def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
     for app in source.get("apps", []):
         versions = sorted(app.get("versions", []), key=lambda item: str(item.get("date", "")), reverse=True)
         latest = versions[0] if versions else {}
-        tool_id = str(app.get("identifier") or app.get("name") or "").strip()
+        tool_id = str(app.get("identifier") or app.get("bundleIdentifier") or app.get("name") or "").strip()
         if not tool_id:
             continue
+        license_notes = [
+            "；".join(filter(None, ["需要授权" if version.get("requiresLicense") else "", version.get("trialNote") or ""]))
+            for version in versions
+        ]
+        license_notes = [note for note in license_notes if note]
         tools.append({
             "id": tool_id,
             "name": app.get("name") or tool_id,
             "category": "AltStore 软件源",
-            "tagline": app.get("subtitle") or source.get("subtitle") or "来自 AltStore 软件源",
-            "description": latest.get("description") or app.get("description") or source.get("subtitle") or "",
+            "tagline": app.get("subtitle") or latest.get("tagline") or source.get("subtitle") or "来自 AltStore 软件源",
+            "description": latest.get("localizedDescription") or latest.get("description") or app.get("localizedDescription") or app.get("description") or source.get("description") or source.get("subtitle") or "",
             "version": latest.get("version", ""),
             "updated": latest.get("date", ""),
             "platforms": ["iOS", "iPadOS"],
@@ -86,7 +91,9 @@ def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
             "minOSVersion": latest.get("minOSVersion") or app.get("minOSVersion", ""),
             "permissions": app.get("permissions", []),
             "sourceName": source.get("name", "AltStore 软件源"),
+            "sourceDescription": source.get("description", ""),
             "sourceWebsite": source.get("website", ""),
+            "sourceNews": source.get("news", []),
             "kind": "altstore",
             "altstore": app,
             "downloads": [{
@@ -97,11 +104,17 @@ def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
             }] if latest.get("downloadURL") else [],
             "features": [],
             "steps": ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
-            "requirements": [latest.get("minOSVersion", "支持 AltStore 的 iOS/iPadOS 设备")],
+            "requirements": [latest.get("minOSVersion", "支持 AltStore 的 iOS/iPadOS 设备")] + ([license_notes[0]] if license_notes else []),
             "changelog": [{
                 "version": version.get("version", ""),
                 "date": version.get("date", ""),
-                "text": version.get("description") or version.get("releaseNotes", "")
+                "text": version.get("localizedDescription") or version.get("description") or version.get("releaseNotes", ""),
+                "meta": " · ".join(filter(None, [
+                    "Build " + str(version["buildVersion"]) if version.get("buildVersion") else "",
+                    version.get("systemImage") or "",
+                    "需要授权" if version.get("requiresLicense") else "免费版",
+                    version.get("trialNote") or ""
+                ]))
             } for version in versions]
         })
     return tools
@@ -140,19 +153,26 @@ def validate_tools(value: Any) -> list[dict[str, Any]]:
 def main() -> int:
     args = parse_args()
     comments = fetch_comments(args.owner, args.repo, args.issue_number)
-    for comment in reversed(comments):
+    merged: dict[str, dict[str, Any]] = {}
+    source_comment_ids = []
+    for comment in comments:
         try:
             tools = validate_tools(normalize_payload(extract_json(str(comment.get("body", "")))))
         except ValueError:
             continue
-        if args.check:
-            print(f"校验通过：最新有效评论 {comment.get('id')}，共 {len(tools)} 个工具")
-            return 0
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(tools, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"已从评论 {comment.get('id')} 同步 {len(tools)} 个工具到 {args.output}")
+        source_comment_ids.append(str(comment.get("id")))
+        for item in tools:
+            merged[str(item["id"])] = item
+    if not merged:
+        raise RuntimeError("TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组或 AltStore 软件源")
+    tools = list(merged.values())
+    if args.check:
+        print(f"校验通过：{len(source_comment_ids)} 条有效评论，合并后共 {len(tools)} 个工具")
         return 0
-    raise RuntimeError("TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(tools, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"已从 {len(source_comment_ids)} 条评论同步 {len(tools)} 个工具到 {args.output}")
+    return 0
 
 
 if __name__ == "__main__":
