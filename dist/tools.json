@@ -297,13 +297,13 @@
       "iPadOS"
     ],
     "accent": "#1E8FC7",
-    "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+    "iconURL": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
     "developerName": "kolbicz",
     "minOSVersion": "26.0",
     "permissions": [],
     "sourceName": "Worse Query Files",
     "sourceDescription": "AltStore / SideStore source for WQ Files by kolbicz.",
-    "sourceWebsite": "https://github.com/kolbicz/WQFiles",
+    "sourceWebsite": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles",
     "sourceNews": [],
     "kind": "altstore",
     "altstore": {
@@ -312,7 +312,7 @@
       "developerName": "kolbicz",
       "subtitle": "File manager for iOS 26 and 27 (worse_query)",
       "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27, built on the worse_query sandbox technique. No jailbreak and no kernel exploit.\n\n• Browse every app's data container, app groups, extension and daemon containers\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner\n• Shortcuts actions for files, cache cleaning and app backups\n\niOS 26 and 27 (tested on 26.7.1, 27.0.1 and 27.2.1; on iOS 26, System Data and System Groups are not available). Needs a signer that keeps the App Group entitlement (AltStore, SideStore or Impactor; not Sideloadly).",
-      "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+      "iconURL": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
       "tintColor": "#1E8FC7",
       "category": "utilities",
       "versions": [
@@ -321,7 +321,7 @@
           "buildVersion": "115",
           "date": "2026-11-26",
           "size": 2268148,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
           "localizedDescription": "Shortcuts actions for files and apps (list, get, save, copy, move, rename, delete, clean caches, back up), a working update check, and many fixes from a full code review: safer restores and imports, fewer hangs, faster lists.",
           "minOSVersion": "26.0"
         },
@@ -330,7 +330,7 @@
           "buildVersion": "114",
           "date": "2026-11-21",
           "size": 2199929,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.20/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.20/WQFiles.ipa",
           "localizedDescription": "Imports Apps Manager backups (.adbk), says when another app is using a file instead of showing errno 35, and keeps an app's database and its -wal/-shm files together.",
           "minOSVersion": "26.0"
         },
@@ -339,7 +339,7 @@
           "buildVersion": "113",
           "date": "2026-11-20",
           "size": 2182170,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.19/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.19/WQFiles.ipa",
           "localizedDescription": "Optional App Store icons for other apps (Settings → App Store Icons), fixes apps with one-word bundle ids (like Pinterest) and the empty gap above the Apps list on iOS 27, and keeps the Backups tab working on iOS 27 beta 5.",
           "minOSVersion": "26.0"
         },
@@ -348,7 +348,7 @@
           "buildVersion": "106",
           "date": "2026-11-17",
           "size": 2171189,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.18/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.18/WQFiles.ipa",
           "localizedDescription": "Custom inspectors (read-only JavaScript, install from a .zip), your own folders and files in the Cache Cleaner, and Japanese.",
           "minOSVersion": "26.0"
         },
@@ -357,7 +357,7 @@
           "buildVersion": "105",
           "date": "2026-11-17",
           "size": 2089006,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.17/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.17/WQFiles.ipa",
           "localizedDescription": "Fixes LiveContainer setups where every folder was refused, SQLite restore with -wal files, lossless SQLite and plist edits, and backups listed newest first.",
           "minOSVersion": "26.0"
         },
@@ -366,7 +366,7 @@
           "buildVersion": "101",
           "date": "2026-11-16",
           "size": 2078252,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.16/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.16/WQFiles.ipa",
           "localizedDescription": "Works inside LiveContainer again. Cache Cleaner: Clean is ready after a scan, plus Invert Selection. Wi-Fi uploads stop with sharing.",
           "minOSVersion": "26.0"
         },
@@ -375,7 +375,7 @@
           "buildVersion": "100",
           "date": "2026-11-16",
           "size": 2076710,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.15/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.15/WQFiles.ipa",
           "localizedDescription": "Recognizes iOS 27.3 beta 2+, where Apple patched worse_query. The access cache repairs itself when another app in the App Group broke it.",
           "minOSVersion": "26.0"
         },
@@ -384,7 +384,7 @@
           "buildVersion": "99",
           "date": "2026-11-16",
           "size": 2071017,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.14/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.14/WQFiles.ipa",
           "localizedDescription": "Show Folder Sizes, empty folder hints, Colored Cards with a pickable color, themed tiles; WQ Files is back in the Files app; fixes wrong app names on iOS 26.5 and the Crash Logs note.",
           "minOSVersion": "26.0"
         },
@@ -393,7 +393,7 @@
           "buildVersion": "96",
           "date": "2026-11-16",
           "size": 2053060,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.13/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.13/WQFiles.ipa",
           "localizedDescription": "Apps and Cache Cleaner scans are fast again (more than twice as fast as 0.9.11 and 0.9.12).",
           "minOSVersion": "26.0"
         },
@@ -402,7 +402,7 @@
           "buildVersion": "94",
           "date": "2026-11-16",
           "size": 2053202,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.12/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.12/WQFiles.ipa",
           "localizedDescription": "Wi-Fi Sharing: browse, download and upload files from any browser on the same Wi-Fi. Themes with importable .wqtheme files, Recent folders and files, progress bars, and a fix for a frozen screen.",
           "minOSVersion": "26.0"
         },
@@ -411,7 +411,7 @@
           "buildVersion": "92",
           "date": "2026-11-15",
           "size": 1969224,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.11/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.11/WQFiles.ipa",
           "localizedDescription": "Vietnamese translation. Apps and Clean scans keep running across tabs and app restarts, with Pause/Resume and a spinner or clock in the tab bar.",
           "minOSVersion": "26.0"
         },
@@ -420,7 +420,7 @@
           "buildVersion": "90",
           "date": "2026-11-15",
           "size": 1918805,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.10/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.10/WQFiles.ipa",
           "localizedDescription": "Fixes installed apps missing from Apps, App Data and Extension Data (e.g. on iOS 26.5).",
           "minOSVersion": "26.0"
         },
@@ -429,7 +429,7 @@
           "buildVersion": "89",
           "date": "2026-11-15",
           "size": 1918433,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.9/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.9/WQFiles.ipa",
           "localizedDescription": "App Groups now show their names on iOS 27.2+. Plain Background option, dark and tinted app icon, files you can't open are dimmed, and a clear notice on iOS 18 and older.",
           "minOSVersion": "26.0"
         },
@@ -438,7 +438,7 @@
           "buildVersion": "88",
           "date": "2026-11-14",
           "size": 817121,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.8/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.8/WQFiles.ipa",
           "localizedDescription": "Reset Access Cache is now in Settings → Troubleshooting (both designs). The Log explains why access is blocked and logs a repeated failure only once.",
           "minOSVersion": "26.0"
         },
@@ -447,7 +447,7 @@
           "buildVersion": "87",
           "date": "2026-11-14",
           "size": 814659,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.7/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.7/WQFiles.ipa",
           "localizedDescription": "New design: Home with container cards, tabs for Apps, Clean and Backups, Settings behind the gear. The previous design stays available (Settings → New Design). New screens translated into every language.",
           "minOSVersion": "26.0"
         },
@@ -456,7 +456,7 @@
           "buildVersion": "81",
           "date": "2026-11-13",
           "size": 780279,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.6/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.6/WQFiles.ipa",
           "localizedDescription": "New: Search Inside Folders, Largest Files, Get Info, Duplicate, Copy to Folder, Favorites, Reopen Last Folder, update notice, Extract and Open for ZIPs, Thai. Safer SQLite save and app restore. Fixed: app backups could come out empty; app names and missing app folders on iOS versions with an unknown app database layout.",
           "minOSVersion": "26.0"
         },
@@ -465,7 +465,7 @@
           "buildVersion": "73",
           "date": "2026-11-12",
           "size": 715465,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.5/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.5/WQFiles.ipa",
           "localizedDescription": "New: iOS 27.3 beta, Turkish, flags in the language list, Replace All when importing several files, Rename in Select, restore edited backups. Many safety fixes from a code review (folder delete, SQLite backups, ZIP, hex and plist editors, media).",
           "minOSVersion": "26.0"
         },
@@ -474,7 +474,7 @@
           "buildVersion": "69",
           "date": "2026-11-12",
           "size": 647595,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.4/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.4/WQFiles.ipa",
           "localizedDescription": "New: delete folders with everything in them (backed up, restorable), Polish and Russian, filters in App Data, version in the device strip, Reset Access Cache. Fixed: backups with sockets, Share as ZIP of app folders, app names.",
           "minOSVersion": "26.0"
         },
@@ -483,7 +483,7 @@
           "buildVersion": "59",
           "date": "2026-11-11",
           "size": 559984,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.3/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.3/WQFiles.ipa",
           "localizedDescription": "New: startup check (stops with what failed instead of empty lists when access breaks), Recently Deleted under Backups. Cache Cleaner progress bar.",
           "minOSVersion": "26.0"
         },
@@ -492,7 +492,7 @@
           "buildVersion": "52",
           "date": "2026-11-11",
           "size": 535984,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.2/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.2/WQFiles.ipa",
           "localizedDescription": "New: edit SQLite databases (Edit, then Save writes back with a backup and integrity check). Korean translation. Fixed: Arabic corrections, empty app lists after an iOS update.",
           "minOSVersion": "26.0"
         },
@@ -501,7 +501,7 @@
           "buildVersion": "50",
           "date": "2026-11-11",
           "size": 493734,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.1/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.1/WQFiles.ipa",
           "localizedDescription": "Now in Simplified Chinese, Arabic, German, Italian and Spanish, with a Language setting. New: Import as Backup, Keep Data Before Restore, media streams instead of copying, offloaded apps and App Bundles (iOS 27). Apps and the Cache Cleaner reopen instantly.",
           "minOSVersion": "26.0"
         },
@@ -510,7 +510,7 @@
           "buildVersion": "38",
           "date": "2026-11-11",
           "size": 359440,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.9/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9/WQFiles.ipa",
           "localizedDescription": "Select, move across apps, compress and extract ZIPs; import several files or whole folders. New: syntax highlighting, media player, Apps filter, bundle IDs and Copy Bundle ID, restore from App Backups, Allow Deleting and Show Item Counts settings. Fixed: iOS 26.5 app list, deleting locked files. Signing: use AltStore, SideStore or Impactor (Sideloadly drops the App Group).",
           "minOSVersion": "26.0"
         },
@@ -519,7 +519,7 @@
           "buildVersion": "34",
           "date": "2026-11-10",
           "size": 320067,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.8/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.8/WQFiles.ipa",
           "localizedDescription": "Apps show up in seconds on every iOS version (no more long first scan); full scans only when needed and after you agree. New: sorting, A–Z sidebar, read-only SQLite viewer, swipe to delete, signing check at launch. Preliminary iOS 26 support.",
           "minOSVersion": "26.0"
         },
@@ -528,7 +528,7 @@
           "buildVersion": "26",
           "date": "2026-11-10",
           "size": 295895,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.7/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.7/WQFiles.ipa",
           "localizedDescription": "iOS 27.2: app names are back. iOS 26 (26.0 – 26.7.2) is supported. Faster scans that are remembered, swipe to delete in the file browser, and a more detailed Log.",
           "minOSVersion": "26.0"
         },
@@ -537,7 +537,7 @@
           "buildVersion": "6",
           "date": "2026-11-09",
           "size": 274646,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.6/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.6/WQFiles.ipa",
           "localizedDescription": "Cooler, faster scans (one shared pass, fewer cores); manage and delete backups, stop a cache clean, cancel ZIP exports; checked backups and restores; signing help in the README. Requires iOS 27.",
           "minOSVersion": "27.0"
         },
@@ -546,7 +546,7 @@
           "buildVersion": "5",
           "date": "2026-11-09",
           "size": 220846,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.5/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.5/WQFiles.ipa",
           "localizedDescription": "AltStore/SideStore source; safer saves and restores (rollback, interrupted-restore recovery, no overwriting changed files); Log shows version, device and iOS.",
           "minOSVersion": "27.0"
         },
@@ -555,7 +555,7 @@
           "buildVersion": "4",
           "date": "2026-11-09",
           "size": 208625,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.4/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.4/WQFiles.ipa",
           "localizedDescription": "Plist editor, hex viewer/editor, Open As, search bar, Home button, readable paths.",
           "minOSVersion": "27.0"
         },
@@ -564,7 +564,7 @@
           "buildVersion": "3",
           "date": "2026-11-09",
           "size": 178674,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.3/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.3/WQFiles.ipa",
           "localizedDescription": "Safer backups and restores; large files are streamed.",
           "minOSVersion": "27.0"
         },
@@ -573,7 +573,7 @@
           "buildVersion": "2",
           "date": "2026-11-09",
           "size": 173725,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.2/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.2/WQFiles.ipa",
           "localizedDescription": "Fixed: apps you installed were missing.",
           "minOSVersion": "27.0"
         },
@@ -582,7 +582,7 @@
           "buildVersion": "1",
           "date": "2026-11-09",
           "size": 173183,
-          "downloadURL": "https://github.com/kolbicz/WQFiles/releases/download/v0.1/WQFiles.ipa",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.1/WQFiles.ipa",
           "localizedDescription": "First release.",
           "minOSVersion": "27.0"
         }
@@ -598,7 +598,7 @@
       {
         "label": "下载 v0.9.30",
         "detail": "26.0",
-        "file": "https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
+        "file": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
         "size": 2268148
       }
     ],
@@ -812,74 +812,74 @@
     "downloads": [
       {
         "label": "v1.5 Windows 便携版（测试版）",
-        "detail": "Gitee Release · 2026-09-28",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-protable.tar.gz",
+        "detail": "GitHub Release · 2026-09-28",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-protable.tar.gz",
         "size": "82.2 MB"
       },
       {
         "label": "v1.5 源码包（测试版）",
-        "detail": "Gitee Release · 2026-09-28",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-master.tar.gz",
+        "detail": "GitHub Release · 2026-09-28",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-master.tar.gz",
         "size": ""
       },
       {
         "label": "v1.4 Windows 便携版（测试版）",
-        "detail": "Gitee Release · 2026-09-26",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-protable.tar.gz",
+        "detail": "GitHub Release · 2026-09-26",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-protable.tar.gz",
         "size": "83.4 MB"
       },
       {
         "label": "v1.4 源码包（测试版）",
-        "detail": "Gitee Release · 2026-09-26",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-master.tar.gz",
+        "detail": "GitHub Release · 2026-09-26",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-master.tar.gz",
         "size": ""
       },
       {
         "label": "v1.3 Windows 便携版（测试版）",
-        "detail": "Gitee Release · 2026-09-26",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-protable.tar.gz",
+        "detail": "GitHub Release · 2026-09-26",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-protable.tar.gz",
         "size": "83.4 MB"
       },
       {
         "label": "v1.3 源码包（测试版）",
-        "detail": "Gitee Release · 2026-09-26",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-master.tar.gz",
+        "detail": "GitHub Release · 2026-09-26",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-master.tar.gz",
         "size": ""
       },
       {
         "label": "v1.2 Windows 便携版（正式版）",
-        "detail": "Gitee Release · 2026-09-26",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-protable.tar.gz",
+        "detail": "GitHub Release · 2026-09-26",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-protable.tar.gz",
         "size": "98.5 MB"
       },
       {
         "label": "v1.2 源码包（正式版）",
-        "detail": "Gitee Release · 2026-09-26",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-master.tar.gz",
+        "detail": "GitHub Release · 2026-09-26",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-master.tar.gz",
         "size": ""
       },
       {
         "label": "v1.1 Windows 便携版（测试版）",
-        "detail": "Gitee Release · 2026-09-25",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-protable.tar.gz",
+        "detail": "GitHub Release · 2026-09-25",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-protable.tar.gz",
         "size": "98.3 MB"
       },
       {
         "label": "v1.1 源码包（测试版）",
-        "detail": "Gitee Release · 2026-09-25",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-master.tar.gz",
+        "detail": "GitHub Release · 2026-09-25",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-master.tar.gz",
         "size": ""
       },
       {
         "label": "v1.0 Windows 便携版（测试版）",
-        "detail": "Gitee Release · 2026-09-23",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-protable.tar.gz",
+        "detail": "GitHub Release · 2026-09-23",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-protable.tar.gz",
         "size": "98.4 MB"
       },
       {
         "label": "v1.0 源码包（测试版）",
-        "detail": "Gitee Release · 2026-09-23",
-        "file": "https://gitee.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-master.tar.gz",
+        "detail": "GitHub Release · 2026-09-23",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-master.tar.gz",
         "size": ""
       }
     ],
@@ -912,37 +912,37 @@
         "version": "1.5",
         "date": "2026-09-28",
         "text": "• 新增通过 Bonjour/mDNS 发现 Wi-Fi iPhone 的能力。\n• 新增 flc devices pair-host，支持 iOS 27+ 无线配对流程。\n• 统一便携包与源码包运行时，完善无线设备浏览说明。",
-        "meta": "测试版 · Gitee Release"
+        "meta": "测试版 · GitHub Release"
       },
       {
         "version": "1.4",
         "date": "2026-09-26",
         "text": "• 将无线功能整合进 flc devices 命令组。\n• 加入结构化日志与坐标边界校验。\n• 精简便携包，只保留必要的 cryptexd DDI 组件。",
-        "meta": "测试版 · Gitee Release"
+        "meta": "测试版 · GitHub Release"
       },
       {
         "version": "1.3",
         "date": "2026-09-26",
         "text": "• 新增 Wi-Fi iPhone 支持与 flc wifi 命令组。\n• set/ddi 命令新增 --wifi 与 --udid 参数。\n• 完善驱动卸载、配对重置及更新时自动清理旧配对。",
-        "meta": "测试版 · Gitee Release"
+        "meta": "测试版 · GitHub Release"
       },
       {
         "version": "1.2",
         "date": "2026-09-26",
         "text": "• 修复卸载流程与 PATH 清理。\n• 完善 Apple Mobile Device Service 检测。\n• 优化便携包运行体验。",
-        "meta": "正式版 · Gitee Release"
+        "meta": "正式版 · GitHub Release"
       },
       {
         "version": "1.1",
         "date": "2026-09-25",
         "text": "• 新增自定义保活间隔 --keep/-k。\n• 新增 flc make update 更新命令。",
-        "meta": "测试版 · Gitee Release"
+        "meta": "测试版 · GitHub Release"
       },
       {
         "version": "1.0",
         "date": "2026-09-23",
         "text": "• 首次发布便携式 Windows iPhone GPS 模拟工具。\n• 内置 Python、pymobiledevice3、Apple USB 驱动与 DDI。\n• 添加 GPL-3.0 许可证。",
-        "meta": "测试版 · Gitee Release"
+        "meta": "测试版 · GitHub Release"
       }
     ]
   },
@@ -966,109 +966,134 @@
     "downloads": [
       {
         "label": "完整源码包",
-        "detail": "Gitee master",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/repository/archive/master.zip",
+        "detail": "GitHub master",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/shell_tools/archive/refs/heads/master.zip",
         "size": "ZIP"
       },
       {
         "label": "backup.sh",
-        "file": "/functions/v1/app/shell-tools/backup.sh"
+        "file": "/functions/v1/app/shell-tools/backup.sh",
+        "detail": ""
       },
       {
         "label": "bbr.sh",
-        "file": "/functions/v1/app/shell-tools/bbr.sh"
+        "file": "/functions/v1/app/shell-tools/bbr.sh",
+        "detail": ""
       },
       {
         "label": "bench.sh",
-        "file": "/functions/v1/app/shell-tools/bench.sh"
+        "file": "/functions/v1/app/shell-tools/bench.sh",
+        "detail": ""
       },
       {
         "label": "docker/brook/brook.sh",
-        "file": "/functions/v1/app/shell-tools/docker/brook/brook.sh"
+        "file": "/functions/v1/app/shell-tools/docker/brook/brook.sh",
+        "detail": ""
       },
       {
         "label": "docker/brook/build_brook.sh",
-        "file": "/functions/v1/app/shell-tools/docker/brook/build_brook.sh"
+        "file": "/functions/v1/app/shell-tools/docker/brook/build_brook.sh",
+        "detail": ""
       },
       {
         "label": "docker/caddy/build_caddy_forwardproxy_v1.sh",
-        "file": "/functions/v1/app/shell-tools/docker/caddy/build_caddy_forwardproxy_v1.sh"
+        "file": "/functions/v1/app/shell-tools/docker/caddy/build_caddy_forwardproxy_v1.sh",
+        "detail": ""
       },
       {
         "label": "docker/caddy/caddy.sh",
-        "file": "/functions/v1/app/shell-tools/docker/caddy/caddy.sh"
+        "file": "/functions/v1/app/shell-tools/docker/caddy/caddy.sh",
+        "detail": ""
       },
       {
         "label": "docker/l2tp/l2tp.sh",
-        "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tp.sh"
+        "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tp.sh",
+        "detail": ""
       },
       {
         "label": "docker/l2tp/l2tpctl.sh",
-        "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tpctl.sh"
+        "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tpctl.sh",
+        "detail": ""
       },
       {
         "label": "docker/trojan-go/build_trojan-go-dev.sh",
-        "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go-dev.sh"
+        "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go-dev.sh",
+        "detail": ""
       },
       {
         "label": "docker/trojan-go/build_trojan-go.sh",
-        "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go.sh"
+        "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go.sh",
+        "detail": ""
       },
       {
         "label": "docker/trojan-go/trojan-go.sh",
-        "file": "/functions/v1/app/shell-tools/docker/trojan-go/trojan-go.sh"
+        "file": "/functions/v1/app/shell-tools/docker/trojan-go/trojan-go.sh",
+        "detail": ""
       },
       {
         "label": "docker/v2ray/build_v2ray.sh",
-        "file": "/functions/v1/app/shell-tools/docker/v2ray/build_v2ray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/v2ray/build_v2ray.sh",
+        "detail": ""
       },
       {
         "label": "docker/v2ray/v2ray.sh",
-        "file": "/functions/v1/app/shell-tools/docker/v2ray/v2ray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/v2ray/v2ray.sh",
+        "detail": ""
       },
       {
         "label": "docker/xray/build_xray.sh",
-        "file": "/functions/v1/app/shell-tools/docker/xray/build_xray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/xray/build_xray.sh",
+        "detail": ""
       },
       {
         "label": "docker/xray/xray.sh",
-        "file": "/functions/v1/app/shell-tools/docker/xray/xray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/xray/xray.sh",
+        "detail": ""
       },
       {
         "label": "ftp_upload.sh",
-        "file": "/functions/v1/app/shell-tools/ftp_upload.sh"
+        "file": "/functions/v1/app/shell-tools/ftp_upload.sh",
+        "detail": ""
       },
       {
         "label": "get_sysinfo.sh",
-        "file": "/functions/v1/app/shell-tools/get_sysinfo.sh"
+        "file": "/functions/v1/app/shell-tools/get_sysinfo.sh",
+        "detail": ""
       },
       {
         "label": "git_sync.sh",
-        "file": "/functions/v1/app/shell-tools/git_sync.sh"
+        "file": "/functions/v1/app/shell-tools/git_sync.sh",
+        "detail": ""
       },
       {
         "label": "kms.sh",
-        "file": "/functions/v1/app/shell-tools/kms.sh"
+        "file": "/functions/v1/app/shell-tools/kms.sh",
+        "detail": ""
       },
       {
         "label": "l2tp.sh",
-        "file": "/functions/v1/app/shell-tools/l2tp.sh"
+        "file": "/functions/v1/app/shell-tools/l2tp.sh",
+        "detail": ""
       },
       {
         "label": "pptp.sh",
-        "file": "/functions/v1/app/shell-tools/pptp.sh"
+        "file": "/functions/v1/app/shell-tools/pptp.sh",
+        "detail": ""
       },
       {
         "label": "renew-ssl.sh",
-        "file": "/functions/v1/app/shell-tools/renew-ssl.sh"
+        "file": "/functions/v1/app/shell-tools/renew-ssl.sh",
+        "detail": ""
       },
       {
         "label": "unixbench.sh",
-        "file": "/functions/v1/app/shell-tools/unixbench.sh"
+        "file": "/functions/v1/app/shell-tools/unixbench.sh",
+        "detail": ""
       },
       {
         "label": "wireguard.sh",
-        "file": "/functions/v1/app/shell-tools/wireguard.sh"
+        "file": "/functions/v1/app/shell-tools/wireguard.sh",
+        "detail": ""
       }
     ],
     "features": [
@@ -1099,61 +1124,61 @@
         "version": "2024",
         "date": "2024-03-03",
         "text": "• 增加 .gitignore 与脚本参数化执行方式。\n• 支持 GitHub/Gitee 镜像选择。\n• 修复生成脚本执行错误并补充退出提示。",
-        "meta": "9 commits · Gitee"
+        "meta": "9 commits · GitHub"
       },
       {
         "version": "2023",
         "date": "2023-12-03",
         "text": "• 初始化并完善 get_sysinfo.sh。\n• 修复内存、Swap、CPU 核心数、帮助提示与脚本头信息。",
-        "meta": "7 commits · Gitee"
+        "meta": "7 commits · GitHub"
       },
       {
         "version": "2022",
         "date": "2022-05-29",
         "text": "• 新增系统信息脚本、中文翻译、磁盘与虚拟化架构检测。\n• 增加权限判断并修复磁盘空间获取。\n• 更新 bench.sh、speedtest-cli 与 Gitee 同步地址。",
-        "meta": "20 commits · Gitee"
+        "meta": "20 commits · GitHub"
       },
       {
         "version": "2021",
         "date": "2021-11-20",
         "text": "• 增加 AlmaLinux、Rocky Linux 与 CentOS RPM 构建环境。\n• 更新 WireGuard、BBR、V2Ray 构建脚本与 Dockerfile。",
-        "meta": "24 commits · Gitee"
+        "meta": "24 commits · GitHub"
       },
       {
         "version": "2020",
         "date": "2020-12-31",
         "text": "• 增加 Xray、Trojan-Go、V2Ray、Brook、Caddy 等 Docker 镜像。\n• 支持多架构构建并移除 MTProxy。\n• 完善 WireGuard、L2TP/IPsec、备份上传与问题修复。",
-        "meta": "84 commits · Gitee"
+        "meta": "84 commits · GitHub"
       },
       {
         "version": "2019",
         "date": "2019-12-31",
         "text": "• 新增并持续完善 wireguard.sh。\n• 增加 V2Ray 与 Brook Docker 镜像。\n• 更新 bench.sh、ELRepo 与 L2TP 控制脚本。",
-        "meta": "58 commits · Gitee"
+        "meta": "58 commits · GitHub"
       },
       {
         "version": "2018",
         "date": "2018-12-25",
         "text": "• 新增 KMS 一键脚本与 KMS Docker 镜像。\n• 增加基于 Alpine 的 L2TP/IPsec Docker 镜像。\n• 修复 BBR 内核、FTP 端口占用与脚本编译问题。",
-        "meta": "50 commits · Gitee"
+        "meta": "50 commits · GitHub"
       },
       {
         "version": "2017",
         "date": "2017-10-28",
         "text": "• 持续更新 L2TP、PPTP、IPsec 依赖与版本。\n• 修复磁盘空间、内核版本、ELRepo 与 xl2tpd 问题。",
-        "meta": "30 commits · Gitee"
+        "meta": "30 commits · GitHub"
       },
       {
         "version": "2016",
         "date": "2016-12-29",
         "text": "• 新增 bbr.sh 与 FTP 上传脚本。\n• 增加备份自动传输、磁盘/IO/系统信息展示。\n• 重写 L2TP 自动安装脚本并修复多项兼容性问题。",
-        "meta": "91 commits · Gitee"
+        "meta": "91 commits · GitHub"
       },
       {
         "version": "2015",
         "date": "2015-12-27",
         "text": "• 初始化 bench、unixbench 与系统信息脚本。\n• 增加 IPv6 检测、内存/Swap/磁盘信息与显示优化。",
-        "meta": "31 commits · Gitee"
+        "meta": "31 commits · GitHub"
       }
     ]
   },
@@ -1177,9 +1202,15 @@
     "downloads": [
       {
         "label": "源码压缩包",
-        "detail": "Gitee master 分支",
-        "file": "https://gitee.com/DavidDengHui/miwifi/repository/archive/master.zip",
+        "detail": "GitHub master 分支",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/miwifi/archive/refs/heads/master.zip",
         "size": "ZIP"
+      },
+      {
+        "label": "Alist ARMv7 官方二进制",
+        "detail": "GitHub Release · v3.66.0",
+        "file": "https://cdn.gh-proxy.org/https://github.com/AlistGo/alist/releases/download/v3.66.0/alist-linux-musleabihf-armv7l.tar.gz",
+        "size": "39.7 MB"
       }
     ],
     "features": [
@@ -1211,19 +1242,19 @@
         "version": "2025.03.23",
         "date": "2025-03-23",
         "text": "• 更新 Alist 程序包。\n• 调整 Alist 启动与升级脚本。",
-        "meta": "2 commits · Gitee"
+        "meta": "2 commits · GitHub"
       },
       {
         "version": "2025.03.09",
         "date": "2025-03-09",
         "text": "• 新增 20_start_alist.sh。\n• 多次完善 Alist 启动脚本。",
-        "meta": "3 commits · Gitee"
+        "meta": "3 commits · GitHub"
       },
       {
         "version": "2025.03.06",
         "date": "2025-03-06",
         "text": "• 新增 auto_run.sh 开机自动运行入口。\n• 新增 10_open_ssh.sh SSH 开启脚本。\n• 更新中文 README 并移除旧英文说明。",
-        "meta": "8 commits · Gitee"
+        "meta": "8 commits · GitHub"
       }
     ]
   },
@@ -1248,7 +1279,7 @@
       {
         "label": "完整源码包",
         "detail": "含 binaries 与 rootless 资源",
-        "file": "https://gitee.com/DavidDengHui/palera1n_cn/repository/archive/master.zip",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/palera1n_cn/archive/refs/heads/master.zip",
         "size": "ZIP"
       }
     ],
@@ -1282,13 +1313,13 @@
         "version": "2.0.0",
         "date": "2023-02-10",
         "text": "• 构建并发布 v2.0.0。\n• 更新 palera1n  binaries 与 rootless 资源。",
-        "meta": "1 commit · Gitee"
+        "meta": "1 commit · GitHub"
       },
       {
         "version": "2.0.0-clean",
         "date": "2023-02-10",
         "text": "• 删除日志与无用文件。\n• 清理仓库结构，保留运行所需组件。",
-        "meta": "2 commits · Gitee"
+        "meta": "2 commits · GitHub"
       }
     ]
   },
@@ -1313,8 +1344,8 @@
     "downloads": [
       {
         "label": "源码压缩包",
-        "detail": "Gitee master 分支",
-        "file": "https://gitee.com/DavidDengHui/git_sync/repository/archive/master.zip",
+        "detail": "GitHub master 分支",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/git_sync/archive/refs/heads/master.zip",
         "size": "ZIP"
       }
     ],
@@ -1347,19 +1378,19 @@
         "version": "2022.04",
         "date": "2022-04-10",
         "text": "• 完成最后的仓库文件同步调整。",
-        "meta": "1 commit · Gitee"
+        "meta": "1 commit · GitHub"
       },
       {
         "version": "2022.02",
         "date": "2022-02-08",
-        "text": "• 修正 Gitee 仓库同步地址。\n• 优化上传流程。\n• 支持推送时同步到 Gitee。",
-        "meta": "3 commits · Gitee"
+        "text": "• 修正仓库同步地址。\n• 优化上传流程。\n• 支持推送时同步多个仓库。",
+        "meta": "3 commits · GitHub"
       },
       {
         "version": "2018.02",
         "date": "2018-02-11",
         "text": "• 修复仓库同步相关 BUG。\n• 完善基础同步逻辑。",
-        "meta": "2 commits · Gitee"
+        "meta": "2 commits · GitHub"
       }
     ]
   }
