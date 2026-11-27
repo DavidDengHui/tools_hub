@@ -447,6 +447,14 @@
     if (year) year.textContent = new Date().getFullYear();
   }
 
+  function removeQoderWatermark() {
+    document.querySelectorAll("#qoder-sites-watermark, script[data-qoder-watermark]").forEach(function (element) {
+      element.remove();
+    });
+  }
+
+  removeQoderWatermark();
+  new MutationObserver(removeQoderWatermark).observe(document.documentElement, { childList: true, subtree: true });
   setupTheme();
   setupYear();
   renderHome();
