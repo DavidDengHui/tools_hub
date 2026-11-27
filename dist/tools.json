@@ -1148,103 +1148,103 @@
       },
       {
         "label": "backup.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/backup.sh"
+        "file": "/functions/v1/app/shell-tools/backup.sh"
       },
       {
         "label": "bbr.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/bbr.sh"
+        "file": "/functions/v1/app/shell-tools/bbr.sh"
       },
       {
         "label": "bench.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/bench.sh"
+        "file": "/functions/v1/app/shell-tools/bench.sh"
       },
       {
         "label": "docker/brook/brook.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/brook/brook.sh"
+        "file": "/functions/v1/app/shell-tools/docker/brook/brook.sh"
       },
       {
         "label": "docker/brook/build_brook.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/brook/build_brook.sh"
+        "file": "/functions/v1/app/shell-tools/docker/brook/build_brook.sh"
       },
       {
         "label": "docker/caddy/build_caddy_forwardproxy_v1.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/caddy/build_caddy_forwardproxy_v1.sh"
+        "file": "/functions/v1/app/shell-tools/docker/caddy/build_caddy_forwardproxy_v1.sh"
       },
       {
         "label": "docker/caddy/caddy.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/caddy/caddy.sh"
+        "file": "/functions/v1/app/shell-tools/docker/caddy/caddy.sh"
       },
       {
         "label": "docker/l2tp/l2tp.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/l2tp/l2tp.sh"
+        "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tp.sh"
       },
       {
         "label": "docker/l2tp/l2tpctl.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/l2tp/l2tpctl.sh"
+        "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tpctl.sh"
       },
       {
         "label": "docker/trojan-go/build_trojan-go-dev.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/trojan-go/build_trojan-go-dev.sh"
+        "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go-dev.sh"
       },
       {
         "label": "docker/trojan-go/build_trojan-go.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/trojan-go/build_trojan-go.sh"
+        "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go.sh"
       },
       {
         "label": "docker/trojan-go/trojan-go.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/trojan-go/trojan-go.sh"
+        "file": "/functions/v1/app/shell-tools/docker/trojan-go/trojan-go.sh"
       },
       {
         "label": "docker/v2ray/build_v2ray.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/v2ray/build_v2ray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/v2ray/build_v2ray.sh"
       },
       {
         "label": "docker/v2ray/v2ray.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/v2ray/v2ray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/v2ray/v2ray.sh"
       },
       {
         "label": "docker/xray/build_xray.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/xray/build_xray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/xray/build_xray.sh"
       },
       {
         "label": "docker/xray/xray.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/xray/xray.sh"
+        "file": "/functions/v1/app/shell-tools/docker/xray/xray.sh"
       },
       {
         "label": "ftp_upload.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/ftp_upload.sh"
+        "file": "/functions/v1/app/shell-tools/ftp_upload.sh"
       },
       {
         "label": "get_sysinfo.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/get_sysinfo.sh"
+        "file": "/functions/v1/app/shell-tools/get_sysinfo.sh"
       },
       {
         "label": "git_sync.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/git_sync.sh"
+        "file": "/functions/v1/app/shell-tools/git_sync.sh"
       },
       {
         "label": "kms.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/kms.sh"
+        "file": "/functions/v1/app/shell-tools/kms.sh"
       },
       {
         "label": "l2tp.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/l2tp.sh"
+        "file": "/functions/v1/app/shell-tools/l2tp.sh"
       },
       {
         "label": "pptp.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/pptp.sh"
+        "file": "/functions/v1/app/shell-tools/pptp.sh"
       },
       {
         "label": "renew-ssl.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/renew-ssl.sh"
+        "file": "/functions/v1/app/shell-tools/renew-ssl.sh"
       },
       {
         "label": "unixbench.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/unixbench.sh"
+        "file": "/functions/v1/app/shell-tools/unixbench.sh"
       },
       {
         "label": "wireguard.sh",
-        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/wireguard.sh"
+        "file": "/functions/v1/app/shell-tools/wireguard.sh"
       }
     ],
     "features": [
