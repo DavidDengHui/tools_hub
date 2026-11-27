@@ -346,7 +346,7 @@
     const selectedIndex = Math.max(0, versions.findIndex(function (entry) { return !entry.prerelease; }));
     const options = versions.map(function (entry, index) {
       const stage = entry.prerelease ? "测试版" : "正式版";
-      return '<option value="' + index + '">v' + escapeHtml(entry.version || "—") + " · " + stage + (entry.date ? " · " + escapeHtml(entry.date) : "") + "</option>";
+      return '<option value="' + index + '"' + (index === selectedIndex ? " selected" : "") + '>v' + escapeHtml(entry.version || "—") + " · " + stage + (entry.date ? " · " + escapeHtml(entry.date) : "") + "</option>";
     }).join("");
     return (
       '<aside class="download-panel">' +

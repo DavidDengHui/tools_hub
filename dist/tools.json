@@ -811,75 +811,15 @@
     "page": "software.html?id=fake-location-cli",
     "downloads": [
       {
-        "label": "v1.5 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-28",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-protable.tar.gz",
-        "size": "82.2 MB"
-      },
-      {
-        "label": "v1.5 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-28",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.4 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-protable.tar.gz",
-        "size": "83.4 MB"
-      },
-      {
-        "label": "v1.4 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.3 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-protable.tar.gz",
-        "size": "83.4 MB"
-      },
-      {
-        "label": "v1.3 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-26",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.2 Windows 便携版（正式版）",
+        "label": "Windows 便携版",
         "detail": "GitHub Release · 2026-09-26",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-protable.tar.gz",
         "size": "98.5 MB"
       },
       {
-        "label": "v1.2 源码包（正式版）",
+        "label": "源码包",
         "detail": "GitHub Release · 2026-09-26",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.1 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-25",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-protable.tar.gz",
-        "size": "98.3 MB"
-      },
-      {
-        "label": "v1.1 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-25",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-master.tar.gz",
-        "size": ""
-      },
-      {
-        "label": "v1.0 Windows 便携版（测试版）",
-        "detail": "GitHub Release · 2026-09-23",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-protable.tar.gz",
-        "size": "98.4 MB"
-      },
-      {
-        "label": "v1.0 源码包（测试版）",
-        "detail": "GitHub Release · 2026-09-23",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-master.tar.gz",
         "size": ""
       }
     ],
@@ -944,6 +884,122 @@
         "text": "• 首次发布便携式 Windows iPhone GPS 模拟工具。\n• 内置 Python、pymobiledevice3、Apple USB 驱动与 DDI。\n• 添加 GPL-3.0 许可证。",
         "meta": "测试版 · GitHub Release"
       }
+    ],
+    "downloadVersions": [
+      {
+        "version": "1.5",
+        "date": "2026-09-28",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-28",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-protable.tar.gz",
+            "size": "82.2 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-28",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.5/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.4",
+        "date": "2026-09-26",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-protable.tar.gz",
+            "size": "83.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.4/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.3",
+        "date": "2026-09-26",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-protable.tar.gz",
+            "size": "83.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.3/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.2",
+        "date": "2026-09-26",
+        "prerelease": false,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-protable.tar.gz",
+            "size": "98.5 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-26",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.2/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.1",
+        "date": "2026-09-25",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-25",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-protable.tar.gz",
+            "size": "98.3 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-25",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.1/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      },
+      {
+        "version": "1.0",
+        "date": "2026-09-23",
+        "prerelease": true,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-09-23",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-protable.tar.gz",
+            "size": "98.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-09-23",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.0/fake-location-cli-master.tar.gz",
+            "size": ""
+          }
+        ]
+      }
     ]
   },
   {
@@ -952,7 +1008,7 @@
     "shortName": "Shell Tools",
     "category": "服务器工具",
     "tagline": "WireGuard、BBR、KMS、测速与备份脚本合集",
-    "description": "常用 Linux 与服务器 Shell 脚本集合，共 25 个脚本，均可单独 Raw 下载。",
+    "description": "常用 Linux 与服务器 Shell 脚本集合，共 25 个脚本，均可单独下载。\n\n• backup.sh：备份 MySQL/MariaDB、文件与目录，支持 AES256 加密、Google Drive/FTP 上传和过期备份清理。\n• bbr.sh：安装最新内核并启用 TCP BBR 加速。\n• bench.sh：运行服务器综合测速，测试 I/O、上传/下载速度并显示系统信息。\n• ftp_upload.sh：将本地文件或目录上传到 FTP 服务器。\n• get_sysinfo.sh：采集 CPU、内存、磁盘、Swap、虚拟化架构等系统信息。\n• git_sync.sh：同步本地目录到远程 Git 仓库，适合定时备份与多仓库同步。\n• kms.sh：一键安装 KMS 服务（vlmcsd）。\n• l2tp.sh：旧版 L2TP/IPsec VPN 安装脚本，已弃用，不建议使用。\n• pptp.sh：旧版 PPTP VPN 安装脚本，已弃用，不建议使用。\n• renew-ssl.sh：续期 SSL 证书并更新相关服务配置。\n• unixbench.sh：安装并运行 UnixBench 服务器性能测试。\n• wireguard.sh：配置并启动 WireGuard VPN 服务，管理客户端与防火墙规则。\n• docker/brook/brook.sh：部署 Brook 代理 Docker 容器。\n• docker/brook/build_brook.sh：构建 Brook Docker 镜像。\n• docker/caddy/build_caddy_forwardproxy_v1.sh：构建 Caddy 正向代理 v1 Docker 镜像。\n• docker/caddy/caddy.sh：部署 Caddy Docker 容器。\n• docker/l2tp/l2tp.sh：部署 L2TP/IPsec VPN Docker 容器。\n• docker/l2tp/l2tpctl.sh：管理 L2TP Docker 容器、用户与连接状态。\n• docker/trojan-go/build_trojan-go-dev.sh：构建 Trojan-Go 开发版 Docker 镜像。\n• docker/trojan-go/build_trojan-go.sh：构建 Trojan-Go Docker 镜像。\n• docker/trojan-go/trojan-go.sh：部署 Trojan-Go Docker 容器。\n• docker/v2ray/build_v2ray.sh：构建 V2Ray Docker 镜像。\n• docker/v2ray/v2ray.sh：部署 V2Ray Docker 容器。\n• docker/xray/build_xray.sh：构建 Xray Docker 镜像。\n• docker/xray/xray.sh：部署 Xray Docker 容器。",
     "version": "2024.03",
     "updated": "2024-03-03",
     "platforms": [
@@ -973,127 +1029,127 @@
       {
         "label": "backup.sh",
         "file": "/functions/v1/app/shell-tools/backup.sh",
-        "detail": ""
+        "detail": "备份 MySQL/MariaDB、文件与目录，支持 AES256 加密、Google Drive/FTP 上传和过期备份清理。"
       },
       {
         "label": "bbr.sh",
         "file": "/functions/v1/app/shell-tools/bbr.sh",
-        "detail": ""
+        "detail": "安装最新内核并启用 TCP BBR 加速。"
       },
       {
         "label": "bench.sh",
         "file": "/functions/v1/app/shell-tools/bench.sh",
-        "detail": ""
+        "detail": "运行服务器综合测速，测试 I/O、上传/下载速度并显示系统信息。"
       },
       {
         "label": "docker/brook/brook.sh",
         "file": "/functions/v1/app/shell-tools/docker/brook/brook.sh",
-        "detail": ""
+        "detail": "部署 Brook 代理 Docker 容器。"
       },
       {
         "label": "docker/brook/build_brook.sh",
         "file": "/functions/v1/app/shell-tools/docker/brook/build_brook.sh",
-        "detail": ""
+        "detail": "构建 Brook Docker 镜像。"
       },
       {
         "label": "docker/caddy/build_caddy_forwardproxy_v1.sh",
         "file": "/functions/v1/app/shell-tools/docker/caddy/build_caddy_forwardproxy_v1.sh",
-        "detail": ""
+        "detail": "构建 Caddy 正向代理 v1 Docker 镜像。"
       },
       {
         "label": "docker/caddy/caddy.sh",
         "file": "/functions/v1/app/shell-tools/docker/caddy/caddy.sh",
-        "detail": ""
+        "detail": "部署 Caddy Docker 容器。"
       },
       {
         "label": "docker/l2tp/l2tp.sh",
         "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tp.sh",
-        "detail": ""
+        "detail": "部署 L2TP/IPsec VPN Docker 容器。"
       },
       {
         "label": "docker/l2tp/l2tpctl.sh",
         "file": "/functions/v1/app/shell-tools/docker/l2tp/l2tpctl.sh",
-        "detail": ""
+        "detail": "管理 L2TP Docker 容器、用户与连接状态。"
       },
       {
         "label": "docker/trojan-go/build_trojan-go-dev.sh",
         "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go-dev.sh",
-        "detail": ""
+        "detail": "构建 Trojan-Go 开发版 Docker 镜像。"
       },
       {
         "label": "docker/trojan-go/build_trojan-go.sh",
         "file": "/functions/v1/app/shell-tools/docker/trojan-go/build_trojan-go.sh",
-        "detail": ""
+        "detail": "构建 Trojan-Go Docker 镜像。"
       },
       {
         "label": "docker/trojan-go/trojan-go.sh",
         "file": "/functions/v1/app/shell-tools/docker/trojan-go/trojan-go.sh",
-        "detail": ""
+        "detail": "部署 Trojan-Go Docker 容器。"
       },
       {
         "label": "docker/v2ray/build_v2ray.sh",
         "file": "/functions/v1/app/shell-tools/docker/v2ray/build_v2ray.sh",
-        "detail": ""
+        "detail": "构建 V2Ray Docker 镜像。"
       },
       {
         "label": "docker/v2ray/v2ray.sh",
         "file": "/functions/v1/app/shell-tools/docker/v2ray/v2ray.sh",
-        "detail": ""
+        "detail": "部署 V2Ray Docker 容器。"
       },
       {
         "label": "docker/xray/build_xray.sh",
         "file": "/functions/v1/app/shell-tools/docker/xray/build_xray.sh",
-        "detail": ""
+        "detail": "构建 Xray Docker 镜像。"
       },
       {
         "label": "docker/xray/xray.sh",
         "file": "/functions/v1/app/shell-tools/docker/xray/xray.sh",
-        "detail": ""
+        "detail": "部署 Xray Docker 容器。"
       },
       {
         "label": "ftp_upload.sh",
         "file": "/functions/v1/app/shell-tools/ftp_upload.sh",
-        "detail": ""
+        "detail": "将本地文件或目录上传到 FTP 服务器。"
       },
       {
         "label": "get_sysinfo.sh",
         "file": "/functions/v1/app/shell-tools/get_sysinfo.sh",
-        "detail": ""
+        "detail": "采集 CPU、内存、磁盘、Swap、虚拟化架构等系统信息。"
       },
       {
         "label": "git_sync.sh",
         "file": "/functions/v1/app/shell-tools/git_sync.sh",
-        "detail": ""
+        "detail": "同步本地目录到远程 Git 仓库，适合定时备份与多仓库同步。"
       },
       {
         "label": "kms.sh",
         "file": "/functions/v1/app/shell-tools/kms.sh",
-        "detail": ""
+        "detail": "一键安装 KMS 服务（vlmcsd）。"
       },
       {
         "label": "l2tp.sh",
         "file": "/functions/v1/app/shell-tools/l2tp.sh",
-        "detail": ""
+        "detail": "旧版 L2TP/IPsec VPN 安装脚本，已弃用，不建议使用。"
       },
       {
         "label": "pptp.sh",
         "file": "/functions/v1/app/shell-tools/pptp.sh",
-        "detail": ""
+        "detail": "旧版 PPTP VPN 安装脚本，已弃用，不建议使用。"
       },
       {
         "label": "renew-ssl.sh",
         "file": "/functions/v1/app/shell-tools/renew-ssl.sh",
-        "detail": ""
+        "detail": "续期 SSL 证书并更新相关服务配置。"
       },
       {
         "label": "unixbench.sh",
         "file": "/functions/v1/app/shell-tools/unixbench.sh",
-        "detail": ""
+        "detail": "安装并运行 UnixBench 服务器性能测试。"
       },
       {
         "label": "wireguard.sh",
         "file": "/functions/v1/app/shell-tools/wireguard.sh",
-        "detail": ""
+        "detail": "配置并启动 WireGuard VPN 服务，管理客户端与防火墙规则。"
       }
     ],
     "features": [
@@ -1282,7 +1338,7 @@
     "shortName": "palera1n_cn",
     "category": "iOS 越狱",
     "tagline": "iOS 15–16 无根越狱工具中文版",
-    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备，附带 Linux 与 macOS 二进制、引导组件和 rootless 资源，方便在兼容设备上使用。",
+    "description": "基于 palera1n 的 iOS 15–16 无根越狱工具，支持 A9–A11 设备。\n\n• palera1n.sh：主入口脚本，负责检测设备、准备依赖、调用 checkra1n 并引导 rootless 越狱流程。\n• binaries/：Linux 与 macOS 越狱组件。\n• rootless/：rootless 引导、SSH 与插件部署资源。",
     "version": "2023.02",
     "updated": "2023-02-10",
     "platforms": [
@@ -1299,6 +1355,12 @@
         "detail": "含 binaries 与 rootless 资源",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/palera1n_cn/archive/refs/heads/master.zip",
         "size": "ZIP"
+      },
+      {
+        "label": "palera1n.sh",
+        "detail": "palera1n 主入口脚本，检测设备并引导无根越狱流程。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/palera1n_cn/master/palera1n.sh",
+        "size": ""
       }
     ],
     "features": [
