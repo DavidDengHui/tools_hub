@@ -1188,7 +1188,7 @@
     "shortName": "MiWiFi Tools",
     "category": "路由器工具",
     "tagline": "小米路由器 SSH、Alist 与开机自启脚本",
-    "description": "面向小米路由器的轻量 Shell 工具集，包含自动运行入口、开启 SSH 和启动 Alist 等脚本，适合在可写 /data 的设备上集中管理开机任务。",
+    "description": "面向小米路由器的轻量工具集。\n\n• auto_run.sh：开机自动运行 /data/auto_run 目录中的脚本。\n• 10_open_ssh.sh：在小米路由器上开启 SSH 并固化相关配置。\n• 20_start_alist.sh：启动、停止、启用或禁用 Alist，并管理 5244 端口防火墙规则。\n• Alist ARMv7：官方预编译 Alist 服务端。",
     "version": "2025.03",
     "updated": "2025-03-23",
     "platforms": [
@@ -1211,6 +1211,24 @@
         "detail": "GitHub Release · v3.66.0",
         "file": "https://cdn.gh-proxy.org/https://github.com/AlistGo/alist/releases/download/v3.66.0/alist-linux-musleabihf-armv7l.tar.gz",
         "size": "39.7 MB"
+      },
+      {
+        "label": "auto_run.sh",
+        "detail": "开机自动运行 /data/auto_run 目录中的脚本。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/miwifi/master/auto_run.sh",
+        "size": ""
+      },
+      {
+        "label": "10_open_ssh.sh",
+        "detail": "在小米路由器上开启 SSH 并固化相关配置。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/miwifi/master/10_open_ssh.sh",
+        "size": ""
+      },
+      {
+        "label": "20_start_alist.sh",
+        "detail": "启动、停止、启用或禁用 Alist，并管理 5244 端口防火墙规则。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/miwifi/master/20_start_alist.sh",
+        "size": ""
       }
     ],
     "features": [
@@ -1329,7 +1347,7 @@
     "shortName": "git_sync",
     "category": "效率工具",
     "tagline": "轻量 Git 仓库同步 Shell 脚本",
-    "description": "用于同步代码仓库的简单 Shell 脚本，适合在服务器或本地环境中定期拉取、推送多个仓库，并可结合 cron 实现自动同步。",
+    "description": "用于同步本地目录到远程 Git 仓库的 Shell 脚本，支持批量推送、失败重试与定时执行。\n\n• git_sync.sh：读取仓库配置并执行拉取、提交、推送与同步校验。",
     "version": "2022.04",
     "updated": "2022-04-10",
     "platforms": [
@@ -1347,6 +1365,12 @@
         "detail": "GitHub master 分支",
         "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/git_sync/archive/refs/heads/master.zip",
         "size": "ZIP"
+      },
+      {
+        "label": "git_sync.sh",
+        "detail": "同步本地目录到远程 Git 仓库，支持批量推送与定时执行。",
+        "file": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/DavidDengHui/git_sync/master/git_sync.sh",
+        "size": ""
       }
     ],
     "features": [
