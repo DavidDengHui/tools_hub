@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="阿灰de小黑屋：网络设备、系统调试与日常效率类独立小工具下载站。">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>阿灰de小黑屋 · 工具下载站</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    (function () {
+      var saved = localStorage.getItem("hm-theme") || "auto";
+      var dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = saved === "auto" ? (dark ? "dark" : "light") : saved;
+    })();
+  </script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="阿灰de小黑屋首页">
+          <span class="brand-mark">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M7 13 5 5l8 4a13 13 0 0 1 6 0l8-4-2 8v6c0 5-4 8-9 8s-9-3-9-8v-6Z" fill="currentColor"/><circle cx="12" cy="17" r="1.6" fill="var(--site-on-accent)"/><circle cx="20" cy="17" r="1.6" fill="var(--site-on-accent)"/><path d="m14 22 2 1.5L18 22" stroke="var(--site-on-accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </span>
+          <span class="brand-text"><strong>阿灰de小黑屋</strong><small>AHUI'S TOOLBOX</small></span>
+        </a>
+        <nav class="site-nav" aria-label="主导航">
+          <a class="nav-link" href="#library">软件库</a>
+          <a class="nav-link" href="#about">关于</a>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换主题" title="切换主题">
+            <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">自动</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="library" id="library">
+        <div class="section-heading">
+          <div><div class="eyebrow">软件库</div><h1>全部工具 <span class="tool-count" id="tool-count">0</span></h1></div>
+          <p>少而精的独立工具。新增工具只需修改根目录 <code>tools.json</code> 并补充介绍内容。</p>
+        </div>
+        <div class="software-grid" id="software-grid" aria-live="polite"></div>
+        <div class="pagination" id="pagination" aria-label="工具分页"></div>
+        <noscript><p>请启用 JavaScript 以查看软件列表。</p></noscript>
+      </section>
+
+      <section class="about-strip" id="about">
+        <div class="about-intro">
+          <div class="eyebrow">关于阿灰</div>
+          <h2>阿灰的小黑屋，<br>装各种有意思的小工具。</h2>
+          <p>这里收集网络设备、系统调试和日常效率类独立小工具。每个工具都尽量保持单文件、易分发、开箱即用。</p>
+          <div class="social-links">
+            <a href="https://github.com/DavidDengHui" target="_blank" rel="noopener noreferrer">GitHub · DavidDengHui <span>↗</span></a>
+            <a href="https://gitee.com/DavidDengHui" target="_blank" rel="noopener noreferrer">Gitee · DavidDengHui <span>↗</span></a>
+          </div>
+        </div>
+        <div class="about-item"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/></svg></span><div><strong>持续增加</strong><span>新工具会陆续加入软件库。</span></div></div>
+        <div class="about-item"><span class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong>安全透明</strong><span>下载页提供文件说明与运行要求。</span></div></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner"><span class="footer-brand">阿灰de小黑屋 · AHUI'S TOOLBOX</span><span>© <span id="year"></span> DavidDengHui. 工具仅供自有或获授权设备使用。</span></div>
+    </footer>
+  </div>
+</body>
+</html>

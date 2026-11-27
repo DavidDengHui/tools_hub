@@ -1,0 +1,43 @@
+[
+  {
+    "id": "hg5382a",
+    "name": "HG5382A 光猫自动配置工具",
+    "shortName": "HG5382A Tool",
+    "category": "网络工具",
+    "tagline": "插上光猫，一键完成识别、登录、配置与持久化。",
+    "description": "面向 FiberHome HG5382A 的图形化配置工具。自动发现设备，集中管理 Telnet、SSH、统一密码、WAN/IPTV、远控清理与开机持久化，并提供 Windows 与 macOS/Linux 版本。",
+    "version": "1.0.0",
+    "updated": "2026-11-27",
+    "platforms": ["Windows", "macOS", "Linux"],
+    "accent": "#2563eb",
+    "featured": true,
+    "downloads": [
+      { "label": "Windows 版", "detail": "双击运行 · 无需安装 Python", "file": "/functions/v1/app/download?file=windows", "size": "14 MB" },
+      { "label": "macOS / Linux 版", "detail": "自解压 Shell · 自动准备依赖", "file": "/functions/v1/app/download?file=unix", "size": "2.5 MB" }
+    ],
+    "features": [
+      { "title": "自动发现设备", "text": "通过默认网关、ARP 与设备 API 自动获取 IP、MAC 和型号。" },
+      { "title": "图形化一键配置", "text": "默认勾选 Telnet、SSH、远控清理和无线关闭，执行过程全程可见。" },
+      { "title": "统一密码管理", "text": "同时维护 Web、Telnet、SSH 与 root 密码，支持导入导出配置。" },
+      { "title": "开机持久化", "text": "安装 SSH、清理脚本和 Framework 启动钩子，重启后自动恢复。" },
+      { "title": "接口灵活配置", "text": "可自定义 SN、MAC、LOID、PPPoE、VLAN、组播与 LAN 端口。" },
+      { "title": "跨平台分发", "text": "提供 Windows EXE 和 macOS/Linux 自解压 Shell。" }
+    ],
+    "steps": [
+      "使用网线将电脑连接到光猫 LAN 口。",
+      "打开工具，确认自动识别到的 IP 与 MAC。",
+      "按需要勾选操作项目，或打开“自定义密码”“自定义接口信息”。",
+      "点击“开始自动配置”，工具会自动执行、重启并验证。",
+      "在“执行日志”中查看每一步结果；配置可导出保存以便复用。"
+    ],
+    "requirements": [
+      "设备：FiberHome HG5382A",
+      "已验证固件：V4.20.M5000",
+      "Windows：Windows 10/11 64 位",
+      "macOS/Linux：Python 3、Tkinter；Shell 会尝试自动准备依赖"
+    ],
+    "changelog": [
+      { "version": "1.0.0", "date": "2026-11-27", "text": "首个公开版本：自动发现、统一密码、SSH/Telnet 持久化、远控清理、接口配置与跨平台打包。" }
+    ]
+  }
+]

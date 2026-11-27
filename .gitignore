@@ -1,0 +1,7 @@
+.*.qoder.site
+storage/
+downloads-source/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

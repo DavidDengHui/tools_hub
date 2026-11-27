@@ -1,0 +1,193 @@
+(function () {
+  "use strict";
+
+  const PAGE_SIZE = 6;
+  const state = { tools: [], page: 1 };
+
+  const icons = {
+    router: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 17h.01M11 17h.01M15 17h.01M6 10a6 6 0 0 1 12 0M12 4v1M3 7l2 1M21 7l-2 1"/></svg>',
+    arrow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>',
+    shield: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.7 7.5 9.5 4.3-1.8 7.5-5 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></svg>',
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor" stroke="none"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>'
+  };
+
+  function escapeHtml(value) {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  async function loadTools() {
+    const response = await fetch("tools.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("工具数据读取失败");
+    const data = await response.json();
+    return Array.isArray(data) ? data : (Array.isArray(data.tools) ? data.tools : []);
+  }
+
+  function platformLabels(item) {
+    return (item.platforms || []).map(function (platform) {
+      return '<span class="platform">' + escapeHtml(platform) + "</span>";
+    }).join("");
+  }
+
+  function softwareCard(item) {
+    const href = item.page || ("software.html?id=" + encodeURIComponent(item.id));
+    return (
+      '<article class="software-card" style="--card-accent:' + escapeHtml(item.accent || "#2563eb") + '">' +
+        '<div class="card-top">' +
+          '<div class="app-icon">' + icons.router + "</div>" +
+          '<div class="card-meta"><span>' + escapeHtml(item.category || "工具") + "</span><span>v" + escapeHtml(item.version || "1.0") + "</span></div>" +
+        "</div>" +
+        "<h2>" + escapeHtml(item.name) + "</h2>" +
+        '<p class="card-tagline">' + escapeHtml(item.tagline || item.description || "") + "</p>" +
+        '<div class="platform-row">' + platformLabels(item) + "</div>" +
+        '<a class="card-link" href="' + escapeHtml(href) + '">查看详情 <span>' + icons.arrow + "</span></a>" +
+      "</article>"
+    );
+  }
+
+  function renderPagination(total) {
+    const container = document.querySelector("#pagination");
+    if (!container) return;
+    const pages = Math.ceil(total / PAGE_SIZE);
+    if (pages <= 1) {
+      container.innerHTML = "";
+      return;
+    }
+    let html = '<a class="page-button' + (state.page === 1 ? " disabled" : "") + '" href="?page=' + (state.page - 1) + '#library">上一页</a>';
+    for (let page = 1; page <= pages; page += 1) {
+      html += '<a class="page-button' + (page === state.page ? " active" : "") + '" href="?page=' + page + '#library">' + page + "</a>";
+    }
+    html += '<a class="page-button' + (state.page === pages ? " disabled" : "") + '" href="?page=' + (state.page + 1) + '#library">下一页</a>';
+    container.innerHTML = html;
+  }
+
+  async function renderHome() {
+    const grid = document.querySelector("#software-grid");
+    if (!grid) return;
+    try {
+      state.tools = await loadTools();
+      const params = new URLSearchParams(window.location.search);
+      const requested = Number.parseInt(params.get("page") || "1", 10);
+      const pages = Math.max(1, Math.ceil(state.tools.length / PAGE_SIZE));
+      state.page = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), pages) : 1;
+      const start = (state.page - 1) * PAGE_SIZE;
+      const visible = state.tools.slice(start, start + PAGE_SIZE);
+      grid.innerHTML = visible.map(softwareCard).join("");
+      const count = document.querySelector("#tool-count");
+      if (count) count.textContent = String(state.tools.length);
+      renderPagination(state.tools.length);
+    } catch (error) {
+      grid.innerHTML = '<div class="empty-state"><h2>工具列表加载失败</h2><p>' + escapeHtml(error.message) + "</p></div>";
+    }
+  }
+
+  function downloadButton(download, primary) {
+    return (
+      '<a class="download-button' + (primary ? " primary" : "") + '" href="' + escapeHtml(download.file) + '" download>' +
+        '<span class="download-icon">' + icons.download + "</span>" +
+        '<span class="download-copy"><strong>' + escapeHtml(download.label) + "</strong><small>" + escapeHtml(download.detail) + " · " + escapeHtml(download.size) + "</small></span>" +
+        '<span class="download-arrow">' + icons.arrow + "</span>" +
+      "</a>"
+    );
+  }
+
+  async function renderDetail() {
+    const root = document.querySelector("#detail-root");
+    if (!root) return;
+    try {
+      const tools = await loadTools();
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("id") || (tools[0] && tools[0].id);
+      const item = tools.find(function (entry) { return entry.id === id; }) || tools[0];
+      if (!item) {
+        root.innerHTML = '<div class="empty-state"><h1>暂无软件</h1><p>软件库正在准备中，请稍后再来。</p><a class="button primary" href="index.html">返回首页</a></div>';
+        return;
+      }
+
+      document.title = item.name + " · 阿灰de小黑屋";
+      root.style.setProperty("--detail-accent", item.accent || "#2563eb");
+      root.innerHTML =
+        '<section class="detail-hero">' +
+          '<a class="back-link" href="index.html"><span>←</span> 返回软件库</a>' +
+          '<div class="detail-heading">' +
+            '<div class="app-icon large">' + icons.router + "</div>" +
+            "<div>" +
+              '<div class="eyebrow">' + escapeHtml(item.category || "工具") + " · v" + escapeHtml(item.version || "1.0") + "</div>" +
+              "<h1>" + escapeHtml(item.name) + "</h1>" +
+              '<p class="detail-tagline">' + escapeHtml(item.tagline || item.description || "") + "</p>" +
+              '<div class="detail-badges">' + platformLabels(item) + '<span class="updated">更新于 ' + escapeHtml(item.updated || "") + "</span></div>" +
+            "</div>" +
+          "</div>" +
+        "</section>" +
+        '<div class="detail-layout">' +
+          '<div class="detail-content">' +
+            '<section class="content-section"><h2>软件介绍</h2><p class="lead">' + escapeHtml(item.description || "") + "</p></section>" +
+            '<section class="content-section"><h2>功能概览</h2><div class="feature-grid">' + (item.features || []).map(function (feature) {
+              return '<article class="feature-card"><span class="feature-icon">' + icons.check + "</span><h3>" + escapeHtml(feature.title) + "</h3><p>" + escapeHtml(feature.text) + "</p></article>";
+            }).join("") + "</div></section>" +
+            '<section class="content-section"><h2>使用步骤</h2><ol class="step-list">' + (item.steps || []).map(function (step, index) {
+              return '<li><span class="step-number">' + String(index + 1).padStart(2, "0") + "</span><p>" + escapeHtml(step) + "</p></li>";
+            }).join("") + "</ol></section>" +
+            '<section class="content-section"><h2>运行要求</h2><ul class="requirement-list">' + (item.requirements || []).map(function (requirement) {
+              return "<li>" + icons.check + "<span>" + escapeHtml(requirement) + "</span></li>";
+            }).join("") + "</ul></section>" +
+            '<section class="content-section"><h2>更新日志</h2><div class="changelog">' + (item.changelog || []).map(function (entry) {
+              return '<article><div class="changelog-head"><strong>v' + escapeHtml(entry.version) + "</strong><time>" + escapeHtml(entry.date) + "</time></div><p>" + escapeHtml(entry.text) + "</p></article>";
+            }).join("") + "</div></section>" +
+          "</div>" +
+          '<aside class="download-panel">' +
+            '<div class="download-panel-head"><span class="feature-icon">' + icons.shield + "</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div>" +
+            "<h2>选择你的平台</h2>" +
+            '<div class="download-list">' + (item.downloads || []).map(function (download, index) { return downloadButton(download, index === 0); }).join("") + "</div>" +
+            '<p class="download-note">下载前请确认设备型号与固件版本。工具仅用于你拥有或明确获授权的设备。</p>' +
+          "</aside>" +
+        "</div>";
+    } catch (error) {
+      root.innerHTML = '<div class="empty-state"><h1>详情加载失败</h1><p>' + escapeHtml(error.message) + "</p></div>";
+    }
+  }
+
+  function setupTheme() {
+    const button = document.querySelector("#theme-toggle");
+    if (!button) return;
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+    let mode = localStorage.getItem("hm-theme") || "auto";
+
+    function apply(next) {
+      mode = next;
+      localStorage.setItem("hm-theme", mode);
+      document.documentElement.dataset.theme = mode === "auto" ? (media.matches ? "dark" : "light") : mode;
+      const label = mode === "auto" ? "自动" : (mode === "light" ? "浅色" : "深色");
+      button.querySelector(".theme-label").textContent = label;
+      button.querySelector(".theme-icon").innerHTML = icons[mode];
+      button.setAttribute("aria-label", "当前主题：" + label + "，点击切换");
+    }
+
+    button.addEventListener("click", function () {
+      const order = ["auto", "light", "dark"];
+      apply(order[(order.indexOf(mode) + 1) % order.length]);
+    });
+    media.addEventListener("change", function () {
+      if (mode === "auto") apply("auto");
+    });
+    apply(mode);
+  }
+
+  function setupYear() {
+    const year = document.querySelector("#year");
+    if (year) year.textContent = new Date().getFullYear();
+  }
+
+  setupTheme();
+  setupYear();
+  renderHome();
+  renderDetail();
+})();
