@@ -17,7 +17,7 @@
 - 支持浅色、深色、跟随系统三种主题，并在浏览器本地保存选择。
 - 响应式布局，适配电脑、平板和手机。
 - 工具详情页统一展示介绍、功能、使用步骤、运行要求和下载链接。
-- 提供 `/altstore.json` 与 `/altstore/<id>.json` 运行时 AltStore 软件源导出。
+- 提供 `/functions/v1/app/altstore.json` 与 `/functions/v1/app/altstore/<id>.json` 运行时 AltStore 软件源导出。
 - 大文件由 Qoder Sites Storage 与 Function 提供下载，网站静态资源保持轻量。
 
 ## 目录结构
