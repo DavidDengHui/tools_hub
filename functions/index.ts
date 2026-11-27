@@ -234,7 +234,7 @@ Deno.serve(async function (request) {
   if (path === "/api/tools" && request.method === "GET") {
     try {
       const tools = await fetchTools();
-      return Response.json({ tools: tools }, { headers: { "cache-control": "public, max-age=60" } });
+      return Response.json({ tools: tools }, { headers: { "cache-control": "public, max-age=60", "content-type": "application/json; charset=utf-8" } });
     } catch (_error) {
       return new Response("Tool data temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
     }
@@ -242,7 +242,7 @@ Deno.serve(async function (request) {
 
   if (path === "/altstore.json" && request.method === "GET") {
     try {
-      return Response.json(altstoreSource(await fetchTools()), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json" } });
+      return Response.json(altstoreSource(await fetchTools()), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json; charset=utf-8" } });
     } catch (_error) {
       return new Response("AltStore source temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
     }
@@ -254,7 +254,7 @@ Deno.serve(async function (request) {
       const id = decodeURIComponent(altstoreMatch[1]);
       const tools = (await fetchTools()).filter(function (item) { return item.id === id; });
       if (!tools.length) return notFound();
-      return Response.json(altstoreSource(tools), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json" } });
+      return Response.json(altstoreSource(tools), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json; charset=utf-8" } });
     } catch (_error) {
       return new Response("AltStore source temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
     }

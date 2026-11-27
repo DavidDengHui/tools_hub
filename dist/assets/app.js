@@ -263,9 +263,18 @@
     container.innerHTML = html;
   }
 
+  function loadingState(message) {
+    return '<div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><strong>' + escapeHtml(message) + "</strong><span>正在读取 Gitee 评论与软件源数据…</span></div>";
+  }
+
   async function renderHome() {
     const grid = document.querySelector("#software-grid");
     if (!grid) return;
+    grid.innerHTML = loadingState("正在加载工具库");
+    const count = document.querySelector("#tool-count");
+    if (count) count.textContent = "…";
+    const pagination = document.querySelector("#pagination");
+    if (pagination) pagination.innerHTML = "";
     try {
       state.tools = await loadTools();
       const params = new URLSearchParams(window.location.search);
@@ -454,6 +463,7 @@
   async function renderDetail() {
     const root = document.querySelector("#detail-root");
     if (!root) return;
+    root.innerHTML = loadingState("正在加载软件详情");
     try {
       const tools = await loadTools();
       const params = new URLSearchParams(window.location.search);
