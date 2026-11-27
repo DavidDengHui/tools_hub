@@ -1,0 +1,159 @@
+[
+  {
+    "id": "shell-tools",
+    "name": "Shell Tools",
+    "shortName": "Shell Tools",
+    "category": "服务器工具",
+    "tagline": "WireGuard、BBR、KMS、测速与备份脚本合集",
+    "description": "常用 Linux 与服务器 Shell 脚本集合，共 25 个脚本，均可单独 Raw 下载。",
+    "version": "2024.03",
+    "updated": "2024-03-03",
+    "platforms": [
+      "Linux",
+      "Shell"
+    ],
+    "accent": "#475569",
+    "iconURL": "/assets/icons/shell-tools.svg",
+    "developerName": "DavidDengHui",
+    "page": "software.html?id=shell-tools",
+    "downloads": [
+      {
+        "label": "完整源码包",
+        "detail": "Gitee master",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/repository/archive/master.zip",
+        "size": "ZIP"
+      },
+      {
+        "label": "backup.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/backup.sh"
+      },
+      {
+        "label": "bbr.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/bbr.sh"
+      },
+      {
+        "label": "bench.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/bench.sh"
+      },
+      {
+        "label": "docker/brook/brook.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/brook/brook.sh"
+      },
+      {
+        "label": "docker/brook/build_brook.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/brook/build_brook.sh"
+      },
+      {
+        "label": "docker/caddy/build_caddy_forwardproxy_v1.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/caddy/build_caddy_forwardproxy_v1.sh"
+      },
+      {
+        "label": "docker/caddy/caddy.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/caddy/caddy.sh"
+      },
+      {
+        "label": "docker/l2tp/l2tp.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/l2tp/l2tp.sh"
+      },
+      {
+        "label": "docker/l2tp/l2tpctl.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/l2tp/l2tpctl.sh"
+      },
+      {
+        "label": "docker/trojan-go/build_trojan-go-dev.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/trojan-go/build_trojan-go-dev.sh"
+      },
+      {
+        "label": "docker/trojan-go/build_trojan-go.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/trojan-go/build_trojan-go.sh"
+      },
+      {
+        "label": "docker/trojan-go/trojan-go.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/trojan-go/trojan-go.sh"
+      },
+      {
+        "label": "docker/v2ray/build_v2ray.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/v2ray/build_v2ray.sh"
+      },
+      {
+        "label": "docker/v2ray/v2ray.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/v2ray/v2ray.sh"
+      },
+      {
+        "label": "docker/xray/build_xray.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/xray/build_xray.sh"
+      },
+      {
+        "label": "docker/xray/xray.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/docker/xray/xray.sh"
+      },
+      {
+        "label": "ftp_upload.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/ftp_upload.sh"
+      },
+      {
+        "label": "get_sysinfo.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/get_sysinfo.sh"
+      },
+      {
+        "label": "git_sync.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/git_sync.sh"
+      },
+      {
+        "label": "kms.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/kms.sh"
+      },
+      {
+        "label": "l2tp.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/l2tp.sh"
+      },
+      {
+        "label": "pptp.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/pptp.sh"
+      },
+      {
+        "label": "renew-ssl.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/renew-ssl.sh"
+      },
+      {
+        "label": "unixbench.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/unixbench.sh"
+      },
+      {
+        "label": "wireguard.sh",
+        "file": "https://gitee.com/DavidDengHui/shell_tools/raw/master/wireguard.sh"
+      }
+    ],
+    "features": [
+      {
+        "title": "网络加速",
+        "text": "WireGuard 与 TCP BBR。"
+      },
+      {
+        "title": "服务器运维",
+        "text": "KMS、测速、性能测试与备份。"
+      },
+      {
+        "title": "独立脚本",
+        "text": "25 个脚本均可单独下载。"
+      }
+    ],
+    "steps": [
+      "选择需要的脚本并下载。",
+      "阅读脚本说明并修改配置。",
+      "使用 root 权限运行。"
+    ],
+    "requirements": [
+      "Linux 服务器",
+      "Root 权限"
+    ],
+    "changelog": [
+      {
+        "version": "2024.03",
+        "date": "2024-03-03",
+        "text": "整理全部 Shell 脚本。",
+        "meta": "Gitee master"
+      }
+    ]
+  }
+]
