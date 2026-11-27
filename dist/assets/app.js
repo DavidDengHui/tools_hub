@@ -2,7 +2,7 @@
   "use strict";
 
   const PAGE_SIZE = 6;
-  const GITEE_COMMENTS_URL = "https://gitee.com/api/v5/repos/DavidDengHui/tools_hub/issues/IKYJ9W/comments?per_page=100";
+  const ISSUE_COMMENTS_URL = "https://cdn.gh-proxy.org/https://api.github.com/repos/DavidDengHui/tools_hub/issues/1/comments?per_page=100";
   const state = { tools: [], page: 1 };
 
   const icons = {
@@ -28,6 +28,33 @@
   function safeUrl(value) {
     const url = String(value || "").trim();
     return /^(https?:\/\/|\/(?!\/))/i.test(url) ? escapeHtml(url) : "";
+  }
+
+  function proxyGithubUrl(value) {
+    const url = String(value || "").trim();
+    return /^https:\/\/(?:raw\.githubusercontent\.com|github\.com)\//i.test(url) ? "https://cdn.gh-proxy.org/" + url : url;
+  }
+
+  function proxyToolItem(item) {
+    if (!item || typeof item !== "object") return item;
+    const copy = { ...item };
+    ["iconURL", "sourceWebsite", "page"].forEach(function (key) {
+      if (copy[key]) copy[key] = proxyGithubUrl(copy[key]);
+    });
+    if (Array.isArray(copy.downloads)) {
+      copy.downloads = copy.downloads.map(function (download) {
+        return { ...download, file: proxyGithubUrl(download.file) };
+      });
+    }
+    if (copy.altstore && typeof copy.altstore === "object") {
+      copy.altstore = { ...copy.altstore, iconURL: proxyGithubUrl(copy.altstore.iconURL) };
+      if (Array.isArray(copy.altstore.versions)) {
+        copy.altstore.versions = copy.altstore.versions.map(function (version) {
+          return { ...version, downloadURL: proxyGithubUrl(version.downloadURL) };
+        });
+      }
+    }
+    return copy;
   }
 
   function formatDescription(value) {
@@ -134,7 +161,7 @@
     const raw = String(body || "").trim().replace(/^`+|`+$/g, "");
     try {
       const url = new URL(raw);
-      return url.protocol === "https:" ? url.href : null;
+      return url.protocol === "https:" ? proxyGithubUrl(url.href) : null;
     } catch (_error) {
       return null;
     }
@@ -163,10 +190,10 @@
   function normalizePayload(value) {
     if (value && Array.isArray(value.apps)) {
       const normalized = normalizeAltStore(value);
-      if (normalized) return normalized;
+      return normalized ? normalized.map(proxyToolItem) : null;
     }
-    if (Array.isArray(value)) return value;
-    if (value && Array.isArray(value.tools)) return value.tools;
+    if (Array.isArray(value)) return value.map(proxyToolItem);
+    if (value && Array.isArray(value.tools)) return value.tools.map(proxyToolItem);
     return null;
   }
 
@@ -195,8 +222,8 @@
 
   async function loadTools() {
     try {
-      const response = await fetch(GITEE_COMMENTS_URL, { cache: "no-store" });
-      if (!response.ok) throw new Error("Gitee 直连失败");
+      const response = await fetch(ISSUE_COMMENTS_URL, { cache: "no-store" });
+      if (!response.ok) throw new Error("GitHub Issue 直连失败");
       return await toolsFromComments(await response.json());
     } catch (_error) {
       try {
@@ -264,7 +291,7 @@
   }
 
   function loadingState(message) {
-    return '<div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><strong>' + escapeHtml(message) + "</strong><span>正在读取 Gitee 评论与软件源数据…</span></div>";
+    return '<div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><strong>' + escapeHtml(message) + "</strong><span>正在读取 GitHub Issue 评论与软件源数据…</span></div>";
   }
 
   async function renderHome() {

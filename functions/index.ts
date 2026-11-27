@@ -1,6 +1,6 @@
 import { storage } from "./_qoder/storage.mjs";
 
-const GITEE_COMMENTS_URL = "https://gitee.com/api/v5/repos/DavidDengHui/tools_hub/issues/IKYJ9W/comments?per_page=100";
+const ISSUE_COMMENTS_URL = "https://cdn.gh-proxy.org/https://api.github.com/repos/DavidDengHui/tools_hub/issues/1/comments?per_page=100";
 const downloads = {
   windows: {
     parts: ["downloads/hg5382a/windows7.part1", "downloads/hg5382a/windows7.part2"],
@@ -20,6 +20,33 @@ function relativePath(pathname) {
 
 function notFound() {
   return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
+}
+
+function proxyGithubUrl(value) {
+  const url = String(value || "").trim();
+  return /^https:\/\/(?:raw\.githubusercontent\.com|github\.com)\//i.test(url) ? "https://cdn.gh-proxy.org/" + url : url;
+}
+
+function proxyToolItem(item) {
+  if (!item || typeof item !== "object") return item;
+  const copy = { ...item };
+  for (const key of ["iconURL", "sourceWebsite", "page"]) {
+    if (copy[key]) copy[key] = proxyGithubUrl(copy[key]);
+  }
+  if (Array.isArray(copy.downloads)) {
+    copy.downloads = copy.downloads.map(function (download) {
+      return { ...download, file: proxyGithubUrl(download.file) };
+    });
+  }
+  if (copy.altstore && typeof copy.altstore === "object") {
+    copy.altstore = { ...copy.altstore, iconURL: proxyGithubUrl(copy.altstore.iconURL) };
+    if (Array.isArray(copy.altstore.versions)) {
+      copy.altstore.versions = copy.altstore.versions.map(function (version) {
+        return { ...version, downloadURL: proxyGithubUrl(version.downloadURL) };
+      });
+    }
+  }
+  return copy;
 }
 
 function extractJson(body) {
@@ -42,7 +69,7 @@ function extractSourceUrl(body) {
   const raw = String(body || "").trim().replace(/^`+|`+$/g, "");
   try {
     const url = new URL(raw);
-    return url.protocol === "https:" ? url.href : null;
+    return url.protocol === "https:" ? proxyGithubUrl(url.href) : null;
   } catch (_error) {
     return null;
   }
@@ -145,18 +172,18 @@ function formatSize(value) {
 function normalizePayload(value) {
   if (value && Array.isArray(value.apps)) {
     const normalized = normalizeAltStore(value);
-    if (normalized) return normalized;
+    return normalized ? normalized.map(proxyToolItem) : null;
   }
-  if (Array.isArray(value)) return value;
-  if (value && Array.isArray(value.tools)) return value.tools;
+  if (Array.isArray(value)) return value.map(proxyToolItem);
+  if (value && Array.isArray(value.tools)) return value.tools.map(proxyToolItem);
   return null;
 }
 
 async function fetchTools() {
-  const response = await fetch(GITEE_COMMENTS_URL, { cache: "no-store" });
-  if (!response.ok) throw new Error("gitee_unavailable");
+  const response = await fetch(ISSUE_COMMENTS_URL, { cache: "no-store" });
+  if (!response.ok) throw new Error("github_unavailable");
   const comments = await response.json();
-  if (!Array.isArray(comments)) throw new Error("gitee_invalid_response");
+  if (!Array.isArray(comments)) throw new Error("github_invalid_response");
   const merged = new Map();
   for (const comment of comments) {
     let payload = extractJson(comment.body);

@@ -19,9 +19,15 @@
     "downloads": [
       {
         "label": "源码压缩包",
-        "detail": "Gitee master 分支",
-        "file": "https://gitee.com/DavidDengHui/miwifi/repository/archive/master.zip",
+        "detail": "GitHub master 分支",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/miwifi/archive/refs/heads/master.zip",
         "size": "ZIP"
+      },
+      {
+        "label": "Alist ARMv7 官方二进制",
+        "detail": "GitHub Release · v3.66.0",
+        "file": "https://cdn.gh-proxy.org/https://github.com/AlistGo/alist/releases/download/v3.66.0/alist-linux-musleabihf-armv7l.tar.gz",
+        "size": "39.7 MB"
       }
     ],
     "features": [
@@ -53,19 +59,19 @@
         "version": "2025.03.23",
         "date": "2025-03-23",
         "text": "• 更新 Alist 程序包。\n• 调整 Alist 启动与升级脚本。",
-        "meta": "2 commits · Gitee"
+        "meta": "2 commits · GitHub"
       },
       {
         "version": "2025.03.09",
         "date": "2025-03-09",
         "text": "• 新增 20_start_alist.sh。\n• 多次完善 Alist 启动脚本。",
-        "meta": "3 commits · Gitee"
+        "meta": "3 commits · GitHub"
       },
       {
         "version": "2025.03.06",
         "date": "2025-03-06",
         "text": "• 新增 auto_run.sh 开机自动运行入口。\n• 新增 10_open_ssh.sh SSH 开启脚本。\n• 更新中文 README 并移除旧英文说明。",
-        "meta": "8 commits · Gitee"
+        "meta": "8 commits · GitHub"
       }
     ]
   }

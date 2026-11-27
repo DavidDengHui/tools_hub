@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import os
 import re
@@ -17,10 +18,10 @@ JSON_BLOCK = re.compile(r"```json\s*(.*?)```", re.IGNORECASE | re.DOTALL)
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="从 Gitee TOOLS_LIST Issue 评论同步 tools.json")
+    parser = argparse.ArgumentParser(description="从 GitHub TOOLS_LIST Issue 评论同步 tools.json")
     parser.add_argument("--owner", default=DEFAULT_OWNER)
     parser.add_argument("--repo", default=DEFAULT_REPO)
-    parser.add_argument("--issue-number", default=os.environ.get("GITEE_TOOLS_LIST_ISSUE") or None)
+    parser.add_argument("--issue-number", type=int, default=int(os.environ.get("GITHUB_TOOLS_LIST_ISSUE") or "1"))
     parser.add_argument("--output", type=Path, default=Path(__file__).resolve().parents[1] / "dist" / "tools.json")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--write", action="store_true", help="写入 tools.json（默认行为）")
@@ -32,20 +33,24 @@ def parse_args() -> argparse.Namespace:
 
 
 def fetch_comments(owner: str, repo: str, issue_number: int) -> list[dict[str, Any]]:
-    token = os.environ.get("GITEE_ACCESS_TOKEN")
+    token = os.environ.get("GITHUB_TOKEN")
     comments: list[dict[str, Any]] = []
     page = 1
+    headers = {"Accept": "application/vnd.github+json"}
+    if token:
+        headers["Authorization"] = "Bearer " + token
+        api_base = "https://api.github.com"
+    else:
+        api_base = "https://cdn.gh-proxy.org/https://api.github.com"
     while True:
         params: dict[str, Any] = {"page": page, "per_page": 100}
-        if token:
-            params["access_token"] = token
-        url = f"https://gitee.com/api/v5/repos/{owner}/{repo}/issues/{issue_number}/comments"
-        response = requests.get(url, params=params, timeout=30)
+        url = f"{api_base}/repos/{owner}/{repo}/issues/{issue_number}/comments"
+        response = requests.get(url, headers=headers, params=params, timeout=30)
         if response.status_code != 200:
-            raise RuntimeError(f"Gitee API 返回 HTTP {response.status_code}")
+            raise RuntimeError(f"GitHub API 返回 HTTP {response.status_code}")
         batch = response.json()
         if not isinstance(batch, list):
-            raise RuntimeError("Gitee API 响应格式不正确")
+            raise RuntimeError("GitHub API 响应格式不正确")
         comments.extend(batch)
         if len(batch) < 100:
             return comments
@@ -150,11 +155,39 @@ def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
     return tools
 
 
+def proxy_github_url(value: Any) -> str:
+    url = str(value or "").strip()
+    if re.match(r"^https://(?:raw\.githubusercontent\.com|github\.com)/", url, re.IGNORECASE):
+        return "https://cdn.gh-proxy.org/" + url
+    return url
+
+
+def proxy_tool_item(item: dict[str, Any]) -> dict[str, Any]:
+    result = copy.deepcopy(item)
+    for key in ("iconURL", "sourceWebsite", "page"):
+        if result.get(key):
+            result[key] = proxy_github_url(result[key])
+    if isinstance(result.get("downloads"), list):
+        for download in result["downloads"]:
+            if isinstance(download, dict):
+                download["file"] = proxy_github_url(download.get("file"))
+    altstore = result.get("altstore")
+    if isinstance(altstore, dict):
+        altstore["iconURL"] = proxy_github_url(altstore.get("iconURL"))
+        if isinstance(altstore.get("versions"), list):
+            for version in altstore["versions"]:
+                if isinstance(version, dict):
+                    version["downloadURL"] = proxy_github_url(version.get("downloadURL"))
+    return result
+
+
 def normalize_payload(value: Any) -> Any:
     if isinstance(value, dict) and isinstance(value.get("apps"), list):
-        return normalize_altstore(value)
+        return [proxy_tool_item(item) for item in normalize_altstore(value)]
     if isinstance(value, dict) and isinstance(value.get("tools"), list):
-        return value["tools"]
+        return [proxy_tool_item(item) for item in value["tools"]]
+    if isinstance(value, list):
+        return [proxy_tool_item(item) for item in value]
     return value
 
 
@@ -201,7 +234,7 @@ def main() -> int:
         for item in tools:
             merged[str(item["id"])] = item
     if not merged:
-        raise RuntimeError("TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组、AltStore 软件源或软件源地址")
+        raise RuntimeError("GitHub TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组、AltStore 软件源或软件源地址")
     tools = list(merged.values())
     if args.check:
         print(f"校验通过：{len(source_comment_ids)} 条有效评论，合并后共 {len(tools)} 个工具")

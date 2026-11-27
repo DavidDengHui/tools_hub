@@ -3,14 +3,13 @@
 一个轻量、持续生长的独立小工具下载站。这里收录网络设备、系统调试和日常效率类工具，桌面与手机均可直接浏览和下载。
 
 - 在线站点：https://thub-sajbma2ryjz.qoder.zone
-- Gitee：https://gitee.com/DavidDengHui/tools_hub
-- GitHub：https://github.com/DavidDengHui/tools_hub
+- GitHub：https://cdn.gh-proxy.org/https://github.com/DavidDengHui/tools_hub
 - 标语：小工具，解决大问题！
 
 ## 功能
 
 - 首页直接展示全部工具，每页最多 6 个，超出自动分页。
-- **运行时直接读取 Gitee `TOOLS_LIST` Issue 评论区**，不需要本地修改或重新编译页面。
+- **运行时直接读取 GitHub `TOOLS_LIST` Issue 评论区**，不需要本地修改或重新编译页面。
 - 同时识别两种评论格式：
   1. 本站工具数组 JSON；
   2. 完整 AltStore 软件源 JSON，自动展示其中每个 App、图标、开发者、权限、版本和下载。
@@ -29,13 +28,13 @@ ddhs-site/
 │   ├── software.html           # 通用工具详情页
 │   ├── tools.json              # 仅作为离线回退种子，日常无需修改
 │   └── assets/
-│       ├── app.js              # Gitee 评论读取、AltStore 识别、分页、主题
+│       ├── app.js              # GitHub Issue 评论读取、AltStore 识别、分页、主题
 │       ├── styles.css          # 响应式与主题样式
 │       └── favicon.svg
 ├── functions/
-│   └── index.ts                # Gitee API 代理、AltStore 导出、下载接口
+│   └── index.ts                # GitHub Issue API 代理、AltStore 导出、下载接口
 ├── scripts/
-│   └── sync_tools_from_gitee.py # 可选：把评论同步成本地回退 JSON
+│   └── sync_tools_from_github.py # 可选：把评论同步成本地回退 JSON
 ├── README.md
 └── .gitignore
 ```
@@ -51,7 +50,7 @@ python3 -m http.server 4173 --directory dist
 
 打开 `http://127.0.0.1:4173/`。
 
-本地静态服务器不会执行 `functions/index.ts`。如果浏览器直连 Gitee API 受 CORS 限制，本地预览会显示代理不可用；线上部署后自动使用同源 Function 代理。
+本地静态服务器不会执行 `functions/index.ts`。如果浏览器直连 GitHub Issue API 受 CORS 或网络限制，本地预览会显示代理不可用；线上部署后自动使用同源 Function 代理。
 
 ## 评论更新规则
 
@@ -151,9 +150,9 @@ python3 -m http.server 4173 --directory dist
 ### 可选：同步成本地回退文件
 
 ```bash
-export GITEE_ACCESS_TOKEN=你的令牌
-export GITEE_TOOLS_LIST_ISSUE=IKYJ9W
-python3 scripts/sync_tools_from_gitee.py --write
+export GITHUB_TOKEN=你的令牌
+export GITHUB_TOOLS_LIST_ISSUE=1
+python3 scripts/sync_tools_from_github.py --write
 ```
 
 公开仓库通常无需令牌。此步骤只用于生成本地 `dist/tools.json` 回退种子，**不是线上更新流程的必要步骤**。
@@ -170,10 +169,9 @@ python3 scripts/sync_tools_from_gitee.py --write
 
 - 工具箱仅用于你拥有或明确获授权的设备。
 - 不要在 Issue、README 或仓库中提交路由器密码、私钥、访问令牌等敏感信息。
-- Gitee/GitHub 访问令牌只应通过环境变量或本地安全配置提供。
+- GitHub 访问令牌只应通过环境变量或本地安全配置提供。
 
 ## 作者
 
-- Gitee：DavidDengHui
 - GitHub：DavidDengHui
 - Email：david.no.1@msn.cn

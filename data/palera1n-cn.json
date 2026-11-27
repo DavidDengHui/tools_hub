@@ -20,7 +20,7 @@
       {
         "label": "完整源码包",
         "detail": "含 binaries 与 rootless 资源",
-        "file": "https://gitee.com/DavidDengHui/palera1n_cn/repository/archive/master.zip",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/palera1n_cn/archive/refs/heads/master.zip",
         "size": "ZIP"
       }
     ],
@@ -54,13 +54,13 @@
         "version": "2.0.0",
         "date": "2023-02-10",
         "text": "• 构建并发布 v2.0.0。\n• 更新 palera1n  binaries 与 rootless 资源。",
-        "meta": "1 commit · Gitee"
+        "meta": "1 commit · GitHub"
       },
       {
         "version": "2.0.0-clean",
         "date": "2023-02-10",
         "text": "• 删除日志与无用文件。\n• 清理仓库结构，保留运行所需组件。",
-        "meta": "2 commits · Gitee"
+        "meta": "2 commits · GitHub"
       }
     ]
   }

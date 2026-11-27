@@ -20,8 +20,8 @@
     "downloads": [
       {
         "label": "源码压缩包",
-        "detail": "Gitee master 分支",
-        "file": "https://gitee.com/DavidDengHui/git_sync/repository/archive/master.zip",
+        "detail": "GitHub master 分支",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/git_sync/archive/refs/heads/master.zip",
         "size": "ZIP"
       }
     ],
@@ -54,19 +54,19 @@
         "version": "2022.04",
         "date": "2022-04-10",
         "text": "• 完成最后的仓库文件同步调整。",
-        "meta": "1 commit · Gitee"
+        "meta": "1 commit · GitHub"
       },
       {
         "version": "2022.02",
         "date": "2022-02-08",
-        "text": "• 修正 Gitee 仓库同步地址。\n• 优化上传流程。\n• 支持推送时同步到 Gitee。",
-        "meta": "3 commits · Gitee"
+        "text": "• 修正仓库同步地址。\n• 优化上传流程。\n• 支持推送时同步多个仓库。",
+        "meta": "3 commits · GitHub"
       },
       {
         "version": "2018.02",
         "date": "2018-02-11",
         "text": "• 修复仓库同步相关 BUG。\n• 完善基础同步逻辑。",
-        "meta": "2 commits · Gitee"
+        "meta": "2 commits · GitHub"
       }
     ]
   }
