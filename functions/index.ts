@@ -202,6 +202,27 @@ function altstoreSource(tools) {
   };
 }
 
+async function shellScriptResponse(scriptPath, headOnly) {
+  const parts = scriptPath.split("/");
+  if (!scriptPath.endsWith(".sh") || parts.some(function (part) { return !part || part === "." || part === ".."; })) return notFound();
+  const apiPath = parts.map(encodeURIComponent).join("/");
+  const response = await fetch("https://gitee.com/api/v5/repos/DavidDengHui/shell_tools/contents/" + apiPath + "?ref=master", { cache: "no-store" });
+  if (!response.ok) return notFound();
+  const data = await response.json();
+  if (data.type !== "file" || data.encoding !== "base64" || typeof data.content !== "string") return notFound();
+  const binary = atob(data.content.replace(/\s/g, ""));
+  const bytes = Uint8Array.from(binary, function (char) { return char.charCodeAt(0); });
+  const filename = parts[parts.length - 1];
+  const headers = new Headers({
+    "content-type": "text/x-shellscript; charset=utf-8",
+    "content-disposition": 'attachment; filename="' + filename + '"',
+    "content-length": String(bytes.byteLength),
+    "cache-control": "public, max-age=3600",
+    "x-content-type-options": "nosniff"
+  });
+  return new Response(headOnly ? null : bytes, { headers });
+}
+
 Deno.serve(async function (request) {
   const url = new URL(request.url);
   const path = relativePath(url.pathname);
@@ -236,6 +257,16 @@ Deno.serve(async function (request) {
       return Response.json(altstoreSource(tools), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json" } });
     } catch (_error) {
       return new Response("AltStore source temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
+    }
+  }
+
+  const shellMatch = path.match(/^\/shell-tools\/(.+)\.sh$/);
+  if (shellMatch && (request.method === "GET" || request.method === "HEAD")) {
+    try {
+      const scriptPath = decodeURIComponent(shellMatch[1] + ".sh");
+      return await shellScriptResponse(scriptPath, request.method === "HEAD");
+    } catch (_error) {
+      return new Response("Shell script temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
     }
   }
 
