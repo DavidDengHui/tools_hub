@@ -53,7 +53,10 @@ def fetch_comments(owner: str, repo: str, issue_number: int) -> list[dict[str, A
 
 
 def extract_json(body: str) -> Any | None:
-    blocks = JSON_BLOCK.findall(body or "")
+    raw = str(body or "").strip()
+    if not raw.lower().startswith("```json") and not raw.startswith(("{", "[")):
+        return None
+    blocks = JSON_BLOCK.findall(raw)
     candidates = blocks if blocks else [body or ""]
     for candidate in candidates:
         try:

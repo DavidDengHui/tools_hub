@@ -39,7 +39,9 @@
   }
 
   function extractJson(body) {
-    const blocks = String(body || "").match(/```json\s*([\s\S]*?)```/gi) || [];
+    const raw = String(body || "").trim();
+    if (!/^```json/i.test(raw) && !raw.startsWith("{") && !raw.startsWith("[")) return null;
+    const blocks = raw.match(/```json\s*([\s\S]*?)```/gi) || [];
     const candidates = blocks.length ? blocks : [String(body || "")];
     for (const candidate of candidates) {
       const text = candidate.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
