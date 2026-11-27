@@ -49,21 +49,36 @@ function extractSourceUrl(body) {
 }
 
 async function fetchSourcePayload(url) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(url, {
-      cache: "no-store",
-      headers: { accept: "application/json" },
-      signal: controller.signal
-    });
-    if (!response.ok) throw new Error("source_unavailable");
-    const text = await response.text();
-    if (text.length > 2_000_000) throw new Error("source_too_large");
-    return JSON.parse(text);
-  } finally {
-    clearTimeout(timer);
+  const candidates = [url];
+  const parsed = new URL(url);
+  if (parsed.hostname === "raw.githubusercontent.com") {
+    const parts = parsed.pathname.split("/").filter(Boolean);
+    if (parts.length >= 4) {
+      candidates.push("https://cdn.jsdelivr.net/gh/" + parts[0] + "/" + parts[1] + "@" + parts[2] + "/" + parts.slice(3).join("/"));
+    }
   }
+  let lastError = null;
+  for (const candidate of candidates) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(candidate, {
+        cache: "no-store",
+        headers: { accept: "application/json" },
+        signal: controller.signal
+      });
+      if (!response.ok) throw new Error("source_unavailable");
+      const text = await response.text();
+      if (text.length > 2_000_000) throw new Error("source_too_large");
+      return JSON.parse(text);
+    } catch (error) {
+      lastError = error;
+      console.error("source_fetch_failed", candidate, String(error));
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  throw lastError || new Error("source_unavailable");
 }
 
 function normalizeAltStore(source) {

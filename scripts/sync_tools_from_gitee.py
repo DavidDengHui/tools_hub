@@ -74,11 +74,23 @@ def extract_source_url(body: str) -> str | None:
 
 
 def fetch_json_url(url: str) -> Any:
-    response = requests.get(url, timeout=20)
-    response.raise_for_status()
-    if len(response.content) > 2_000_000:
-        raise ValueError("软件源内容过大")
-    return response.json()
+    candidates = [url]
+    parsed = requests.utils.urlparse(url)
+    if parsed.hostname == "raw.githubusercontent.com":
+        parts = [part for part in parsed.path.split("/") if part]
+        if len(parts) >= 4:
+            candidates.append(f"https://cdn.jsdelivr.net/gh/{parts[0]}/{parts[1]}@{parts[2]}/" + "/".join(parts[3:]))
+    last_error = None
+    for candidate in candidates:
+        try:
+            response = requests.get(candidate, timeout=20)
+            response.raise_for_status()
+            if len(response.content) > 2_000_000:
+                raise ValueError("软件源内容过大")
+            return response.json()
+        except (requests.RequestException, ValueError) as error:
+            last_error = error
+    raise last_error or ValueError("软件源地址读取失败")
 
 
 def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:

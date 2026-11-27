@@ -141,9 +141,23 @@
   }
 
   async function fetchSourcePayload(url) {
-    const response = await fetch(url, { cache: "no-store", headers: { accept: "application/json" } });
-    if (!response.ok) throw new Error("软件源地址读取失败");
-    return response.json();
+    const candidates = [url];
+    const parsed = new URL(url);
+    if (parsed.hostname === "raw.githubusercontent.com") {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      if (parts.length >= 4) candidates.push("https://cdn.jsdelivr.net/gh/" + parts[0] + "/" + parts[1] + "@" + parts[2] + "/" + parts.slice(3).join("/"));
+    }
+    let lastError = null;
+    for (const candidate of candidates) {
+      try {
+        const response = await fetch(candidate, { cache: "no-store", headers: { accept: "application/json" } });
+        if (!response.ok) throw new Error("软件源地址读取失败");
+        return await response.json();
+      } catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError || new Error("软件源地址读取失败");
   }
 
   function normalizePayload(value) {
