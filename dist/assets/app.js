@@ -382,7 +382,6 @@
       root.style.setProperty("--detail-accent", item.kind === "altstore" ? "var(--site-accent)" : (item.accent || "#2563eb"));
       root.innerHTML =
         '<section class="detail-hero">' +
-          '<a class="back-link" href="index.html"><span>←</span> 返回软件库</a>' +
           '<div class="detail-heading">' + appIcon(item, true) +
             "<div>" +
               '<div class="eyebrow">' + escapeHtml(item.category || "工具") + " · v" + escapeHtml(item.version || "1.0") + "</div>" +
