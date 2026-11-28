@@ -216,6 +216,139 @@
         }
       ]
     },
+    "altstoreSource": {
+      "name": "两仪 iOS 版本库",
+      "identifier": "app.twoyi.archive.deng",
+      "subtitle": "两仪 iOS 全版本归档 · 官方直链",
+      "description": "两仪（twoyi）iOS 版单版本归档。每个版本单独一条，方便在 SideStore / LiveContainer 里直接选装任意一版，不受客户端是否支持「历史版本」影响。全部指向官方 dl.twoyi.ai 直链，不转存、不改包。安装包约 600 MB。注意：各条目对应同一个 twoyi App，装第二个会覆盖第一个。",
+      "iconURL": "https://twoyi.app/assets/logo.png",
+      "website": "https://twoyi.app/",
+      "tintColor": "#2563eb",
+      "featuredApps": [
+        "app.twoyi"
+      ],
+      "apps": [
+        {
+          "name": "twoyi",
+          "bundleIdentifier": "app.twoyi",
+          "developerName": "维术 weishu",
+          "subtitle": "iOS 全版本归档 · 官方直链",
+          "localizedDescription": "两仪（twoyi）iOS 版单版本归档。每个版本单独一条，方便在 SideStore / LiveContainer 里直接选装任意一版，不受客户端是否支持「历史版本」影响。全部指向官方 dl.twoyi.ai 直链，不转存、不改包。安装包约 600 MB。注意：各条目对应同一个 twoyi App，装第二个会覆盖第一个。",
+          "iconURL": "https://twoyi.app/assets/logo.png",
+          "tintColor": "#2563eb",
+          "category": "utilities",
+          "versions": [
+            {
+              "version": "1.2.6",
+              "buildVersion": "940",
+              "date": "2026-11-25T22:30:11+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.6_940.ipa",
+              "size": 612990792,
+              "minOSVersion": "15.0",
+              "tagline": "自动旋转 · root · 分包安装 · 需授权",
+              "requiresLicense": true,
+              "trialNote": "试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定值；到期需输授权码，买下的版本永久可用并含一年更新。",
+              "systemImage": "127 版",
+              "localizedDescription": "• 手机横过来，安卓跟着转；竖回来就竖屏。同时遵守你在 iOS 里打开的方向锁，不会跟系统对着干。\n• 银行、视频会员、正版游戏这类要证书的 App 能正常登录了。补齐了系统级的密钥与证书服务，之前一登录就报错、DRM 视频黑屏的问题解决。\n• 容器里能拿 root、能刷模块，内置 KernelSU。\n• 能装「一个游戏拆好几个包」的格式（.apks / .xapk / .apkm），游戏的数据包自动放进共享文件夹，不用手动折腾 OBB；包里如果没有 64 位 ARM 代码，会直接拒装并提示，而不是装完闪退。\n• 和 iPhone 互通文件：安卓的 /sdcard 出现在「文件」App 的「我的 iPhone › twoyi › Android」，拖进去安卓立刻能看到；安卓数据默认不进 iCloud、不进电脑备份，不会偷吃空间。\n• 修了一批莫名闪退。补齐几个常用但容器之前没实现的系统接口，某些 App 一打开就退、某些按钮点了没反应的情况一并解决；还修了一处 64 位指令执行错误。\n• 启动更快、后台更省电；App 里能自己检查更新，不用每次来官网。\n• 开始收费：先免费试用，试用天数由授权服务器下发，App 内显示「试用：剩余 N 天」，官方未公布固定天数；到期在设置里输授权码激活。买下的版本永久可用，含一年更新，一年内发布的新版本都能用；一个授权码可绑有限台设备，设置里能看设备、解绑、续费。"
+            },
+            {
+              "version": "1.2.5",
+              "buildVersion": "939",
+              "date": "2026-11-23T14:07:22+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.5_939.ipa",
+              "size": 609568533,
+              "minOSVersion": "15.0",
+              "tagline": "最后一个免费版",
+              "requiresLicense": false,
+              "systemImage": "127 版",
+              "localizedDescription": "• 修输入法：安卓 13 里候选条被裁掉一半、候选字位置错乱，选词很别扭，这一版正常了。\n• 界面和 1.2.4 一模一样，设置项、按钮、页面没有任何新增，升级后看不出区别。\n• 系统镜像换成 127 版，和 1.2.6 是同一套底层，只是还没接上那些新功能。\n• 最后一个不需要授权码的版本。想一直免费用就装它，并关掉自动更新。\n• 比 1.2.4 小约 110 KB，属于换镜像的正常波动。"
+            },
+            {
+              "version": "1.2.4",
+              "buildVersion": "938",
+              "date": "2026-11-22T21:16:08+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.4_938.ipa",
+              "size": 609682100,
+              "minOSVersion": "15.0",
+              "tagline": "首个完整可用版",
+              "requiresLicense": false,
+              "systemImage": "122 版",
+              "localizedDescription": "• 第一次有完整设置页：显示、存储、日志、反馈、抹掉安卓数据、系统镜像、权限与语言、关于、隐私政策、官方交流群，全都在里面。\n• 能自己调刷新率上限，最高到屏幕支持的那一档（30–240Hz），重启后生效，设置项写着「下次启动生效」，免得以为没作用；低电量时自动退回 60Hz；可以保持屏幕常亮。\n• 长按桌面图标直接进设置，不用先启动再找入口。\n• 出问题能自己取证：日志一键分享、一键清空；能一键抹掉安卓数据重来，不用重装整个 App。\n• 高刷真正放开，之前容器只按 60 帧画，这台 iPhone 的 120Hz 一直闲着。\n• 界面细节：容器面板改成圆角，刘海两侧状态栏图标对称居中，观感更接近 iPhone 原生。\n• 从这一版起，1.2.x 才算真正能日常用。"
+            },
+            {
+              "version": "1.2.3",
+              "buildVersion": "936",
+              "date": "2026-11-22T12:52:22+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.3_936.ipa",
+              "size": 609792124,
+              "minOSVersion": "15.0",
+              "tagline": "高刷底座",
+              "requiresLicense": false,
+              "systemImage": "116 版",
+              "localizedDescription": "• 给高刷打地基：画面刷新的节奏交给一个系统开关控制，可以设 30 到 240Hz，没设置时按 60 走。\n• 界面、设置、功能全都没变，装上去看不出差别，它只是让 1.2.4 的高刷选项有地方落。\n• 不打算升到 1.2.4 的话，这一版没有单独安装的理由。"
+            },
+            {
+              "version": "1.2.2",
+              "buildVersion": "935",
+              "date": "2026-11-22T11:43:32+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.2_935.ipa",
+              "size": 609790200,
+              "minOSVersion": "15.0",
+              "tagline": "微修",
+              "requiresLicense": false,
+              "systemImage": "115 版",
+              "localizedDescription": "• 和 1.2.1 相比只多了 4.5 KB，系统镜像还是同一版。\n• 属于 11 月 22 日上午连着发的热修之一，普通用户看不出任何变化。\n• 要装免费版直接去 1.2.5，这一档可以跳过。"
+            },
+            {
+              "version": "1.2.1",
+              "buildVersion": "934",
+              "date": "2026-11-22T10:08:53+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.1_934.ipa",
+              "size": 609785719,
+              "minOSVersion": "15.0",
+              "tagline": "去符号瘦身",
+              "requiresLicense": false,
+              "systemImage": "115 版",
+              "localizedDescription": "• 瘦身 5.5 MB：1.2.0 里塞的那堆调试用崩溃符号被删掉了，正常使用完全不需要。\n• 更省内存、更稳：安卓内部开的线程调少了；系统起来后先等 8 秒再宣布「启动完成」，避免刚进桌面就卡一阵。\n• 后台不会越用越胀：常驻后台进程上限定为 8 个，叠着开十几个 App 也不至于把内存吃满。\n• 界面还是老样子：没有设置页，装完只能启动和装 APK。\n• 想体验 1.2.x 早期形态，选它而不是 1.2.0。"
+            },
+            {
+              "version": "1.2.0",
+              "buildVersion": "933",
+              "date": "2026-11-21T10:19:09+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.2.0_933.ipa",
+              "size": 615295173,
+              "minOSVersion": "15.0",
+              "tagline": "调试包",
+              "requiresLicense": false,
+              "systemImage": "115 版",
+              "localizedDescription": "• 功能和 1.2.1 一样，但多带了一份崩溃符号（约 5.5 MB），包体涨到 615 MB。\n• 那份符号的作用只是让崩溃记录能翻译成人能看的函数名，作者排查才用得到，对运行速度、省电没有任何帮助。\n• 普通用户别装，除非在帮作者复现某个崩溃。"
+            },
+            {
+              "version": "1.1.0",
+              "buildVersion": "932",
+              "date": "2026-11-20T08:09:25+08:00",
+              "downloadURL": "https://dl.twoyi.ai/twoyi_1.1.0_932.ipa",
+              "size": 609751736,
+              "minOSVersion": "15.0",
+              "tagline": "最初公开版",
+              "requiresLicense": false,
+              "systemImage": "113 版",
+              "localizedDescription": "• 修 Wi-Fi：把安卓系统里自带的 Wi-Fi 组件补进系统分区，解决联网时相关的崩溃和不稳定。\n• 能用，但很简陋：打开只有一条启动进度，进去只有「选 APK 安装」，没有设置页。\n• 调不了刷新率、导不出日志、不能抹数据、也看不到镜像版本，出问题只能整个删了重装。\n• 比它更早的 1.0.x 只发在 TestFlight，包拿不到，所以这是目前唯一能自己装的「最初形态」。\n• 拿它做新旧对比可以，日常用不建议。"
+            }
+          ]
+        }
+      ],
+      "news": [
+        {
+          "title": "两仪 1.2.6：自动旋转、证书类 App、root、分包安装",
+          "identifier": "twoyi-126",
+          "caption": "同时开始收费，先试用后输授权码；1.2.5 及更早仍然免费。",
+          "date": "2026-11-25T22:30:11+08:00",
+          "tintColor": "#111111",
+          "notify": false
+        }
+      ]
+    },
     "downloads": [
       {
         "label": "下载 v1.2.6",
@@ -593,6 +726,309 @@
         ],
         "privacy": {}
       }
+    },
+    "altstoreSource": {
+      "name": "Worse Query Files",
+      "identifier": "cz.kolbi.wqfiles.source",
+      "subtitle": "File manager for iOS 26 and 27",
+      "description": "AltStore / SideStore source for WQ Files by kolbicz.",
+      "iconURL": "https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+      "website": "https://github.com/kolbicz/WQFiles",
+      "tintColor": "#1E8FC7",
+      "featuredApps": [
+        "cz.kolbi.wqfiles"
+      ],
+      "apps": [
+        {
+          "name": "WQ Files",
+          "bundleIdentifier": "cz.kolbi.wqfiles",
+          "developerName": "kolbicz",
+          "subtitle": "File manager for iOS 26 and 27 (worse_query)",
+          "localizedDescription": "File browser, app data manager and cache cleaner for iOS 26 and 27, built on the worse_query sandbox technique. No jailbreak and no kernel exploit.\n\n• Browse every app's data container, app groups, extension and daemon containers\n• Plist editor and hex viewer/editor; edits are backed up first\n• Select, move across apps, compress and extract ZIPs; import files and whole folders\n• Syntax highlighting, SQLite viewer and media player\n• Back up, restore and clear app data; AirDrop backups as ZIP\n• Cache cleaner\n• Shortcuts actions for files, cache cleaning and app backups\n\niOS 26 and 27 (tested on 26.7.1, 27.0.1 and 27.2.1; on iOS 26, System Data and System Groups are not available). Needs a signer that keeps the App Group entitlement (AltStore, SideStore or Impactor; not Sideloadly).",
+          "iconURL": "https://cdn.gh-proxy.org/https://raw.githubusercontent.com/kolbicz/WQFiles/main/icons/AppIcon1024.png",
+          "tintColor": "#1E8FC7",
+          "category": "utilities",
+          "versions": [
+            {
+              "version": "0.9.30",
+              "buildVersion": "115",
+              "date": "2026-11-26",
+              "size": 2268148,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.30/WQFiles.ipa",
+              "localizedDescription": "Shortcuts actions for files and apps (list, get, save, copy, move, rename, delete, clean caches, back up), a working update check, and many fixes from a full code review: safer restores and imports, fewer hangs, faster lists.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.20",
+              "buildVersion": "114",
+              "date": "2026-11-21",
+              "size": 2199929,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.20/WQFiles.ipa",
+              "localizedDescription": "Imports Apps Manager backups (.adbk), says when another app is using a file instead of showing errno 35, and keeps an app's database and its -wal/-shm files together.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.19",
+              "buildVersion": "113",
+              "date": "2026-11-20",
+              "size": 2182170,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.19/WQFiles.ipa",
+              "localizedDescription": "Optional App Store icons for other apps (Settings → App Store Icons), fixes apps with one-word bundle ids (like Pinterest) and the empty gap above the Apps list on iOS 27, and keeps the Backups tab working on iOS 27 beta 5.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.18",
+              "buildVersion": "106",
+              "date": "2026-11-17",
+              "size": 2171189,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.18/WQFiles.ipa",
+              "localizedDescription": "Custom inspectors (read-only JavaScript, install from a .zip), your own folders and files in the Cache Cleaner, and Japanese.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.17",
+              "buildVersion": "105",
+              "date": "2026-11-17",
+              "size": 2089006,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.17/WQFiles.ipa",
+              "localizedDescription": "Fixes LiveContainer setups where every folder was refused, SQLite restore with -wal files, lossless SQLite and plist edits, and backups listed newest first.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.16",
+              "buildVersion": "101",
+              "date": "2026-11-16",
+              "size": 2078252,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.16/WQFiles.ipa",
+              "localizedDescription": "Works inside LiveContainer again. Cache Cleaner: Clean is ready after a scan, plus Invert Selection. Wi-Fi uploads stop with sharing.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.15",
+              "buildVersion": "100",
+              "date": "2026-11-16",
+              "size": 2076710,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.15/WQFiles.ipa",
+              "localizedDescription": "Recognizes iOS 27.3 beta 2+, where Apple patched worse_query. The access cache repairs itself when another app in the App Group broke it.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.14",
+              "buildVersion": "99",
+              "date": "2026-11-16",
+              "size": 2071017,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.14/WQFiles.ipa",
+              "localizedDescription": "Show Folder Sizes, empty folder hints, Colored Cards with a pickable color, themed tiles; WQ Files is back in the Files app; fixes wrong app names on iOS 26.5 and the Crash Logs note.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.13",
+              "buildVersion": "96",
+              "date": "2026-11-16",
+              "size": 2053060,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.13/WQFiles.ipa",
+              "localizedDescription": "Apps and Cache Cleaner scans are fast again (more than twice as fast as 0.9.11 and 0.9.12).",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.12",
+              "buildVersion": "94",
+              "date": "2026-11-16",
+              "size": 2053202,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.12/WQFiles.ipa",
+              "localizedDescription": "Wi-Fi Sharing: browse, download and upload files from any browser on the same Wi-Fi. Themes with importable .wqtheme files, Recent folders and files, progress bars, and a fix for a frozen screen.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.11",
+              "buildVersion": "92",
+              "date": "2026-11-15",
+              "size": 1969224,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.11/WQFiles.ipa",
+              "localizedDescription": "Vietnamese translation. Apps and Clean scans keep running across tabs and app restarts, with Pause/Resume and a spinner or clock in the tab bar.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.10",
+              "buildVersion": "90",
+              "date": "2026-11-15",
+              "size": 1918805,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.10/WQFiles.ipa",
+              "localizedDescription": "Fixes installed apps missing from Apps, App Data and Extension Data (e.g. on iOS 26.5).",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.9",
+              "buildVersion": "89",
+              "date": "2026-11-15",
+              "size": 1918433,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.9/WQFiles.ipa",
+              "localizedDescription": "App Groups now show their names on iOS 27.2+. Plain Background option, dark and tinted app icon, files you can't open are dimmed, and a clear notice on iOS 18 and older.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.8",
+              "buildVersion": "88",
+              "date": "2026-11-14",
+              "size": 817121,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.8/WQFiles.ipa",
+              "localizedDescription": "Reset Access Cache is now in Settings → Troubleshooting (both designs). The Log explains why access is blocked and logs a repeated failure only once.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.7",
+              "buildVersion": "87",
+              "date": "2026-11-14",
+              "size": 814659,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.7/WQFiles.ipa",
+              "localizedDescription": "New design: Home with container cards, tabs for Apps, Clean and Backups, Settings behind the gear. The previous design stays available (Settings → New Design). New screens translated into every language.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.6",
+              "buildVersion": "81",
+              "date": "2026-11-13",
+              "size": 780279,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.6/WQFiles.ipa",
+              "localizedDescription": "New: Search Inside Folders, Largest Files, Get Info, Duplicate, Copy to Folder, Favorites, Reopen Last Folder, update notice, Extract and Open for ZIPs, Thai. Safer SQLite save and app restore. Fixed: app backups could come out empty; app names and missing app folders on iOS versions with an unknown app database layout.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.5",
+              "buildVersion": "73",
+              "date": "2026-11-12",
+              "size": 715465,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.5/WQFiles.ipa",
+              "localizedDescription": "New: iOS 27.3 beta, Turkish, flags in the language list, Replace All when importing several files, Rename in Select, restore edited backups. Many safety fixes from a code review (folder delete, SQLite backups, ZIP, hex and plist editors, media).",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.4",
+              "buildVersion": "69",
+              "date": "2026-11-12",
+              "size": 647595,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.4/WQFiles.ipa",
+              "localizedDescription": "New: delete folders with everything in them (backed up, restorable), Polish and Russian, filters in App Data, version in the device strip, Reset Access Cache. Fixed: backups with sockets, Share as ZIP of app folders, app names.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.3",
+              "buildVersion": "59",
+              "date": "2026-11-11",
+              "size": 559984,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.3/WQFiles.ipa",
+              "localizedDescription": "New: startup check (stops with what failed instead of empty lists when access breaks), Recently Deleted under Backups. Cache Cleaner progress bar.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.2",
+              "buildVersion": "52",
+              "date": "2026-11-11",
+              "size": 535984,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.2/WQFiles.ipa",
+              "localizedDescription": "New: edit SQLite databases (Edit, then Save writes back with a backup and integrity check). Korean translation. Fixed: Arabic corrections, empty app lists after an iOS update.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9.1",
+              "buildVersion": "50",
+              "date": "2026-11-11",
+              "size": 493734,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9.1/WQFiles.ipa",
+              "localizedDescription": "Now in Simplified Chinese, Arabic, German, Italian and Spanish, with a Language setting. New: Import as Backup, Keep Data Before Restore, media streams instead of copying, offloaded apps and App Bundles (iOS 27). Apps and the Cache Cleaner reopen instantly.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.9",
+              "buildVersion": "38",
+              "date": "2026-11-11",
+              "size": 359440,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.9/WQFiles.ipa",
+              "localizedDescription": "Select, move across apps, compress and extract ZIPs; import several files or whole folders. New: syntax highlighting, media player, Apps filter, bundle IDs and Copy Bundle ID, restore from App Backups, Allow Deleting and Show Item Counts settings. Fixed: iOS 26.5 app list, deleting locked files. Signing: use AltStore, SideStore or Impactor (Sideloadly drops the App Group).",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.8",
+              "buildVersion": "34",
+              "date": "2026-11-10",
+              "size": 320067,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.8/WQFiles.ipa",
+              "localizedDescription": "Apps show up in seconds on every iOS version (no more long first scan); full scans only when needed and after you agree. New: sorting, A–Z sidebar, read-only SQLite viewer, swipe to delete, signing check at launch. Preliminary iOS 26 support.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.7",
+              "buildVersion": "26",
+              "date": "2026-11-10",
+              "size": 295895,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.7/WQFiles.ipa",
+              "localizedDescription": "iOS 27.2: app names are back. iOS 26 (26.0 – 26.7.2) is supported. Faster scans that are remembered, swipe to delete in the file browser, and a more detailed Log.",
+              "minOSVersion": "26.0"
+            },
+            {
+              "version": "0.6",
+              "buildVersion": "6",
+              "date": "2026-11-09",
+              "size": 274646,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.6/WQFiles.ipa",
+              "localizedDescription": "Cooler, faster scans (one shared pass, fewer cores); manage and delete backups, stop a cache clean, cancel ZIP exports; checked backups and restores; signing help in the README. Requires iOS 27.",
+              "minOSVersion": "27.0"
+            },
+            {
+              "version": "0.5",
+              "buildVersion": "5",
+              "date": "2026-11-09",
+              "size": 220846,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.5/WQFiles.ipa",
+              "localizedDescription": "AltStore/SideStore source; safer saves and restores (rollback, interrupted-restore recovery, no overwriting changed files); Log shows version, device and iOS.",
+              "minOSVersion": "27.0"
+            },
+            {
+              "version": "0.4",
+              "buildVersion": "4",
+              "date": "2026-11-09",
+              "size": 208625,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.4/WQFiles.ipa",
+              "localizedDescription": "Plist editor, hex viewer/editor, Open As, search bar, Home button, readable paths.",
+              "minOSVersion": "27.0"
+            },
+            {
+              "version": "0.3",
+              "buildVersion": "3",
+              "date": "2026-11-09",
+              "size": 178674,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.3/WQFiles.ipa",
+              "localizedDescription": "Safer backups and restores; large files are streamed.",
+              "minOSVersion": "27.0"
+            },
+            {
+              "version": "0.2",
+              "buildVersion": "2",
+              "date": "2026-11-09",
+              "size": 173725,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.2/WQFiles.ipa",
+              "localizedDescription": "Fixed: apps you installed were missing.",
+              "minOSVersion": "27.0"
+            },
+            {
+              "version": "0.1",
+              "buildVersion": "1",
+              "date": "2026-11-09",
+              "size": 173183,
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/kolbicz/WQFiles/releases/download/v0.1/WQFiles.ipa",
+              "localizedDescription": "First release.",
+              "minOSVersion": "27.0"
+            }
+          ],
+          "appPermissions": {
+            "entitlements": [
+              "com.apple.security.application-groups"
+            ],
+            "privacy": {}
+          }
+        }
+      ],
+      "news": []
     },
     "downloads": [
       {
@@ -1477,6 +1913,352 @@
         "date": "2018-02-11",
         "text": "• 修复仓库同步相关 BUG。\n• 完善基础同步逻辑。",
         "meta": "2 commits · GitHub"
+      }
+    ]
+  },
+  {
+    "id": "app.mirage.prestige",
+    "name": "Mirage",
+    "category": "AltStore 软件源",
+    "tagline": "Teleport your location anywhere.",
+    "description": "Record a journey, then replay it as a spoof. A saved route is a path walked at whatever pace you pick; a recorded journey is the path AND the timing — go for a walk with Mirage recording, and replaying it later retraces it exactly, pauses, slow stretches and the forty seconds you stood at the crossing included. That's the point, because a line travelled at a perfectly constant speed is the easiest kind of movement to disbelieve. Recording works whether or not you're spoofing: with nothing running it captures your real movement, with a session live it captures the spoofed track. Play back at 1×, 2×, 4× or 10× from Places → Journeys, with a REC badge on the map while it runs. Your routes now follow you too — places already synced to your account, and a path drawn on your iPhone is now on your iPad, renames and deletions included. And there's a troubleshooter that runs the checks itself: Settings → Troubleshoot works down the pairing file, tunnel, network route, certificate trust, VPN, permissions, movement controls and version, with the fix on the same row as the failure. The tunnel is actually probed and the certificate's trust actually tested, not read from a remembered flag, and “Copy this report” bundles the results with the diagnostic log. Fixed: the WiFi certificate step no longer hangs on “Preparing…” — it waits up to twelve seconds for the tunnel to write the certificate and then says what's wrong, and “Save profile to Files” is offered from the start instead of only after an install fails.",
+    "version": "3.5.0",
+    "updated": "2026-08-10",
+    "platforms": [
+      "iOS",
+      "iPadOS"
+    ],
+    "accent": "6C5CE7",
+    "iconURL": "",
+    "developerName": "Wapixel",
+    "minOSVersion": "18.0",
+    "permissions": [],
+    "sourceName": "Mirage",
+    "sourceDescription": "",
+    "sourceWebsite": "",
+    "sourceNews": [],
+    "kind": "altstore",
+    "altstore": {
+      "name": "Mirage",
+      "bundleIdentifier": "app.mirage.prestige",
+      "developerName": "Wapixel",
+      "subtitle": "Teleport your location anywhere.",
+      "localizedDescription": "Native iOS location spoofer with real GPS override, live joystick, route simulation (GPX), journey record & replay, and a WiFi fallback.",
+      "tintColor": "6C5CE7",
+      "category": "utilities",
+      "versions": [
+        {
+          "version": "3.5.0",
+          "date": "2026-08-10",
+          "localizedDescription": "Record a journey, then replay it as a spoof. A saved route is a path walked at whatever pace you pick; a recorded journey is the path AND the timing — go for a walk with Mirage recording, and replaying it later retraces it exactly, pauses, slow stretches and the forty seconds you stood at the crossing included. That's the point, because a line travelled at a perfectly constant speed is the easiest kind of movement to disbelieve. Recording works whether or not you're spoofing: with nothing running it captures your real movement, with a session live it captures the spoofed track. Play back at 1×, 2×, 4× or 10× from Places → Journeys, with a REC badge on the map while it runs. Your routes now follow you too — places already synced to your account, and a path drawn on your iPhone is now on your iPad, renames and deletions included. And there's a troubleshooter that runs the checks itself: Settings → Troubleshoot works down the pairing file, tunnel, network route, certificate trust, VPN, permissions, movement controls and version, with the fix on the same row as the failure. The tunnel is actually probed and the certificate's trust actually tested, not read from a remembered flag, and “Copy this report” bundles the results with the diagnostic log. Fixed: the WiFi certificate step no longer hangs on “Preparing…” — it waits up to twelve seconds for the tunnel to write the certificate and then says what's wrong, and “Save profile to Files” is offered from the start instead of only after an install fails.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.5.0/Mirage.ipa",
+          "size": 13021415,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.4.1",
+          "date": "2026-08-06",
+          "localizedDescription": "A follow-up to 3.4.0. The Lock Screen controls are findable now: 3.4.0 added steering from the Lock Screen, but those buttons only appear when Movement controls is switched on in Settings — and that setting is off by default, so most people had a feature with no way of knowing it existed. Spoofing with it off now shows a line on the live card, “Turn on Movement controls — joystick, routes, and steering from the Lock Screen”, which taps straight through to the setting. Shown only on GPS override, since the Wi-Fi engine can't be driven either way.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.4.1/Mirage.ipa",
+          "size": 12823456,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.4.0",
+          "date": "2026-08-06",
+          "localizedDescription": "Steer from your Lock Screen. A running spoof can now be moved without opening Mirage: the Live Activity carries turn left, go/hold, turn right, a pace button and stop, on the Lock Screen and in the Dynamic Island. Two buttons rotate your heading 45° at a time and one starts or holds you. A draggable floating joystick isn't possible on iOS — Picture-in-Picture is built for video and its window consumes touches before your content sees them — so this is the same idea as buttons you can press. Your places follow you: saved spots back up to your account and merge in on your other devices, renames and deletions included. A first run that shows you the app: onboarding replaces its feature list with a demo that plays itself, narrated beat by beat. A held spoof also drifts a metre or two like real GPS instead of freezing on an exact point (this does not clear iOS's simulated-location flag). Fixed: the WiFi certificate installer no longer spins forever when the local profile server can't get on the network, and Settings no longer claims you're spoofing when you aren't.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.4.0/Mirage.ipa",
+          "size": 12813422,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.3.1",
+          "date": "2026-08-05",
+          "localizedDescription": "Three fixes from 3.3.0's new features. Backtrack now returns to your real starting location instead of the previous spoofed spot: after stopping a spoof and starting a new one, the origin was captured from a stale coordinate. Places and Settings stay reachable while spoofing — the live card was covering the search orb, so a search orb now sits in the right-edge rail whenever the big orb is hidden. And the Backtrack quick action no longer overflows its tile; it reads \"Backtrack\", with the full destination name kept on the map's wide button.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.3.1/Mirage.ipa",
+          "size": 12142291,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.3.0",
+          "date": "2026-08-05",
+          "localizedDescription": "Retrace your steps, share a spot, and a cleaner face. Backtrack: a spoof remembers where it began, so returning is one tap — Back to <place> on the live card and in Places, offered only when there's an origin to return to. Share: every place card gains a Share button beside Teleport and Save, handing off the coordinate and a Maps link. Places, rebuilt: quick actions up top to paste a coordinate, drop a pin or backtrack; saved spots, routes and recents in grouped cards; and a real empty state with a paste shortcut instead of text over a void. A live status card in Settings shows spoofing state, place, coordinate and link health first instead of last, with a soft pulse while live. Redesigned sign-in and onboarding: one dark world with the pin as the hero and a solid button, replacing a gate whose fields clashed and whose button looked disabled. Fixed: tapping a point of interest now drops your pin or a route waypoint instead of popping Apple's place card (which sometimes even opened Safari); and the VPN link is tidier across reconnects.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.3.0/Mirage.ipa",
+          "size": 12143443,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.2.0",
+          "date": "2026-08-03",
+          "localizedDescription": "Public transport that rides real track. Tram, metro, train and ferry journeys now follow the actual line through the actual stops instead of the road beside it: you walk to a real stop, ride the real geometry, and walk off at the far end. Built from each region's own GTFS feed — the Netherlands ships inside the app, and Berlin and Milan can be added from Settings → Public transport. Journeys allow one change, and a train trip can be fed by a tram to reach the station. Pick a mode straight from the place card: tap More and bus, tram, metro and train sit beside Walk and Drive. The ETA counts the stops, since those are most of what separates a bus from a car over the same road. Buses stay on roads on purpose — a bus drives on the road, so road directions are already right for one, and it still stops and dwells like a bus. Fixed: train and metro journeys were refused for being too far from a stop, because one 800 m walking limit was applied to every mode; a journey that can't ride track now says which of four reasons applies instead of silently using the road; and “Saved” stays said instead of reverting after two seconds as though the save had failed.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.2.0/Mirage.ipa",
+          "size": 12059300,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-08-03",
+          "localizedDescription": "Ride the bus, spoof without Wi-Fi, and stay where you teleported to. No Wi-Fi needed: Mirage used to tell you to find a hotspot even with a tunnel already up, and now recognises the tunnel as its own route — on an external tunnel you turn Mobile Data off for a few seconds to connect, then run with data back on. Public transport: bus, tram, metro and train that actually stop, waiting at each stop and easing in and out rather than cruising through. Your pairing file is now saved to Files (On My iPhone → Mirage → Pairing) and can be shared off the phone, so reinstalling no longer means redoing the pairing. Fixed: a new teleport no longer snaps back to the previous one after ten seconds; Walk and Drive work on mobile data instead of animating a journey your phone never took; dismissing the Mobile Data prompt no longer leaves “Applying” on screen; a failed teleport shows its reason instead of hiding it behind the pin card, and Retry actually retries. Stopping a spoof no longer drops the tunnel, so teleporting again is fast.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.1.0/Mirage.ipa",
+          "size": 11635031,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-07-29",
+          "localizedDescription": "Mirage v3.0 — the revamp. Light mode (warm paper, not inverted dark). New home screen: the bottom sheet is gone and the map gets its space back. Live Activity on the Lock Screen and Dynamic Island. Walk/Drive here now works from your real location after a confirmation. Map style swatches, a full-screen Places screen, km/h ↔ mph in Settings, and you can change speed while moving. Settings rebuilt. Considerably faster with a spoof running.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.0.0/Mirage.ipa",
+          "size": 11545405,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "2.8.0",
+          "date": "2026-07-28",
+          "localizedDescription": "Mirage v2.8 — Walk/Drive here draws the route line and you can change speed while walking; new Liquid Glass bottom bar; save & replay routes; paste coordinates / Maps link; rename saved places; reliable pairing import. Fixes false license-server lockouts, raw tunnel errors, and 'Walk here' leaking your real location.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.8.0/Mirage.ipa",
+          "size": 11297494,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "2.6.0",
+          "date": "2026-07-27",
+          "localizedDescription": "Mirage v2.6 — no computer required. On iOS 27 Mirage pairs with your iPhone itself: no Mac, no PC, no cable. Re-pair from Settings any time. IPA in the Discord for now.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.6.0/Mirage.ipa",
+          "size": 11156839,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "2.5.0",
+          "date": "2026-07-27",
+          "localizedDescription": "Mirage v2.5 — Walk/Drive routing on real roads, natural speed variation, 5G session fixes, real-location exposure alerts. IPA in the Discord for now.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.5.0/Mirage.ipa",
+          "size": 10514200,
+          "minOSVersion": "18.0"
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-07-24",
+          "localizedDescription": "Mirage v2.4 — free-sideload signing awareness, tunnel UX, refreshed docs.",
+          "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.4.0/Mirage.ipa",
+          "size": 10493387,
+          "minOSVersion": "17.0"
+        }
+      ],
+      "version": "3.2.0",
+      "versionDate": "2026-08-03",
+      "versionDescription": "Public transport that rides real track. Tram, metro, train and ferry journeys now follow the actual line through the actual stops instead of the road beside it: you walk to a real stop, ride the real geometry, and walk off at the far end. Built from each region's own GTFS feed — the Netherlands ships inside the app, and Berlin and Milan can be added from Settings → Public transport. Journeys allow one change, and a train trip can be fed by a tram to reach the station. Pick a mode straight from the place card: tap More and bus, tram, metro and train sit beside Walk and Drive. The ETA counts the stops, since those are most of what separates a bus from a car over the same road. Buses stay on roads on purpose — a bus drives on the road, so road directions are already right for one, and it still stops and dwells like a bus. Fixed: train and metro journeys were refused for being too far from a stop, because one 800 m walking limit was applied to every mode; a journey that can't ride track now says which of four reasons applies instead of silently using the road; and “Saved” stays said instead of reverting after two seconds as though the save had failed.",
+      "downloadURL": "https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.2.0/Mirage.ipa",
+      "size": 12059300,
+      "iconURL": ""
+    },
+    "altstoreSource": {
+      "name": "Mirage",
+      "identifier": "app.mirage.prestige.source",
+      "sourceURL": "https://raw.githubusercontent.com/xXWapixelXx/Mirage-updates/main/source.json",
+      "apps": [
+        {
+          "name": "Mirage",
+          "bundleIdentifier": "app.mirage.prestige",
+          "developerName": "Wapixel",
+          "subtitle": "Teleport your location anywhere.",
+          "localizedDescription": "Native iOS location spoofer with real GPS override, live joystick, route simulation (GPX), journey record & replay, and a WiFi fallback.",
+          "tintColor": "6C5CE7",
+          "category": "utilities",
+          "versions": [
+            {
+              "version": "3.5.0",
+              "date": "2026-08-10",
+              "localizedDescription": "Record a journey, then replay it as a spoof. A saved route is a path walked at whatever pace you pick; a recorded journey is the path AND the timing — go for a walk with Mirage recording, and replaying it later retraces it exactly, pauses, slow stretches and the forty seconds you stood at the crossing included. That's the point, because a line travelled at a perfectly constant speed is the easiest kind of movement to disbelieve. Recording works whether or not you're spoofing: with nothing running it captures your real movement, with a session live it captures the spoofed track. Play back at 1×, 2×, 4× or 10× from Places → Journeys, with a REC badge on the map while it runs. Your routes now follow you too — places already synced to your account, and a path drawn on your iPhone is now on your iPad, renames and deletions included. And there's a troubleshooter that runs the checks itself: Settings → Troubleshoot works down the pairing file, tunnel, network route, certificate trust, VPN, permissions, movement controls and version, with the fix on the same row as the failure. The tunnel is actually probed and the certificate's trust actually tested, not read from a remembered flag, and “Copy this report” bundles the results with the diagnostic log. Fixed: the WiFi certificate step no longer hangs on “Preparing…” — it waits up to twelve seconds for the tunnel to write the certificate and then says what's wrong, and “Save profile to Files” is offered from the start instead of only after an install fails.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.5.0/Mirage.ipa",
+              "size": 13021415,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.4.1",
+              "date": "2026-08-06",
+              "localizedDescription": "A follow-up to 3.4.0. The Lock Screen controls are findable now: 3.4.0 added steering from the Lock Screen, but those buttons only appear when Movement controls is switched on in Settings — and that setting is off by default, so most people had a feature with no way of knowing it existed. Spoofing with it off now shows a line on the live card, “Turn on Movement controls — joystick, routes, and steering from the Lock Screen”, which taps straight through to the setting. Shown only on GPS override, since the Wi-Fi engine can't be driven either way.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.4.1/Mirage.ipa",
+              "size": 12823456,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.4.0",
+              "date": "2026-08-06",
+              "localizedDescription": "Steer from your Lock Screen. A running spoof can now be moved without opening Mirage: the Live Activity carries turn left, go/hold, turn right, a pace button and stop, on the Lock Screen and in the Dynamic Island. Two buttons rotate your heading 45° at a time and one starts or holds you. A draggable floating joystick isn't possible on iOS — Picture-in-Picture is built for video and its window consumes touches before your content sees them — so this is the same idea as buttons you can press. Your places follow you: saved spots back up to your account and merge in on your other devices, renames and deletions included. A first run that shows you the app: onboarding replaces its feature list with a demo that plays itself, narrated beat by beat. A held spoof also drifts a metre or two like real GPS instead of freezing on an exact point (this does not clear iOS's simulated-location flag). Fixed: the WiFi certificate installer no longer spins forever when the local profile server can't get on the network, and Settings no longer claims you're spoofing when you aren't.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.4.0/Mirage.ipa",
+              "size": 12813422,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.3.1",
+              "date": "2026-08-05",
+              "localizedDescription": "Three fixes from 3.3.0's new features. Backtrack now returns to your real starting location instead of the previous spoofed spot: after stopping a spoof and starting a new one, the origin was captured from a stale coordinate. Places and Settings stay reachable while spoofing — the live card was covering the search orb, so a search orb now sits in the right-edge rail whenever the big orb is hidden. And the Backtrack quick action no longer overflows its tile; it reads \"Backtrack\", with the full destination name kept on the map's wide button.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.3.1/Mirage.ipa",
+              "size": 12142291,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.3.0",
+              "date": "2026-08-05",
+              "localizedDescription": "Retrace your steps, share a spot, and a cleaner face. Backtrack: a spoof remembers where it began, so returning is one tap — Back to <place> on the live card and in Places, offered only when there's an origin to return to. Share: every place card gains a Share button beside Teleport and Save, handing off the coordinate and a Maps link. Places, rebuilt: quick actions up top to paste a coordinate, drop a pin or backtrack; saved spots, routes and recents in grouped cards; and a real empty state with a paste shortcut instead of text over a void. A live status card in Settings shows spoofing state, place, coordinate and link health first instead of last, with a soft pulse while live. Redesigned sign-in and onboarding: one dark world with the pin as the hero and a solid button, replacing a gate whose fields clashed and whose button looked disabled. Fixed: tapping a point of interest now drops your pin or a route waypoint instead of popping Apple's place card (which sometimes even opened Safari); and the VPN link is tidier across reconnects.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.3.0/Mirage.ipa",
+              "size": 12143443,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.2.0",
+              "date": "2026-08-03",
+              "localizedDescription": "Public transport that rides real track. Tram, metro, train and ferry journeys now follow the actual line through the actual stops instead of the road beside it: you walk to a real stop, ride the real geometry, and walk off at the far end. Built from each region's own GTFS feed — the Netherlands ships inside the app, and Berlin and Milan can be added from Settings → Public transport. Journeys allow one change, and a train trip can be fed by a tram to reach the station. Pick a mode straight from the place card: tap More and bus, tram, metro and train sit beside Walk and Drive. The ETA counts the stops, since those are most of what separates a bus from a car over the same road. Buses stay on roads on purpose — a bus drives on the road, so road directions are already right for one, and it still stops and dwells like a bus. Fixed: train and metro journeys were refused for being too far from a stop, because one 800 m walking limit was applied to every mode; a journey that can't ride track now says which of four reasons applies instead of silently using the road; and “Saved” stays said instead of reverting after two seconds as though the save had failed.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.2.0/Mirage.ipa",
+              "size": 12059300,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.1.0",
+              "date": "2026-08-03",
+              "localizedDescription": "Ride the bus, spoof without Wi-Fi, and stay where you teleported to. No Wi-Fi needed: Mirage used to tell you to find a hotspot even with a tunnel already up, and now recognises the tunnel as its own route — on an external tunnel you turn Mobile Data off for a few seconds to connect, then run with data back on. Public transport: bus, tram, metro and train that actually stop, waiting at each stop and easing in and out rather than cruising through. Your pairing file is now saved to Files (On My iPhone → Mirage → Pairing) and can be shared off the phone, so reinstalling no longer means redoing the pairing. Fixed: a new teleport no longer snaps back to the previous one after ten seconds; Walk and Drive work on mobile data instead of animating a journey your phone never took; dismissing the Mobile Data prompt no longer leaves “Applying” on screen; a failed teleport shows its reason instead of hiding it behind the pin card, and Retry actually retries. Stopping a spoof no longer drops the tunnel, so teleporting again is fast.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.1.0/Mirage.ipa",
+              "size": 11635031,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "3.0.0",
+              "date": "2026-07-29",
+              "localizedDescription": "Mirage v3.0 — the revamp. Light mode (warm paper, not inverted dark). New home screen: the bottom sheet is gone and the map gets its space back. Live Activity on the Lock Screen and Dynamic Island. Walk/Drive here now works from your real location after a confirmation. Map style swatches, a full-screen Places screen, km/h ↔ mph in Settings, and you can change speed while moving. Settings rebuilt. Considerably faster with a spoof running.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.0.0/Mirage.ipa",
+              "size": 11545405,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "2.8.0",
+              "date": "2026-07-28",
+              "localizedDescription": "Mirage v2.8 — Walk/Drive here draws the route line and you can change speed while walking; new Liquid Glass bottom bar; save & replay routes; paste coordinates / Maps link; rename saved places; reliable pairing import. Fixes false license-server lockouts, raw tunnel errors, and 'Walk here' leaking your real location.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.8.0/Mirage.ipa",
+              "size": 11297494,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "2.6.0",
+              "date": "2026-07-27",
+              "localizedDescription": "Mirage v2.6 — no computer required. On iOS 27 Mirage pairs with your iPhone itself: no Mac, no PC, no cable. Re-pair from Settings any time. IPA in the Discord for now.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.6.0/Mirage.ipa",
+              "size": 11156839,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "2.5.0",
+              "date": "2026-07-27",
+              "localizedDescription": "Mirage v2.5 — Walk/Drive routing on real roads, natural speed variation, 5G session fixes, real-location exposure alerts. IPA in the Discord for now.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.5.0/Mirage.ipa",
+              "size": 10514200,
+              "minOSVersion": "18.0"
+            },
+            {
+              "version": "2.4.0",
+              "date": "2026-07-24",
+              "localizedDescription": "Mirage v2.4 — free-sideload signing awareness, tunnel UX, refreshed docs.",
+              "downloadURL": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v2.4.0/Mirage.ipa",
+              "size": 10493387,
+              "minOSVersion": "17.0"
+            }
+          ],
+          "version": "3.2.0",
+          "versionDate": "2026-08-03",
+          "versionDescription": "Public transport that rides real track. Tram, metro, train and ferry journeys now follow the actual line through the actual stops instead of the road beside it: you walk to a real stop, ride the real geometry, and walk off at the far end. Built from each region's own GTFS feed — the Netherlands ships inside the app, and Berlin and Milan can be added from Settings → Public transport. Journeys allow one change, and a train trip can be fed by a tram to reach the station. Pick a mode straight from the place card: tap More and bus, tram, metro and train sit beside Walk and Drive. The ETA counts the stops, since those are most of what separates a bus from a car over the same road. Buses stay on roads on purpose — a bus drives on the road, so road directions are already right for one, and it still stops and dwells like a bus. Fixed: train and metro journeys were refused for being too far from a stop, because one 800 m walking limit was applied to every mode; a journey that can't ride track now says which of four reasons applies instead of silently using the road; and “Saved” stays said instead of reverting after two seconds as though the save had failed.",
+          "downloadURL": "https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.2.0/Mirage.ipa",
+          "size": 12059300,
+          "iconURL": ""
+        }
+      ]
+    },
+    "downloads": [
+      {
+        "label": "下载 v3.5.0",
+        "detail": "18.0",
+        "file": "https://cdn.gh-proxy.org/https://github.com/xXWapixelXx/Mirage-updates/releases/download/v3.5.0/Mirage.ipa",
+        "size": 13021415
+      }
+    ],
+    "features": [],
+    "steps": [
+      "在 AltStore 中添加该软件源。",
+      "选择此应用并下载最新版本。"
+    ],
+    "requirements": [
+      "18.0"
+    ],
+    "changelog": [
+      {
+        "version": "3.5.0",
+        "date": "2026-08-10",
+        "text": "Record a journey, then replay it as a spoof. A saved route is a path walked at whatever pace you pick; a recorded journey is the path AND the timing — go for a walk with Mirage recording, and replaying it later retraces it exactly, pauses, slow stretches and the forty seconds you stood at the crossing included. That's the point, because a line travelled at a perfectly constant speed is the easiest kind of movement to disbelieve. Recording works whether or not you're spoofing: with nothing running it captures your real movement, with a session live it captures the spoofed track. Play back at 1×, 2×, 4× or 10× from Places → Journeys, with a REC badge on the map while it runs. Your routes now follow you too — places already synced to your account, and a path drawn on your iPhone is now on your iPad, renames and deletions included. And there's a troubleshooter that runs the checks itself: Settings → Troubleshoot works down the pairing file, tunnel, network route, certificate trust, VPN, permissions, movement controls and version, with the fix on the same row as the failure. The tunnel is actually probed and the certificate's trust actually tested, not read from a remembered flag, and “Copy this report” bundles the results with the diagnostic log. Fixed: the WiFi certificate step no longer hangs on “Preparing…” — it waits up to twelve seconds for the tunnel to write the certificate and then says what's wrong, and “Save profile to Files” is offered from the start instead of only after an install fails.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.4.1",
+        "date": "2026-08-06",
+        "text": "A follow-up to 3.4.0. The Lock Screen controls are findable now: 3.4.0 added steering from the Lock Screen, but those buttons only appear when Movement controls is switched on in Settings — and that setting is off by default, so most people had a feature with no way of knowing it existed. Spoofing with it off now shows a line on the live card, “Turn on Movement controls — joystick, routes, and steering from the Lock Screen”, which taps straight through to the setting. Shown only on GPS override, since the Wi-Fi engine can't be driven either way.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.4.0",
+        "date": "2026-08-06",
+        "text": "Steer from your Lock Screen. A running spoof can now be moved without opening Mirage: the Live Activity carries turn left, go/hold, turn right, a pace button and stop, on the Lock Screen and in the Dynamic Island. Two buttons rotate your heading 45° at a time and one starts or holds you. A draggable floating joystick isn't possible on iOS — Picture-in-Picture is built for video and its window consumes touches before your content sees them — so this is the same idea as buttons you can press. Your places follow you: saved spots back up to your account and merge in on your other devices, renames and deletions included. A first run that shows you the app: onboarding replaces its feature list with a demo that plays itself, narrated beat by beat. A held spoof also drifts a metre or two like real GPS instead of freezing on an exact point (this does not clear iOS's simulated-location flag). Fixed: the WiFi certificate installer no longer spins forever when the local profile server can't get on the network, and Settings no longer claims you're spoofing when you aren't.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.3.1",
+        "date": "2026-08-05",
+        "text": "Three fixes from 3.3.0's new features. Backtrack now returns to your real starting location instead of the previous spoofed spot: after stopping a spoof and starting a new one, the origin was captured from a stale coordinate. Places and Settings stay reachable while spoofing — the live card was covering the search orb, so a search orb now sits in the right-edge rail whenever the big orb is hidden. And the Backtrack quick action no longer overflows its tile; it reads \"Backtrack\", with the full destination name kept on the map's wide button.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.3.0",
+        "date": "2026-08-05",
+        "text": "Retrace your steps, share a spot, and a cleaner face. Backtrack: a spoof remembers where it began, so returning is one tap — Back to <place> on the live card and in Places, offered only when there's an origin to return to. Share: every place card gains a Share button beside Teleport and Save, handing off the coordinate and a Maps link. Places, rebuilt: quick actions up top to paste a coordinate, drop a pin or backtrack; saved spots, routes and recents in grouped cards; and a real empty state with a paste shortcut instead of text over a void. A live status card in Settings shows spoofing state, place, coordinate and link health first instead of last, with a soft pulse while live. Redesigned sign-in and onboarding: one dark world with the pin as the hero and a solid button, replacing a gate whose fields clashed and whose button looked disabled. Fixed: tapping a point of interest now drops your pin or a route waypoint instead of popping Apple's place card (which sometimes even opened Safari); and the VPN link is tidier across reconnects.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.2.0",
+        "date": "2026-08-03",
+        "text": "Public transport that rides real track. Tram, metro, train and ferry journeys now follow the actual line through the actual stops instead of the road beside it: you walk to a real stop, ride the real geometry, and walk off at the far end. Built from each region's own GTFS feed — the Netherlands ships inside the app, and Berlin and Milan can be added from Settings → Public transport. Journeys allow one change, and a train trip can be fed by a tram to reach the station. Pick a mode straight from the place card: tap More and bus, tram, metro and train sit beside Walk and Drive. The ETA counts the stops, since those are most of what separates a bus from a car over the same road. Buses stay on roads on purpose — a bus drives on the road, so road directions are already right for one, and it still stops and dwells like a bus. Fixed: train and metro journeys were refused for being too far from a stop, because one 800 m walking limit was applied to every mode; a journey that can't ride track now says which of four reasons applies instead of silently using the road; and “Saved” stays said instead of reverting after two seconds as though the save had failed.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.1.0",
+        "date": "2026-08-03",
+        "text": "Ride the bus, spoof without Wi-Fi, and stay where you teleported to. No Wi-Fi needed: Mirage used to tell you to find a hotspot even with a tunnel already up, and now recognises the tunnel as its own route — on an external tunnel you turn Mobile Data off for a few seconds to connect, then run with data back on. Public transport: bus, tram, metro and train that actually stop, waiting at each stop and easing in and out rather than cruising through. Your pairing file is now saved to Files (On My iPhone → Mirage → Pairing) and can be shared off the phone, so reinstalling no longer means redoing the pairing. Fixed: a new teleport no longer snaps back to the previous one after ten seconds; Walk and Drive work on mobile data instead of animating a journey your phone never took; dismissing the Mobile Data prompt no longer leaves “Applying” on screen; a failed teleport shows its reason instead of hiding it behind the pin card, and Retry actually retries. Stopping a spoof no longer drops the tunnel, so teleporting again is fast.",
+        "meta": "免费版"
+      },
+      {
+        "version": "3.0.0",
+        "date": "2026-07-29",
+        "text": "Mirage v3.0 — the revamp. Light mode (warm paper, not inverted dark). New home screen: the bottom sheet is gone and the map gets its space back. Live Activity on the Lock Screen and Dynamic Island. Walk/Drive here now works from your real location after a confirmation. Map style swatches, a full-screen Places screen, km/h ↔ mph in Settings, and you can change speed while moving. Settings rebuilt. Considerably faster with a spoof running.",
+        "meta": "免费版"
+      },
+      {
+        "version": "2.8.0",
+        "date": "2026-07-28",
+        "text": "Mirage v2.8 — Walk/Drive here draws the route line and you can change speed while walking; new Liquid Glass bottom bar; save & replay routes; paste coordinates / Maps link; rename saved places; reliable pairing import. Fixes false license-server lockouts, raw tunnel errors, and 'Walk here' leaking your real location.",
+        "meta": "免费版"
+      },
+      {
+        "version": "2.6.0",
+        "date": "2026-07-27",
+        "text": "Mirage v2.6 — no computer required. On iOS 27 Mirage pairs with your iPhone itself: no Mac, no PC, no cable. Re-pair from Settings any time. IPA in the Discord for now.",
+        "meta": "免费版"
+      },
+      {
+        "version": "2.5.0",
+        "date": "2026-07-27",
+        "text": "Mirage v2.5 — Walk/Drive routing on real roads, natural speed variation, 5G session fixes, real-location exposure alerts. IPA in the Discord for now.",
+        "meta": "免费版"
+      },
+      {
+        "version": "2.4.0",
+        "date": "2026-07-24",
+        "text": "Mirage v2.4 — free-sideload signing awareness, tunnel UX, refreshed docs.",
+        "meta": "免费版"
       }
     ]
   }
