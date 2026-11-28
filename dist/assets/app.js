@@ -144,6 +144,7 @@
         sourceNews: Array.isArray(source.news) ? source.news : [],
         kind: "altstore",
         altstore: app,
+        altstoreSource: source,
         downloads: latest.downloadURL ? [{
           label: "下载 v" + String(latest.version || "最新版"),
           detail: [formatSize(latest.size), latest.minOSVersion ? "最低 " + latest.minOSVersion : "", latest.buildVersion ? "Build " + latest.buildVersion : ""].filter(Boolean).join(" · "),

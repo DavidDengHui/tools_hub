@@ -149,6 +149,7 @@ function normalizeAltStore(source) {
       sourceNews: Array.isArray(source.news) ? source.news : [],
       kind: "altstore",
       altstore: app,
+      altstoreSource: source,
       downloads: latest.downloadURL ? [{
         label: "下载 v" + String(latest.version || "最新版"),
         detail: [latest.size ? formatSize(latest.size) : "", latest.minOSVersion ? "最低 " + latest.minOSVersion : "", latest.buildVersion ? "Build " + latest.buildVersion : ""].filter(Boolean).join(" · "),
@@ -217,25 +218,55 @@ async function fetchTools() {
   return Array.from(merged.values());
 }
 
-function altstoreSource(tools) {
+function altstoreApp(item) {
+  const app = item.altstore && typeof item.altstore === "object" ? item.altstore : {};
+  const id = String(app.bundleIdentifier || app.identifier || item.id || "");
+  return {
+    ...app,
+    name: String(app.name || item.name || id),
+    bundleIdentifier: id,
+    identifier: String(app.identifier || id),
+    subtitle: String(app.subtitle || item.tagline || ""),
+    developerName: String(app.developerName || item.developerName || ""),
+    iconURL: proxyGithubUrl(app.iconURL || item.iconURL),
+    tintColor: String(app.tintColor || item.accent || "#2563eb"),
+    category: String(app.category || "utilities"),
+    localizedDescription: String(app.localizedDescription || app.description || item.description || ""),
+    appPermissions: Array.isArray(app.appPermissions) ? app.appPermissions : (Array.isArray(item.permissions) ? item.permissions : []),
+    minOSVersion: String(app.minOSVersion || item.minOSVersion || ""),
+    versions: Array.isArray(app.versions) ? app.versions.map(function (version) {
+      return { ...version, downloadURL: proxyGithubUrl(version.downloadURL) };
+    }) : []
+  };
+}
+
+function altstoreSource(tools, preserveSource) {
   const altstoreTools = tools.filter(function (item) { return item.kind === "altstore"; });
   const first = altstoreTools[0] || {};
+  const original = first.altstoreSource && typeof first.altstoreSource === "object" ? first.altstoreSource : {};
+  const apps = altstoreTools.map(altstoreApp);
+  if (preserveSource) {
+    return {
+      ...original,
+      name: String(original.name || first.sourceName || "阿灰de小黑屋"),
+      identifier: String(original.identifier || "com.daviddenghui.toolshub"),
+      subtitle: String(original.subtitle || "小工具，解决大问题！"),
+      description: String(original.description || first.sourceDescription || ""),
+      iconURL: proxyGithubUrl(original.iconURL || first.iconURL),
+      website: proxyGithubUrl(original.website || first.sourceWebsite || "https://thub-sajbma2ryjz.qoder.zone"),
+      tintColor: String(original.tintColor || first.accent || "#2563eb"),
+      featuredApps: Array.isArray(original.featuredApps) ? original.featuredApps : apps.map(function (app) { return app.bundleIdentifier; }),
+      apps: apps,
+      news: Array.isArray(original.news) ? original.news : (Array.isArray(first.sourceNews) ? first.sourceNews : [])
+    };
+  }
   return {
-    name: first.sourceName || "阿灰de小黑屋",
+    name: "阿灰de小黑屋",
     identifier: "com.daviddenghui.toolshub",
     subtitle: "小工具，解决大问题！",
-    website: first.sourceWebsite || "https://thub-sajbma2ryjz.qoder.zone",
-    tintColor: first.accent || "#2563eb",
-    apps: altstoreTools.map(function (item) {
-      return {
-        name: item.name,
-        identifier: item.id,
-        subtitle: item.tagline,
-        developerName: item.developerName,
-        iconURL: item.iconURL,
-        versions: item.altstore && Array.isArray(item.altstore.versions) ? item.altstore.versions : []
-      };
-    })
+    website: "https://thub-sajbma2ryjz.qoder.zone",
+    tintColor: "#2563eb",
+    apps: apps
   };
 }
 
@@ -291,7 +322,7 @@ Deno.serve(async function (request) {
       const id = decodeURIComponent(altstoreMatch[1]);
       const tools = (await fetchTools()).filter(function (item) { return item.id === id; });
       if (!tools.length) return notFound();
-      return Response.json(altstoreSource(tools), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json; charset=utf-8" } });
+      return Response.json(altstoreSource(tools, true), { headers: { "cache-control": "public, max-age=60", "content-type": "application/json; charset=utf-8" } });
     } catch (_error) {
       return new Response("AltStore source temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
     }

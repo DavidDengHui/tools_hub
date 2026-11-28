@@ -131,6 +131,7 @@ def normalize_altstore(source: dict[str, Any]) -> list[dict[str, Any]]:
             "sourceNews": source.get("news", []),
             "kind": "altstore",
             "altstore": app,
+            "altstoreSource": source,
             "downloads": [{
                 "label": "下载 v" + str(latest.get("version", "最新版")),
                 "detail": latest.get("minOSVersion", ""),
