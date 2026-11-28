@@ -156,7 +156,8 @@ svg { display: block; width: 1.25em; height: 1.25em; }
 .page-button.active { border-color: transparent; background: var(--site-accent); color: var(--site-on-accent); }
 .page-button.disabled { opacity: 0.42; pointer-events: none; }
 
-.about-strip { display: grid; grid-template-columns: 1.25fr 0.85fr 0.85fr; gap: 30px; margin-bottom: clamp(60px, 8vw, 96px); padding: clamp(28px, 4vw, 42px); border: 1px solid var(--site-border); border-radius: calc(var(--site-radius) + 4px); background: linear-gradient(135deg, var(--accent-soft), var(--site-surface)); }
+.about-strip { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 30px; margin-bottom: clamp(60px, 8vw, 96px); padding: clamp(28px, 4vw, 42px); border: 1px solid var(--site-border); border-radius: calc(var(--site-radius) + 4px); background: linear-gradient(135deg, var(--accent-soft), var(--site-surface)); }
+.about-intro { grid-column: 1 / -1; }
 .about-strip h2 { margin: 10px 0 12px; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: -0.035em; }
 .about-strip p { margin: 0; color: var(--site-muted); font-size: 14px; }
 .social-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
