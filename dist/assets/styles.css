@@ -303,6 +303,7 @@ svg { display: block; width: 1.25em; height: 1.25em; }
   .software-card { min-height: 290px; }
   .about-strip { grid-template-columns: 1fr; gap: 22px; padding: 26px; }
   .about-intro { grid-column: auto; }
+  .social-links { justify-content: center; }
   .subscribe-source { display: flex; align-items: center; width: 100%; justify-content: center; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 8px; }
   .detail-hero { padding-top: 30px; }
