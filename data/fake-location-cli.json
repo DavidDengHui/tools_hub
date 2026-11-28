@@ -5,8 +5,8 @@
     "shortName": "flc",
     "category": "iOS 工具",
     "tagline": "Windows 便携式 iPhone GPS 模拟与路线回放",
-    "description": "通过 USB 连接 iPhone 模拟 GPS 位置。内置便携 Python、pymobiledevice3、Apple USB 驱动与 Developer Disk Image，支持坐标定位、地址搜索、GPX 路线回放与自动重连；v1.0–v1.2 与 v1.6 均可下载。",
-    "version": "1.6",
+    "description": "通过 USB 连接 iPhone 模拟 GPS 位置。内置便携 Python、pymobiledevice3、Apple USB 驱动与 Developer Disk Image，支持坐标定位、地图地点搜索、GPX 路线回放与自动重连；v1.0–v1.2 与 v1.6–v1.7 均可下载。",
+    "version": "1.7",
     "updated": "2026-11-28",
     "platforms": [
       "Windows"
@@ -19,20 +19,24 @@
       {
         "label": "Windows 便携版",
         "detail": "GitHub Release · 2026-11-28",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.6/fake-location-cli-protable.tar.gz",
-        "size": "80.9 MB"
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.7/fake-location-cli-protable.tar.xz",
+        "size": "71.4 MB"
       },
       {
         "label": "源码包",
         "detail": "GitHub Release · 2026-11-28",
-        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.6/fake-location-cli-master.tar.gz",
-        "size": "57 KB"
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.7/fake-location-cli-master.tar.gz",
+        "size": "64 KB"
       }
     ],
     "features": [
       {
         "title": "USB 直连",
         "text": "通过数据线连接 iPhone，无需越狱。"
+      },
+      {
+        "title": "地图地点搜索",
+        "text": "运行 flc set map \"地点\"，从高德或 Photon 的编号结果中确认。"
       },
       {
         "title": "路线回放",
@@ -50,7 +54,7 @@
     "steps": [
       "下载并解压 Windows 便携版。",
       "使用 USB 连接 iPhone 并信任电脑。",
-      "运行 flc.cmd，按提示选择坐标、地址或 GPX 路线。"
+      "运行 flc.cmd，按提示选择坐标、地图地点或 GPX 路线。"
     ],
     "requirements": [
       "Windows 10/11 64 位",
@@ -58,6 +62,12 @@
       "USB 数据线与 Apple 驱动"
     ],
     "changelog": [
+      {
+        "version": "1.7",
+        "date": "2026-11-28",
+        "text": "• 新增 flc set map \"地点\" 地图搜索与编号确认。\n• 支持高德与 Photon，自动转换高德 GCJ-02 坐标。\n• 新增 server map 服务配置与本地高德 Key 管理。\n• 新增 --k 保活参数别名，修复中文地点输入。\n• 完整离线便携包改用 tar.xz，体积降至 71.4 MB。",
+        "meta": "正式版 · GitHub Release"
+      },
       {
         "version": "1.6",
         "date": "2026-11-28",
@@ -84,6 +94,25 @@
       }
     ],
     "downloadVersions": [
+      {
+        "version": "1.7",
+        "date": "2026-11-28",
+        "prerelease": false,
+        "downloads": [
+          {
+            "label": "Windows 便携版",
+            "detail": "GitHub Release · 2026-11-28",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.7/fake-location-cli-protable.tar.xz",
+            "size": "71.4 MB"
+          },
+          {
+            "label": "源码包",
+            "detail": "GitHub Release · 2026-11-28",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/fake-location-cli/releases/download/v1.7/fake-location-cli-master.tar.gz",
+            "size": "64 KB"
+          }
+        ]
+      },
       {
         "version": "1.6",
         "date": "2026-11-28",
