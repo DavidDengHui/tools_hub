@@ -438,45 +438,42 @@
   }
 
   function setupSubscriptionCopy() {
-    document.querySelectorAll(".source-copy").forEach(function (button) {
-      button.addEventListener("click", async function () {
-        const path = button.dataset.subscriptionPath;
-        if (!path) return;
-        const url = new URL(path, window.location.origin).href;
-        try {
-          let copied = false;
-          if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(url);
-              copied = true;
-            } catch (_error) {
-              copied = false;
-            }
+    document.addEventListener("click", async function (event) {
+      const button = event.target.closest(".source-copy");
+      if (!button) return;
+      const path = button.dataset.subscriptionPath;
+      if (!path) return;
+      if (!button.dataset.originalHtml) button.dataset.originalHtml = button.innerHTML;
+      const url = new URL(path, window.location.origin).href;
+      try {
+        let copied = false;
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(url);
+            copied = true;
+          } catch (_error) {
+            copied = false;
           }
-          if (!copied) {
-            const textarea = document.createElement("textarea");
-            textarea.value = url;
-            textarea.style.position = "fixed";
-            textarea.style.opacity = "0";
-            document.body.appendChild(textarea);
-            textarea.select();
-            copied = document.execCommand("copy");
-            textarea.remove();
-          }
-          if (copied) {
-            button.textContent = "已复制";
-            button.classList.add("copied");
-          } else {
-            button.textContent = "复制失败";
-          }
-        } catch (_error) {
-          button.textContent = "复制失败";
         }
-        window.setTimeout(function () {
-          button.textContent = "复制订阅链接";
-          button.classList.remove("copied");
-        }, 1800);
-      });
+        if (!copied) {
+          const textarea = document.createElement("textarea");
+          textarea.value = url;
+          textarea.style.position = "fixed";
+          textarea.style.opacity = "0";
+          document.body.appendChild(textarea);
+          textarea.select();
+          copied = document.execCommand("copy");
+          textarea.remove();
+        }
+        button.innerHTML = copied ? "已复制" : "复制失败";
+        button.classList.toggle("copied", copied);
+      } catch (_error) {
+        button.innerHTML = "复制失败";
+      }
+      window.setTimeout(function () {
+        button.innerHTML = button.dataset.originalHtml;
+        button.classList.remove("copied");
+      }, 1800);
     });
   }
 
@@ -582,7 +579,6 @@
         "</div>";
       setupAltstoreVersionPicker(item);
       setupVersionedDownloads(item);
-      setupSubscriptionCopy();
     } catch (error) {
       root.innerHTML = '<div class="empty-state"><h1>详情加载失败</h1><p>' + escapeHtml(error.message) + "</p></div>";
     }
@@ -625,6 +621,7 @@
   new MutationObserver(removeQoderWatermark).observe(document.documentElement, { childList: true, subtree: true });
   setupTheme();
   setupYear();
+  setupSubscriptionCopy();
   renderHome();
   renderDetail();
 })();

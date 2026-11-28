@@ -264,8 +264,11 @@ function altstoreSource(tools, preserveSource) {
     name: "阿灰de小黑屋",
     identifier: "com.daviddenghui.toolshub",
     subtitle: "小工具，解决大问题！",
+    description: "阿灰de小黑屋整合的 IPA 侧载工具源。",
+    iconURL: "https://thub-sajbma2ryjz.qoder.zone/assets/logo-512.png",
     website: "https://thub-sajbma2ryjz.qoder.zone",
     tintColor: "#2563eb",
+    featuredApps: apps.map(function (app) { return app.bundleIdentifier; }),
     apps: apps
   };
 }
