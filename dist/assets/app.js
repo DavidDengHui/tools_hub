@@ -3,29 +3,7 @@
 
   const PAGE_SIZE = 6;
   const ISSUE_COMMENTS_URL = "https://cdn.gh-proxy.org/https://api.github.com/repos/DavidDengHui/tools_hub/issues/1/comments?per_page=100";
-  const TOOLS_CACHE_KEY = "hm-tools-cache-v1";
-  const TOOLS_CACHE_TTL = 10 * 60 * 1000;
   const state = { tools: [], page: 1 };
-
-  function readToolsCache() {
-    try {
-      const raw = sessionStorage.getItem(TOOLS_CACHE_KEY);
-      if (!raw) return null;
-      const cached = JSON.parse(raw);
-      if (!Array.isArray(cached.tools) || !cached.tools.length || Date.now() - Number(cached.savedAt || 0) > TOOLS_CACHE_TTL) return null;
-      return cached.tools;
-    } catch (_error) {
-      return null;
-    }
-  }
-
-  function writeToolsCache(tools) {
-    try {
-      sessionStorage.setItem(TOOLS_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), tools: tools }));
-    } catch (_error) {
-      return;
-    }
-  }
 
   const icons = {
     router: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 17h.01M11 17h.01M15 17h.01M6 10a6 6 0 0 1 12 0M12 4v1M3 7l2 1M21 7l-2 1"/></svg>',
@@ -254,14 +232,10 @@
   }
 
   async function loadTools() {
-    const cached = readToolsCache();
-    if (cached) return cached;
     try {
       const response = await fetch(ISSUE_COMMENTS_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("GitHub Issue 直连失败");
-      const tools = await toolsFromComments(await response.json());
-      writeToolsCache(tools);
-      return tools;
+      return await toolsFromComments(await response.json());
     } catch (_error) {
       try {
         const response = await fetch("/functions/v1/app/api/tools", { cache: "no-store" });
@@ -269,14 +243,12 @@
         const data = await response.json();
         const tools = Array.isArray(data) ? data : data.tools;
         if (!Array.isArray(tools)) throw new Error("工具数据格式不正确");
-        writeToolsCache(tools);
         return tools;
       } catch (_proxyError) {
         const response = await fetch("tools.json", { cache: "no-store" });
         if (!response.ok) throw new Error("工具数据读取失败");
         const tools = normalizePayload(await response.json());
         if (!tools) throw new Error("工具数据格式不正确");
-        writeToolsCache(tools);
         return tools;
       }
     }
@@ -392,13 +364,6 @@
   async function renderHome() {
     const grid = document.querySelector("#software-grid");
     if (!grid) return;
-    const cached = readToolsCache();
-    if (cached) {
-      state.tools = cached;
-      state.page = pageFromUrl(cached.length);
-      renderHomePage();
-      return;
-    }
     grid.innerHTML = loadingState("正在加载工具库");
     const count = document.querySelector("#tool-count");
     if (count) count.textContent = "…";
