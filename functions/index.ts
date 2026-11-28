@@ -223,6 +223,7 @@ function altstoreApp(item) {
   const id = String(app.bundleIdentifier || app.identifier || item.id || "");
   return {
     ...app,
+    ...(app.downloadURL ? { downloadURL: proxyGithubUrl(app.downloadURL) } : {}),
     name: String(app.name || item.name || id),
     bundleIdentifier: id,
     identifier: String(app.identifier || id),
