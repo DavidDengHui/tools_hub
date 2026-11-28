@@ -3,7 +3,29 @@
 
   const PAGE_SIZE = 6;
   const ISSUE_COMMENTS_URL = "https://cdn.gh-proxy.org/https://api.github.com/repos/DavidDengHui/tools_hub/issues/1/comments?per_page=100";
+  const TOOLS_CACHE_KEY = "hm-tools-cache-v1";
+  const TOOLS_CACHE_TTL = 10 * 60 * 1000;
   const state = { tools: [], page: 1 };
+
+  function readToolsCache() {
+    try {
+      const raw = sessionStorage.getItem(TOOLS_CACHE_KEY);
+      if (!raw) return null;
+      const cached = JSON.parse(raw);
+      if (!Array.isArray(cached.tools) || !cached.tools.length || Date.now() - Number(cached.savedAt || 0) > TOOLS_CACHE_TTL) return null;
+      return cached.tools;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function writeToolsCache(tools) {
+    try {
+      sessionStorage.setItem(TOOLS_CACHE_KEY, JSON.stringify({ savedAt: Date.now(), tools: tools }));
+    } catch (_error) {
+      return;
+    }
+  }
 
   const icons = {
     router: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 17h.01M11 17h.01M15 17h.01M6 10a6 6 0 0 1 12 0M12 4v1M3 7l2 1M21 7l-2 1"/></svg>',
@@ -232,10 +254,14 @@
   }
 
   async function loadTools() {
+    const cached = readToolsCache();
+    if (cached) return cached;
     try {
       const response = await fetch(ISSUE_COMMENTS_URL, { cache: "no-store" });
       if (!response.ok) throw new Error("GitHub Issue 直连失败");
-      return await toolsFromComments(await response.json());
+      const tools = await toolsFromComments(await response.json());
+      writeToolsCache(tools);
+      return tools;
     } catch (_error) {
       try {
         const response = await fetch("/functions/v1/app/api/tools", { cache: "no-store" });
@@ -243,12 +269,14 @@
         const data = await response.json();
         const tools = Array.isArray(data) ? data : data.tools;
         if (!Array.isArray(tools)) throw new Error("工具数据格式不正确");
+        writeToolsCache(tools);
         return tools;
       } catch (_proxyError) {
         const response = await fetch("tools.json", { cache: "no-store" });
         if (!response.ok) throw new Error("工具数据读取失败");
         const tools = normalizePayload(await response.json());
         if (!tools) throw new Error("工具数据格式不正确");
+        writeToolsCache(tools);
         return tools;
       }
     }
@@ -293,11 +321,11 @@
       container.innerHTML = "";
       return;
     }
-    let html = '<a class="page-button' + (state.page === 1 ? " disabled" : "") + '" href="?page=' + (state.page - 1) + '#library">上一页</a>';
+    let html = '<a class="page-button' + (state.page === 1 ? " disabled" : "") + '" data-page="' + (state.page - 1) + '" aria-disabled="' + (state.page === 1) + '" href="?page=' + (state.page - 1) + '#library">上一页</a>';
     for (let page = 1; page <= pages; page += 1) {
-      html += '<a class="page-button' + (page === state.page ? " active" : "") + '" href="?page=' + page + '#library">' + page + "</a>";
+      html += '<a class="page-button' + (page === state.page ? " active" : "") + '" data-page="' + page + '" aria-current="' + (page === state.page ? "page" : "false") + '" href="?page=' + page + '#library">' + page + "</a>";
     }
-    html += '<a class="page-button' + (state.page === pages ? " disabled" : "") + '" href="?page=' + (state.page + 1) + '#library">下一页</a>';
+    html += '<a class="page-button' + (state.page === pages ? " disabled" : "") + '" data-page="' + (state.page + 1) + '" aria-disabled="' + (state.page === pages) + '" href="?page=' + (state.page + 1) + '#library">下一页</a>';
     container.innerHTML = html;
   }
 
@@ -305,9 +333,61 @@
     return '<div class="loading-state" role="status"><span class="loading-spinner" aria-hidden="true"></span><strong>' + escapeHtml(message) + "</strong><span>正在读取 GitHub Issue 评论与软件源数据…</span></div>";
   }
 
+  function pageFromUrl(total) {
+    const requested = Number.parseInt(new URLSearchParams(window.location.search).get("page") || "1", 10);
+    const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    return Number.isFinite(requested) ? Math.min(Math.max(requested, 1), pages) : 1;
+  }
+
+  function renderHomePage() {
+    const grid = document.querySelector("#software-grid");
+    if (!grid || !state.tools.length) return;
+    const start = (state.page - 1) * PAGE_SIZE;
+    grid.innerHTML = state.tools.slice(start, start + PAGE_SIZE).map(softwareCard).join("");
+    const count = document.querySelector("#tool-count");
+    if (count) count.textContent = String(state.tools.length);
+    renderPagination(state.tools.length);
+  }
+
+  function goToPage(page) {
+    const pages = Math.max(1, Math.ceil(state.tools.length / PAGE_SIZE));
+    state.page = Math.min(Math.max(page, 1), pages);
+    const url = new URL(window.location.href);
+    if (state.page === 1) url.searchParams.delete("page");
+    else url.searchParams.set("page", String(state.page));
+    url.hash = "library";
+    history.pushState({ page: state.page }, "", url);
+    renderHomePage();
+    const library = document.querySelector("#library");
+    if (library) library.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function setupHomeNavigation() {
+    const pagination = document.querySelector("#pagination");
+    if (!pagination) return;
+    pagination.addEventListener("click", function (event) {
+      const link = event.target.closest("a.page-button");
+      if (!link || link.classList.contains("disabled")) return;
+      event.preventDefault();
+      goToPage(Number(link.dataset.page));
+    });
+    window.addEventListener("popstate", function () {
+      if (!state.tools.length) return;
+      state.page = pageFromUrl(state.tools.length);
+      renderHomePage();
+    });
+  }
+
   async function renderHome() {
     const grid = document.querySelector("#software-grid");
     if (!grid) return;
+    const cached = readToolsCache();
+    if (cached) {
+      state.tools = cached;
+      state.page = pageFromUrl(cached.length);
+      renderHomePage();
+      return;
+    }
     grid.innerHTML = loadingState("正在加载工具库");
     const count = document.querySelector("#tool-count");
     if (count) count.textContent = "…";
@@ -315,15 +395,8 @@
     if (pagination) pagination.innerHTML = "";
     try {
       state.tools = await loadTools();
-      const params = new URLSearchParams(window.location.search);
-      const requested = Number.parseInt(params.get("page") || "1", 10);
-      const pages = Math.max(1, Math.ceil(state.tools.length / PAGE_SIZE));
-      state.page = Number.isFinite(requested) ? Math.min(Math.max(requested, 1), pages) : 1;
-      const start = (state.page - 1) * PAGE_SIZE;
-      grid.innerHTML = state.tools.slice(start, start + PAGE_SIZE).map(softwareCard).join("");
-      const count = document.querySelector("#tool-count");
-      if (count) count.textContent = String(state.tools.length);
-      renderPagination(state.tools.length);
+      state.page = pageFromUrl(state.tools.length);
+      renderHomePage();
     } catch (error) {
       grid.innerHTML = '<div class="empty-state"><h2>工具列表加载失败</h2><p>' + escapeHtml(error.message) + "</p></div>";
     }
@@ -622,6 +695,7 @@
   setupTheme();
   setupYear();
   setupSubscriptionCopy();
+  setupHomeNavigation();
   renderHome();
   renderDetail();
 })();
