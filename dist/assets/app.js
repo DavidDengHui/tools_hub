@@ -362,6 +362,17 @@
     if (library) library.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  function setupBackNavigation() {
+    document.querySelectorAll(".nav-back").forEach(function (link) {
+      link.addEventListener("click", function (event) {
+        if (history.length > 1) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+    });
+  }
+
   function setupHomeNavigation() {
     const pagination = document.querySelector("#pagination");
     if (!pagination) return;
@@ -695,6 +706,7 @@
   setupTheme();
   setupYear();
   setupSubscriptionCopy();
+  setupBackNavigation();
   setupHomeNavigation();
   renderHome();
   renderDetail();
