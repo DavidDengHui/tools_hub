@@ -199,6 +199,7 @@ function normalizePayload(value) {
   }
   if (Array.isArray(value)) return value.map(proxyToolItem);
   if (value && Array.isArray(value.tools)) return value.tools.map(proxyToolItem);
+  if (isPlainObject(value) && value.id) return [proxyToolItem(value)];
   return null;
 }
 
@@ -220,6 +221,25 @@ function mergeNamedItems(existing, incoming, key, sortByDate) {
   return result;
 }
 
+function mergeAltstoreSource(existing, incoming) {
+  const result = { ...(isPlainObject(existing) ? existing : {}), ...incoming };
+  if (Array.isArray(incoming.apps)) {
+    const apps = new Map();
+    function add(app) {
+      if (!isPlainObject(app)) return;
+      const id = String(app.bundleIdentifier || app.identifier || app.name || JSON.stringify(app));
+      const previous = apps.get(id);
+      const merged = previous ? { ...previous, ...app } : app;
+      if (previous && Array.isArray(app.versions)) merged.versions = mergeNamedItems(previous.versions, app.versions, "version", true);
+      apps.set(id, merged);
+    }
+    if (isPlainObject(existing) && Array.isArray(existing.apps)) existing.apps.forEach(add);
+    incoming.apps.forEach(add);
+    result.apps = Array.from(apps.values());
+  }
+  return result;
+}
+
 function mergeToolItem(existing, incoming) {
   if (!isPlainObject(existing) || !isPlainObject(incoming)) return incoming;
   const result = { ...existing };
@@ -229,7 +249,9 @@ function mergeToolItem(existing, incoming) {
     if (key === "changelog" || key === "downloadVersions") {
       result[key] = mergeNamedItems(existing[key], value, "version", true);
     } else if (key === "downloads") {
-      result[key] = mergeNamedItems(existing[key], value, "label", false);
+      result[key] = existing.kind === "altstore" || incoming.kind === "altstore" ? value : mergeNamedItems(existing[key], value, "label", false);
+    } else if (key === "altstoreSource" && isPlainObject(value)) {
+      result.altstoreSource = mergeAltstoreSource(existing.altstoreSource, value);
     } else if (key === "altstore" && isPlainObject(value)) {
       result.altstore = mergeToolItem(existing.altstore || {}, value);
       if (Array.isArray(value.versions)) result.altstore.versions = mergeNamedItems(existing.altstore && existing.altstore.versions, value.versions, "version", true);

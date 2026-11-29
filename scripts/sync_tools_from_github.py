@@ -213,6 +213,30 @@ def merge_named_items(existing: Any, incoming: Any, key: str, sort_by_date: bool
     return result
 
 
+def merge_altstore_source(existing: Any, incoming: dict[str, Any]) -> dict[str, Any]:
+    result = {**(existing if is_plain_object(existing) else {}), **incoming}
+    if isinstance(incoming.get("apps"), list):
+        apps: dict[str, dict[str, Any]] = {}
+
+        def add(app: Any) -> None:
+            if not is_plain_object(app):
+                return
+            identity = str(app.get("bundleIdentifier") or app.get("identifier") or app.get("name") or json.dumps(app, ensure_ascii=False, sort_keys=True))
+            previous = apps.get(identity)
+            merged = {**(previous or {}), **app}
+            if previous and isinstance(app.get("versions"), list):
+                merged["versions"] = merge_named_items(previous.get("versions"), app["versions"], "version", True)
+            apps[identity] = merged
+
+        if is_plain_object(existing) and isinstance(existing.get("apps"), list):
+            for app in existing["apps"]:
+                add(app)
+        for app in incoming["apps"]:
+            add(app)
+        result["apps"] = list(apps.values())
+    return result
+
+
 def merge_tool_item(existing: Any, incoming: Any) -> Any:
     if not is_plain_object(existing) or not is_plain_object(incoming):
         return incoming
@@ -223,7 +247,9 @@ def merge_tool_item(existing: Any, incoming: Any) -> Any:
         if key in ("changelog", "downloadVersions"):
             result[key] = merge_named_items(existing.get(key), value, "version", True)
         elif key == "downloads":
-            result[key] = merge_named_items(existing.get(key), value, "label", False)
+            result[key] = copy.deepcopy(value) if existing.get("kind") == "altstore" or incoming.get("kind") == "altstore" else merge_named_items(existing.get(key), value, "label", False)
+        elif key == "altstoreSource" and is_plain_object(value):
+            result[key] = merge_altstore_source(existing.get(key), value)
         elif key == "altstore" and is_plain_object(value):
             result["altstore"] = merge_tool_item(existing.get("altstore", {}), value)
             if isinstance(value.get("versions"), list):
@@ -250,6 +276,8 @@ def normalize_payload(value: Any) -> Any:
         return [proxy_tool_item(item) for item in value["tools"]]
     if isinstance(value, list):
         return [proxy_tool_item(item) for item in value]
+    if isinstance(value, dict) and value.get("id"):
+        return [proxy_tool_item(value)]
     return value
 
 
@@ -263,16 +291,21 @@ def validate_tools(value: Any) -> list[dict[str, Any]]:
         if not isinstance(item, dict):
             raise ValueError(f"第 {index} 项不是对象")
         tool_id = str(item.get("id", "")).strip()
-        name = str(item.get("name", "")).strip()
-        downloads = item.get("downloads")
-        if not tool_id or not name:
-            raise ValueError(f"第 {index} 项缺少 id 或 name")
+        if not tool_id:
+            raise ValueError(f"第 {index} 项缺少 id")
         if tool_id in seen:
             raise ValueError(f"重复 id：{tool_id}")
-        if not isinstance(downloads, list) or not downloads:
-            raise ValueError(f"{tool_id} 缺少 downloads")
         seen.add(tool_id)
     return value
+
+
+def validate_merged_tools(tools: list[dict[str, Any]]) -> None:
+    for item in tools:
+        tool_id = str(item.get("id", ""))
+        if not str(item.get("name", "")).strip():
+            raise ValueError(f"{tool_id} 缺少 name")
+        if not isinstance(item.get("downloads"), list) or not item["downloads"]:
+            raise ValueError(f"{tool_id} 缺少 downloads")
 
 
 def main() -> int:
@@ -299,6 +332,7 @@ def main() -> int:
     if not merged:
         raise RuntimeError("GitHub TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组、AltStore 软件源或软件源地址")
     tools = list(merged.values())
+    validate_merged_tools(tools)
     if args.check:
         print(f"校验通过：{len(source_comment_ids)} 条有效评论，合并后共 {len(tools)} 个工具")
         return 0
