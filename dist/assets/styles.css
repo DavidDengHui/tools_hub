@@ -164,6 +164,8 @@ svg { display: block; width: 1.25em; height: 1.25em; }
 .social-links { display: flex; flex-wrap: wrap; gap: 10px; max-width: 100%; margin-top: 22px; }
 .social-links-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; min-width: 0; max-width: 100%; }
 .social-links a { display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 9px 13px; border: 1px solid var(--site-border); border-radius: 11px; background: var(--site-surface); font-size: 12px; font-weight: 750; }
+.social-links-row .social-icon { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; box-shadow: var(--shadow-sm); }
+.social-icon svg { width: 20px; height: 20px; }
 .social-links a:hover { border-color: var(--site-accent); color: var(--site-accent); }
 .social-links span { color: var(--site-accent); }
 .social-links .social-handle { color: inherit; }
@@ -349,7 +351,7 @@ svg { display: block; width: 1.25em; height: 1.25em; }
   .detail-heading { flex-direction: column; }
   .download-panel { padding: 20px; }
   .altstore-source-card { padding: 24px 18px; }
-  .social-links-row a { padding: 8px 10px; font-size: 11px; }
+  .social-links-row .social-icon { width: 36px; height: 36px; padding: 0; }
 }
 
 @media (max-width: 360px) {
