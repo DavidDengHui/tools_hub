@@ -589,7 +589,7 @@
         return;
       }
 
-      document.title = item.name + " · 阿灰de小黑屋 · 小工具，解决大问题！";
+      document.title = item.name + " · 阿灰de小黑屋 · 小工具，大妙用！";
       root.style.setProperty("--detail-accent", item.kind === "altstore" ? "var(--site-accent)" : (item.accent || "#2563eb"));
       root.innerHTML =
         '<section class="detail-hero">' +

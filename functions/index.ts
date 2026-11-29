@@ -2,14 +2,24 @@ import { storage } from "./_qoder/storage.mjs";
 
 const ISSUE_COMMENTS_URL = "https://cdn.gh-proxy.org/https://api.github.com/repos/DavidDengHui/tools_hub/issues/1/comments?per_page=100";
 const downloads = {
-  windows: {
-    parts: ["downloads/hg5382a/windows7.part1", "downloads/hg5382a/windows7.part2"],
-    filename: "HG5382A_ConfigTool.exe",
+  "hg5382a-windows-1.1.0": {
+    parts: ["downloads/hg5382a/1.1.0/windows.part1"],
+    filename: "HG5382A.Compact-1.1.0.exe",
     contentType: "application/vnd.microsoft.portable-executable"
   },
-  unix: {
-    parts: ["downloads/hg5382a/unix.sh"],
-    filename: "HG5382A_ConfigTool.sh",
+  "hg5382a-unix-1.1.0": {
+    parts: ["downloads/hg5382a/1.1.0/unix.sh"],
+    filename: "HG5382A_ConfigTool-1.1.0.sh",
+    contentType: "application/x-sh"
+  },
+  "hg5382a-windows-1.0.0": {
+    parts: ["downloads/hg5382a/1.0.0/windows.part1", "downloads/hg5382a/1.0.0/windows.part2", "downloads/hg5382a/1.0.0/windows.part3"],
+    filename: "HG5382A_ConfigTool-1.0.0.exe",
+    contentType: "application/vnd.microsoft.portable-executable"
+  },
+  "hg5382a-unix-1.0.0": {
+    parts: ["downloads/hg5382a/1.0.0/unix.sh"],
+    filename: "HG5382A_ConfigTool-1.0.0.sh",
     contentType: "application/x-sh"
   }
 };
@@ -251,7 +261,7 @@ function altstoreSource(tools, preserveSource) {
       ...original,
       name: String(original.name || first.sourceName || "阿灰de小黑屋"),
       identifier: String(original.identifier || "com.daviddenghui.toolshub"),
-      subtitle: String(original.subtitle || "小工具，解决大问题！"),
+      subtitle: String(original.subtitle || "小工具，大妙用！"),
       description: String(original.description || first.sourceDescription || ""),
       iconURL: proxyGithubUrl(original.iconURL || first.iconURL),
       website: proxyGithubUrl(original.website || first.sourceWebsite || "https://thub-sajbma2ryjz.qoder.zone"),
@@ -264,7 +274,7 @@ function altstoreSource(tools, preserveSource) {
   return {
     name: "阿灰de小黑屋",
     identifier: "com.daviddenghui.toolshub",
-    subtitle: "小工具，解决大问题！",
+    subtitle: "小工具，大妙用！",
     description: "阿灰de小黑屋整合的 IPA 侧载工具源。",
     iconURL: "https://thub-sajbma2ryjz.qoder.zone/assets/logo-512.png",
     website: "https://thub-sajbma2ryjz.qoder.zone",

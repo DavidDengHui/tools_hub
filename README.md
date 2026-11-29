@@ -4,7 +4,7 @@
 
 - 在线站点：https://thub-sajbma2ryjz.qoder.zone
 - GitHub：https://cdn.gh-proxy.org/https://github.com/DavidDengHui/tools_hub
-- 标语：小工具，解决大问题！
+- 标语：小工具，大妙用！
 
 ## 功能
 
