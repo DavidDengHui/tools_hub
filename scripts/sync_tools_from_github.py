@@ -188,6 +188,61 @@ def proxy_tool_item(item: dict[str, Any]) -> dict[str, Any]:
     return result
 
 
+def is_plain_object(value: Any) -> bool:
+    return isinstance(value, dict)
+
+
+def merge_named_items(existing: Any, incoming: Any, key: str, sort_by_date: bool) -> list[dict[str, Any]]:
+    items: dict[str, dict[str, Any]] = {}
+
+    def add(item: Any) -> None:
+        if not is_plain_object(item):
+            return
+        identity = str(item.get(key) or item.get("label") or item.get("file") or item.get("date") or json.dumps(item, ensure_ascii=False, sort_keys=True))
+        items[identity] = item
+
+    if isinstance(existing, list):
+        for item in existing:
+            add(item)
+    if isinstance(incoming, list):
+        for item in incoming:
+            add(item)
+    result = list(items.values())
+    if sort_by_date:
+        result.sort(key=lambda item: str(item.get("date", "")), reverse=True)
+    return result
+
+
+def merge_tool_item(existing: Any, incoming: Any) -> Any:
+    if not is_plain_object(existing) or not is_plain_object(incoming):
+        return incoming
+    result = copy.deepcopy(existing)
+    for key, value in incoming.items():
+        if value is None:
+            continue
+        if key in ("changelog", "downloadVersions"):
+            result[key] = merge_named_items(existing.get(key), value, "version", True)
+        elif key == "downloads":
+            result[key] = merge_named_items(existing.get(key), value, "label", False)
+        elif key == "altstore" and is_plain_object(value):
+            result["altstore"] = merge_tool_item(existing.get("altstore", {}), value)
+            if isinstance(value.get("versions"), list):
+                result["altstore"]["versions"] = merge_named_items(existing.get("altstore", {}).get("versions"), value["versions"], "version", True)
+        elif is_plain_object(value) and is_plain_object(existing.get(key)):
+            result[key] = merge_tool_item(existing[key], value)
+        else:
+            result[key] = copy.deepcopy(value)
+    if existing.get("kind") == "altstore" or incoming.get("kind") == "altstore":
+        incoming_news = incoming.get("sourceNews") if isinstance(incoming.get("sourceNews"), list) else []
+        existing_news = existing.get("sourceNews") if isinstance(existing.get("sourceNews"), list) else []
+        news = incoming_news or existing_news
+        if news:
+            result["sourceNews"] = copy.deepcopy(news)
+            if is_plain_object(result.get("altstoreSource")):
+                result["altstoreSource"]["news"] = copy.deepcopy(news)
+    return result
+
+
 def normalize_payload(value: Any) -> Any:
     if isinstance(value, dict) and isinstance(value.get("apps"), list):
         return [proxy_tool_item(item) for item in normalize_altstore(value)]
@@ -239,7 +294,8 @@ def main() -> int:
             continue
         source_comment_ids.append(str(comment.get("id")))
         for item in tools:
-            merged[str(item["id"])] = item
+            tool_id = str(item["id"])
+            merged[tool_id] = merge_tool_item(merged.get(tool_id), item)
     if not merged:
         raise RuntimeError("GitHub TOOLS_LIST 评论中没有通过校验的完整 JSON 工具数组、AltStore 软件源或软件源地址")
     tools = list(merged.values())

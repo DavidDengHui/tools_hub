@@ -208,6 +208,54 @@
     return null;
   }
 
+  function isPlainObject(value) {
+    return value && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function mergeNamedItems(existing, incoming, key, sortByDate) {
+    const items = new Map();
+    function add(item) {
+      if (!isPlainObject(item)) return;
+      const identity = String(item[key] || item.label || item.file || item.date || JSON.stringify(item));
+      items.set(identity, item);
+    }
+    if (Array.isArray(existing)) existing.forEach(add);
+    if (Array.isArray(incoming)) incoming.forEach(add);
+    const result = Array.from(items.values());
+    if (sortByDate) result.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+    return result;
+  }
+
+  function mergeToolItem(existing, incoming) {
+    if (!isPlainObject(existing) || !isPlainObject(incoming)) return incoming;
+    const result = { ...existing };
+    Object.keys(incoming).forEach(function (key) {
+      const value = incoming[key];
+      if (value === undefined) return;
+      if (key === "changelog" || key === "downloadVersions") {
+        result[key] = mergeNamedItems(existing[key], value, "version", true);
+      } else if (key === "downloads") {
+        result[key] = mergeNamedItems(existing[key], value, "label", false);
+      } else if (key === "altstore" && isPlainObject(value)) {
+        result.altstore = mergeToolItem(existing.altstore || {}, value);
+        if (Array.isArray(value.versions)) result.altstore.versions = mergeNamedItems(existing.altstore && existing.altstore.versions, value.versions, "version", true);
+      } else if (isPlainObject(value) && isPlainObject(existing[key])) {
+        result[key] = mergeToolItem(existing[key], value);
+      } else {
+        result[key] = value;
+      }
+    });
+    if (existing.kind === "altstore" || incoming.kind === "altstore") {
+      const incomingNews = Array.isArray(incoming.sourceNews) ? incoming.sourceNews : [];
+      const news = incomingNews.length ? incomingNews : (Array.isArray(existing.sourceNews) ? existing.sourceNews : []);
+      if (news.length) {
+        result.sourceNews = news;
+        if (isPlainObject(result.altstoreSource)) result.altstoreSource = { ...result.altstoreSource, news: news };
+      }
+    }
+    return result;
+  }
+
   async function toolsFromComments(comments) {
     const merged = new Map();
     for (const comment of comments) {
@@ -224,7 +272,10 @@
       const tools = normalizePayload(payload);
       if (!tools) continue;
       for (const item of tools) {
-        if (item && item.id) merged.set(String(item.id), item);
+        if (item && item.id) {
+          const id = String(item.id);
+          merged.set(id, mergeToolItem(merged.get(id), item));
+        }
       }
     }
     if (!merged.size) throw new Error("TOOLS_LIST 评论中还没有可识别的工具 JSON 或 AltStore 软件源地址");

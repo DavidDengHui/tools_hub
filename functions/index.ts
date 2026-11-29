@@ -1,26 +1,28 @@
-import { storage } from "./_qoder/storage.mjs";
-
 const ISSUE_COMMENTS_URL = "https://cdn.gh-proxy.org/https://api.github.com/repos/DavidDengHui/tools_hub/issues/1/comments?per_page=100";
 const downloads = {
   "hg5382a-windows-1.1.0": {
-    parts: ["downloads/hg5382a/1.1.0/windows.part1"],
+    url: "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.1.0/HG5382A.Compact-1.1.0.exe",
     filename: "HG5382A.Compact-1.1.0.exe",
-    contentType: "application/vnd.microsoft.portable-executable"
+    contentType: "application/vnd.microsoft.portable-executable",
+    size: 2819584
   },
   "hg5382a-unix-1.1.0": {
-    parts: ["downloads/hg5382a/1.1.0/unix.sh"],
+    url: "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.1.0/HG5382A_ConfigTool-1.1.0.sh",
     filename: "HG5382A_ConfigTool-1.1.0.sh",
-    contentType: "application/x-sh"
+    contentType: "application/x-sh",
+    size: 2630249
   },
   "hg5382a-windows-1.0.0": {
-    parts: ["downloads/hg5382a/1.0.0/windows.part1", "downloads/hg5382a/1.0.0/windows.part2", "downloads/hg5382a/1.0.0/windows.part3"],
+    url: "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.0.0/HG5382A_ConfigTool-1.0.0.exe",
     filename: "HG5382A_ConfigTool-1.0.0.exe",
-    contentType: "application/vnd.microsoft.portable-executable"
+    contentType: "application/vnd.microsoft.portable-executable",
+    size: 18552837
   },
   "hg5382a-unix-1.0.0": {
-    parts: ["downloads/hg5382a/1.0.0/unix.sh"],
+    url: "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.0.0/HG5382A_ConfigTool-1.0.0.sh",
     filename: "HG5382A_ConfigTool-1.0.0.sh",
-    contentType: "application/x-sh"
+    contentType: "application/x-sh",
+    size: 2604109
   }
 };
 
@@ -200,6 +202,54 @@ function normalizePayload(value) {
   return null;
 }
 
+function isPlainObject(value) {
+  return value && typeof value === "object" && !Array.isArray(value);
+}
+
+function mergeNamedItems(existing, incoming, key, sortByDate) {
+  const items = new Map();
+  function add(item) {
+    if (!isPlainObject(item)) return;
+    const identity = String(item[key] || item.label || item.file || item.date || JSON.stringify(item));
+    items.set(identity, item);
+  }
+  if (Array.isArray(existing)) existing.forEach(add);
+  if (Array.isArray(incoming)) incoming.forEach(add);
+  const result = Array.from(items.values());
+  if (sortByDate) result.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
+  return result;
+}
+
+function mergeToolItem(existing, incoming) {
+  if (!isPlainObject(existing) || !isPlainObject(incoming)) return incoming;
+  const result = { ...existing };
+  Object.keys(incoming).forEach(function (key) {
+    const value = incoming[key];
+    if (value === undefined) return;
+    if (key === "changelog" || key === "downloadVersions") {
+      result[key] = mergeNamedItems(existing[key], value, "version", true);
+    } else if (key === "downloads") {
+      result[key] = mergeNamedItems(existing[key], value, "label", false);
+    } else if (key === "altstore" && isPlainObject(value)) {
+      result.altstore = mergeToolItem(existing.altstore || {}, value);
+      if (Array.isArray(value.versions)) result.altstore.versions = mergeNamedItems(existing.altstore && existing.altstore.versions, value.versions, "version", true);
+    } else if (isPlainObject(value) && isPlainObject(existing[key])) {
+      result[key] = mergeToolItem(existing[key], value);
+    } else {
+      result[key] = value;
+    }
+  });
+  if (existing.kind === "altstore" || incoming.kind === "altstore") {
+    const incomingNews = Array.isArray(incoming.sourceNews) ? incoming.sourceNews : [];
+    const news = incomingNews.length ? incomingNews : (Array.isArray(existing.sourceNews) ? existing.sourceNews : []);
+    if (news.length) {
+      result.sourceNews = news;
+      if (isPlainObject(result.altstoreSource)) result.altstoreSource = { ...result.altstoreSource, news: news };
+    }
+  }
+  return result;
+}
+
 async function fetchTools() {
   const response = await fetch(ISSUE_COMMENTS_URL, { cache: "no-store" });
   if (!response.ok) throw new Error("github_unavailable");
@@ -221,7 +271,10 @@ async function fetchTools() {
     const tools = normalizePayload(payload);
     if (!tools) continue;
     for (const item of tools) {
-      if (item && item.id) merged.set(String(item.id), item);
+      if (item && item.id) {
+        const id = String(item.id);
+        merged.set(id, mergeToolItem(merged.get(id), item));
+      }
     }
   }
   if (!merged.size) throw new Error("tools_not_found");
@@ -360,26 +413,13 @@ Deno.serve(async function (request) {
   const item = downloads[key];
   if (!item) return notFound();
 
-  try {
-    const buffers = [];
-    let total = 0;
-    for (const part of item.parts) {
-      const response = await storage.download(part);
-      if (!response.ok) throw new Error("storage_download_failed");
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      buffers.push(bytes);
-      total += bytes.byteLength;
-    }
-    const headers = new Headers({
-      "content-type": item.contentType,
-      "content-disposition": `attachment; filename="${item.filename}"`,
-      "content-length": String(total),
-      "cache-control": "public, max-age=3600",
-      "x-content-type-options": "nosniff"
-    });
-    if (request.method === "HEAD") return new Response(null, { headers });
-    return new Response(new Blob(buffers).stream(), { headers });
-  } catch (_error) {
-    return new Response("Download temporarily unavailable", { status: 503, headers: { "cache-control": "no-store" } });
-  }
+  const headers = new Headers({
+    "content-type": item.contentType,
+    "content-disposition": `attachment; filename="${item.filename}"`,
+    "content-length": String(item.size),
+    "cache-control": "public, max-age=3600",
+    "x-content-type-options": "nosniff",
+    "location": item.url
+  });
+  return new Response(null, { status: 302, headers });
 });

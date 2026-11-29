@@ -19,13 +19,13 @@
       {
         "label": "Windows 版",
         "detail": "原生单文件 EXE · 双击运行",
-        "file": "/functions/v1/app/download?file=hg5382a-windows-1.1.0",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.1.0/HG5382A.Compact-1.1.0.exe",
         "size": "2.7 MB"
       },
       {
         "label": "macOS / Linux 版",
         "detail": "自解压 Shell · 自动准备依赖",
-        "file": "/functions/v1/app/download?file=hg5382a-unix-1.1.0",
+        "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.1.0/HG5382A_ConfigTool-1.1.0.sh",
         "size": "2.5 MB"
       }
     ],
@@ -88,13 +88,13 @@
           {
             "label": "Windows 版",
             "detail": "原生单文件 EXE · 双击运行",
-            "file": "/functions/v1/app/download?file=hg5382a-windows-1.1.0",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.1.0/HG5382A.Compact-1.1.0.exe",
             "size": "2.7 MB"
           },
           {
             "label": "macOS / Linux 版",
             "detail": "自解压 Shell · 自动准备依赖",
-            "file": "/functions/v1/app/download?file=hg5382a-unix-1.1.0",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.1.0/HG5382A_ConfigTool-1.1.0.sh",
             "size": "2.5 MB"
           }
         ]
@@ -106,13 +106,13 @@
           {
             "label": "Windows 版",
             "detail": "历史 1.0.0 · PyInstaller 单文件",
-            "file": "/functions/v1/app/download?file=hg5382a-windows-1.0.0",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.0.0/HG5382A_ConfigTool-1.0.0.exe",
             "size": "17.7 MB"
           },
           {
             "label": "macOS / Linux 版",
             "detail": "历史 1.0.0 · 自解压 Shell",
-            "file": "/functions/v1/app/download?file=hg5382a-unix-1.0.0",
+            "file": "https://cdn.gh-proxy.org/https://github.com/DavidDengHui/HG5382A-Compact/releases/download/v1.0.0/HG5382A_ConfigTool-1.0.0.sh",
             "size": "2.5 MB"
           }
         ]

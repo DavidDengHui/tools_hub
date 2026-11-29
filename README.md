@@ -58,7 +58,9 @@ python3 -m http.server 4173 --directory dist
 
 - 每条评论必须是**完整 JSON**，建议放在 `json` 代码块中。
 - 也可以直接粘贴一个 **HTTPS AltStore 软件源或工具 JSON 地址**，网站会自动拉取并解析其中的 `apps`、`versions` 或工具数组。
-- 多条有效评论会合并；同一个 `id` 以较新的评论为准。
+- 多条有效评论会合并；同一个 `id` 支持后续评论**增量更新**，无需重复提交完整工具资料。
+- 增量评论可只写 `id` 和需要变化的字段；`changelog`、`downloadVersions` 按 `version` 合并，`downloads` 按 `label` 或 `file` 合并，其余字段由较新评论覆盖。
+- AltStore 的 `news` 采用最近一条包含非空 `news` 内容的评论；后续评论未填写 news 时不会清空旧 news。
 - 普通工具数组合并进入工具列表，不会删除其他评论里的工具。
 - AltStore 软件源会展开成多个 App，并合并进同一工具库。
 - 无效 JSON 会被忽略，不会破坏线上页面。
