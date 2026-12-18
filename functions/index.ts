@@ -154,7 +154,7 @@ function normalizeAltStore(source) {
       iconURL: app.iconURL || source.iconURL || "",
       developerName: String(app.developerName || ""),
       minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
-      permissions: app.permissions || [],
+      permissions: Array.isArray(app.permissions) ? app.permissions : (Array.isArray(app.appPermissions) ? app.appPermissions : []),
       sourceName: String(source.name || "AltStore 软件源"),
       sourceDescription: String(source.description || ""),
       sourceWebsite: String(source.website || ""),
@@ -190,6 +190,16 @@ function formatSize(value) {
   if (!Number.isFinite(bytes) || bytes <= 0) return String(value);
   if (bytes >= 1024 * 1024) return (bytes / (1024 * 1024)).toFixed(bytes >= 10 * 1024 * 1024 ? 0 : 1) + " MB";
   return Math.max(1, Math.round(bytes / 1024)) + " KB";
+}
+
+function normalizeAppPermissions(value) {
+  if (!isPlainObject(value)) return {};
+  const copy = { ...value };
+  copy.entitlements = Array.isArray(value.entitlements) ? value.entitlements.filter(function (item) {
+    return typeof item === "string" && item.trim().length > 0;
+  }) : [];
+  copy.privacy = isPlainObject(value.privacy) ? { ...value.privacy } : {};
+  return copy;
 }
 
 function normalizePayload(value) {
@@ -318,10 +328,18 @@ function altstoreApp(item) {
     tintColor: String(app.tintColor || item.accent || "#2563eb"),
     category: String(app.category || "utilities"),
     localizedDescription: String(app.localizedDescription || app.description || item.description || ""),
-    appPermissions: Array.isArray(app.appPermissions) ? app.appPermissions : (Array.isArray(item.permissions) ? item.permissions : []),
+    appPermissions: normalizeAppPermissions(app.appPermissions),
     minOSVersion: String(app.minOSVersion || item.minOSVersion || ""),
     versions: Array.isArray(app.versions) ? app.versions.map(function (version) {
-      return { ...version, downloadURL: proxyGithubUrl(version.downloadURL) };
+      const normalized = { ...version };
+      delete normalized.permissions;
+      if (normalized.buildVersion === undefined || normalized.buildVersion === null) {
+        normalized.buildVersion = String(version.version || "");
+      } else {
+        normalized.buildVersion = String(normalized.buildVersion);
+      }
+      normalized.downloadURL = proxyGithubUrl(version.downloadURL);
+      return normalized;
     }) : []
   };
 }
