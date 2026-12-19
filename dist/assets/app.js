@@ -119,6 +119,8 @@
       const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
       versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
       const latest = versions[0] || {};
+      const latestFormal = versions.find(function (version) { return !isBetaVersion(version); }) || {};
+      const showcase = latestFormal.version ? latestFormal : latest;
       const id = String(app.identifier || app.bundleIdentifier || app.name || "").trim();
       const licenseNotes = versions.map(function (version) {
         return [version.requiresLicense ? "需要授权" : "", version.trialNote || ""].filter(Boolean).join("；");
@@ -128,15 +130,15 @@
         name: String(app.name || id),
         shortName: String(app.name || id),
         category: "AltStore 软件源",
-        tagline: String(app.subtitle || latest.tagline || source.subtitle || "来自 AltStore 软件源"),
-        description: String(latest.localizedDescription || latest.description || app.localizedDescription || app.description || source.description || source.subtitle || ""),
-        version: String(latest.version || ""),
-        updated: String(latest.date || ""),
+        tagline: String(app.subtitle || showcase.tagline || source.subtitle || "来自 AltStore 软件源"),
+        description: String(showcase.localizedDescription || showcase.description || app.localizedDescription || app.description || source.description || source.subtitle || ""),
+        version: String(showcase.version || ""),
+        updated: String(showcase.date || ""),
         platforms: ["iOS", "iPadOS"],
         accent: String(app.tintColor || source.tintColor || "#2563eb"),
         iconURL: app.iconURL || source.iconURL || "",
         developerName: String(app.developerName || ""),
-        minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
+        minOSVersion: String(showcase.minOSVersion || app.minOSVersion || ""),
         permissions: app.permissions || [],
         sourceName: String(source.name || "AltStore 软件源"),
         sourceDescription: String(source.description || ""),
@@ -145,22 +147,24 @@
         kind: "altstore",
         altstore: app,
         altstoreSource: source,
-        downloads: latest.downloadURL ? [{
-          label: "下载 v" + String(latest.version || "最新版"),
-          detail: [formatSize(latest.size), latest.minOSVersion ? "最低 " + latest.minOSVersion : "", latest.buildVersion ? "Build " + latest.buildVersion : ""].filter(Boolean).join(" · "),
-          file: latest.downloadURL,
-          size: formatSize(latest.size)
+        downloads: showcase.downloadURL ? [{
+          label: "下载 v" + String(showcase.version || "最新版"),
+          detail: [formatSize(showcase.size), showcase.minOSVersion ? "最低 " + showcase.minOSVersion : "", showcase.buildVersion ? "Build " + showcase.buildVersion : ""].filter(Boolean).join(" · "),
+          file: showcase.downloadURL,
+          size: formatSize(showcase.size)
         }] : [],
         features: [],
         steps: ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
-        requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源", licenseNotes[0] || ""].filter(Boolean),
+        requirements: [showcase.minOSVersion ? "最低系统版本：" + showcase.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源", licenseNotes[0] || ""].filter(Boolean),
         changelog: versions.map(function (version, index) {
-          const meta = [version.buildVersion ? "Build " + version.buildVersion : "", version.systemImage || "", version.requiresLicense ? "需要授权" : "免费版", version.trialNote || ""].filter(Boolean).join(" · ");
+          const stage = isBetaVersion(version) ? "测试版" : "正式版";
+          const meta = [stage, version.buildVersion ? "Build " + version.buildVersion : "", version.systemImage || "", version.requiresLicense ? "需要授权" : "免费版", version.trialNote || ""].filter(Boolean).join(" · ");
           return {
             version: version.version || "",
             date: version.date || "",
             text: version.localizedDescription || version.description || version.releaseNotes || "",
             meta: meta,
+            stage: isBetaVersion(version) ? "beta" : "formal",
             licenseNote: index === 0 ? licenseNotes[index] : ""
           };
         })
@@ -499,6 +503,21 @@
     return String(value || "").slice(0, 10);
   }
 
+  function isBetaVersion(version) {
+    const value = version && typeof version === "object" ? version.version : version;
+    const text = String(value || "");
+    return /(?:^|[-._])beta(?:[.\-_]|$)/i.test(text) || Boolean(version && typeof version === "object" && (version.prerelease === true || version.channel === "beta"));
+  }
+
+  function splitAltstoreVersions(versions) {
+    const formal = [];
+    const beta = [];
+    versions.forEach(function (version) {
+      if (isBetaVersion(version)) beta.push(version); else formal.push(version);
+    });
+    return { formal: formal, beta: beta };
+  }
+
   function altstoreVersions(item) {
     const versions = item.altstore && Array.isArray(item.altstore.versions) ? item.altstore.versions.slice() : [];
     versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
@@ -514,49 +533,70 @@
     return [size, minOS, build, license, trial].filter(Boolean).join(" · ");
   }
 
-  function altstoreDownloadPanel(item) {
-    const versions = altstoreVersions(item);
-    const selectedIndex = versions.findIndex(function (version) { return version.downloadURL; });
-    if (selectedIndex < 0) {
-      return '<aside class="download-panel"><div class="download-panel-head"><span class="feature-icon">' + icons.shield + '</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div><h2>暂无可用下载</h2><p class="download-note">该软件源暂未提供可下载的安装包。</p></aside>';
-    }
-    const options = versions.map(function (version, index) {
-      const date = shortDate(version.date);
-      const size = formatSize(version.size);
-      return '<option value="' + index + '"' + (version.downloadURL ? "" : " disabled") + '>v' + escapeHtml(version.version || "未知版本") + (date ? " · " + escapeHtml(date) : "") + (size ? " · " + escapeHtml(size) : "") + "</option>";
-    }).join("");
-    const selected = versions[selectedIndex];
+  function altstoreVersionDownloadButton(version, primary) {
+    if (!version || !version.downloadURL) return "";
     return (
-      '<aside class="download-panel">' +
-        '<div class="download-panel-head"><span class="feature-icon">' + icons.shield + '</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div>' +
-        "<h2>选择版本</h2>" +
-        '<label class="version-select-label" for="version-select">历史版本</label>' +
-        '<select class="version-select" id="version-select">' + options + "</select>" +
-        '<a class="download-button primary version-download" id="version-download" href="' + safeUrl(selected.downloadURL) + '" download>' +
-          '<span class="download-icon">' + icons.download + "</span>" +
-          '<span class="download-copy"><strong id="version-download-label">下载 v' + escapeHtml(selected.version || "最新版") + '</strong><small id="version-download-detail">' + escapeHtml(versionSummary(selected)) + "</small></span>" +
-          '<span class="download-arrow">' + icons.arrow + "</span>" +
-        "</a>" +
-        '<p class="download-note">可选择任意历史版本。安装前请确认设备型号与系统版本。</p>' +
-      "</aside>"
+      '<a class="download-button' + (primary ? " primary" : " beta-button") + '" href="' + safeUrl(version.downloadURL) + '" download>' +
+        '<span class="download-icon">' + icons.download + "</span>" +
+        '<span class="download-copy"><strong>下载 v' + escapeHtml(version.version || "最新版") + '</strong><small>' + escapeHtml(versionSummary(version)) + "</small></span>" +
+        '<span class="download-arrow">' + icons.arrow + "</span>" +
+      "</a>"
     );
   }
 
-  function setupAltstoreVersionPicker(item) {
-    if (item.kind !== "altstore") return;
-    const select = document.querySelector("#version-select");
-    const button = document.querySelector("#version-download");
-    const label = document.querySelector("#version-download-label");
-    const detail = document.querySelector("#version-download-detail");
-    if (!select || !button || !label || !detail) return;
+  function altstoreHistoryList(versions, isBeta) {
+    if (!versions.length) return "";
+    const rows = versions.map(function (version) {
+      const date = shortDate(version.date);
+      const size = formatSize(version.size);
+      const meta = [date, size, version.buildVersion ? "Build " + version.buildVersion : ""].filter(Boolean).join(" · ");
+      const action = version.downloadURL
+        ? '<a class="history-download" href="' + safeUrl(version.downloadURL) + '" download>下载</a>'
+        : '<span class="history-download disabled">无包</span>';
+      return (
+        '<li class="history-item">' +
+          '<div class="history-copy"><strong>v' + escapeHtml(version.version || "未知版本") + '</strong><small>' + escapeHtml(meta) + "</small></div>" +
+          action +
+        "</li>"
+      );
+    }).join("");
+    return (
+      '<details class="version-history"' + (isBeta ? "" : " open") + '>' +
+        "<summary><span>" + (isBeta ? "测试版历史" : "正式版历史") + '</span><span class="history-count">' + versions.length + "</span></summary>" +
+        '<ul class="history-list">' + rows + "</ul>" +
+      "</details>"
+    );
+  }
+
+  function altstoreDownloadPanel(item) {
     const versions = altstoreVersions(item);
-    select.addEventListener("change", function () {
-      const version = versions[Number(select.value)];
-      if (!version || !version.downloadURL) return;
-      button.href = safeUrl(version.downloadURL);
-      label.textContent = "下载 v" + String(version.version || "最新版");
-      detail.textContent = versionSummary(version);
-    });
+    if (!versions.some(function (version) { return version.downloadURL; })) {
+      return '<aside class="download-panel"><div class="download-panel-head"><span class="feature-icon">' + icons.shield + '</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div><h2>暂无可用下载</h2><p class="download-note">该软件源暂未提供可下载的安装包。</p></aside>';
+    }
+    const groups = splitAltstoreVersions(versions);
+    const latestFormal = groups.formal.find(function (version) { return version.downloadURL; }) || null;
+    const latestBeta = groups.beta.find(function (version) { return version.downloadURL; }) || null;
+    const formalSection =
+      '<section class="download-channel formal-channel">' +
+        '<div class="channel-head"><span class="channel-badge formal">正式版</span><small>' + (latestFormal ? "最新 v" + escapeHtml(latestFormal.version || "—") : "暂未发布") + "</small></div>" +
+        (latestFormal ? altstoreVersionDownloadButton(latestFormal, true) : '<p class="download-note">暂未提供正式版安装包。</p>') +
+        altstoreHistoryList(groups.formal, false) +
+      "</section>";
+    const betaSection = groups.beta.length
+      ? '<section class="download-channel beta-channel">' +
+          '<div class="channel-head"><span class="channel-badge beta">测试版</span><small>' + (latestBeta ? "最新 v" + escapeHtml(latestBeta.version || "—") : "暂未发布") + "</small></div>" +
+          (latestBeta ? altstoreVersionDownloadButton(latestBeta, !latestFormal) : '<p class="download-note">暂未提供测试版安装包。</p>') +
+          altstoreHistoryList(groups.beta, true) +
+        "</section>"
+      : "";
+    return (
+      '<aside class="download-panel">' +
+        '<div class="download-panel-head"><span class="feature-icon">' + icons.shield + '</span><div><strong>安全下载</strong><small>官方发布文件</small></div></div>' +
+        "<h2>正式版 / 测试版</h2>" +
+        formalSection + betaSection +
+        '<p class="download-note">正式版为稳定发布；测试版包含实验功能，可能不稳定。历史列表可直接选择对应版本下载。</p>' +
+      "</aside>"
+    );
   }
 
   function setupSubscriptionCopy() {
@@ -602,9 +642,12 @@
   function changelogTimeline(entries) {
     if (!Array.isArray(entries) || !entries.length) return "";
     return '<div class="changelog-timeline">' + entries.map(function (entry) {
+      const stageBadge = entry.stage === "beta"
+        ? '<span class="stage-pill beta">测试版</span>'
+        : (entry.stage === "formal" ? '<span class="stage-pill formal">正式版</span>' : "");
       return (
         '<details class="changelog-item">' +
-          '<summary><span class="timeline-dot" aria-hidden="true"></span><strong>v' + escapeHtml(entry.version || "—") + '</strong><time>' + escapeHtml(shortDate(entry.date)) + '</time><span class="changelog-toggle" aria-hidden="true"></span></summary>' +
+          '<summary><span class="timeline-dot" aria-hidden="true"></span><strong>v' + escapeHtml(entry.version || "—") + stageBadge + '</strong><time>' + escapeHtml(shortDate(entry.date)) + '</time><span class="changelog-toggle" aria-hidden="true"></span></summary>' +
           '<div class="changelog-body">' +
             (entry.meta ? '<div class="changelog-meta">' + escapeHtml(entry.meta) + "</div>" : "") +
             '<div class="changelog-description description-content">' + formatDescription(entry.text) + "</div>" +
@@ -623,6 +666,9 @@
           return "<li>" + escapeHtml(label || JSON.stringify(permission)) + "</li>";
         }).join("")
       : "";
+    const groups = splitAltstoreVersions(altstoreVersions(item));
+    const formalLatest = groups.formal.find(function (version) { return version.downloadURL; }) || groups.formal[0] || null;
+    const betaLatest = groups.beta.find(function (version) { return version.downloadURL; }) || groups.beta[0] || null;
     const news = Array.isArray(item.sourceNews)
       ? item.sourceNews.map(function (entry) {
           return '<article class="source-news-item"><strong>' + escapeHtml(entry.title || "") + "</strong><time>" + escapeHtml(entry.date || "") + "</time><p>" + escapeHtml(entry.caption || "") + "</p></article>";
@@ -640,7 +686,8 @@
         '<div class="source-facts">' +
           (item.developerName ? "<div><span>开发者</span><strong>" + escapeHtml(item.developerName) + "</strong></div>" : "") +
           (item.minOSVersion ? "<div><span>最低系统</span><strong>" + escapeHtml(item.minOSVersion) + "</strong></div>" : "") +
-          "<div><span>当前版本</span><strong>v" + escapeHtml(item.version || "—") + "</strong></div>" +
+          (formalLatest ? "<div><span>正式版</span><strong>v" + escapeHtml(formalLatest.version || "—") + "</strong></div>" : "") +
+          (betaLatest ? "<div><span>测试版</span><strong>v" + escapeHtml(betaLatest.version || "—") + "</strong></div>" : "") +
         "</div>" +
         (permissions ? '<h3>权限说明</h3><ul class="permission-list">' + permissions + "</ul>" : "") +
         (news ? '<h3>软件源动态</h3><div class="source-news">' + news + "</div>" : "") +
@@ -699,7 +746,6 @@
               '<p class="download-note">下载前请确认设备型号与系统版本。工具仅供自有或获授权设备使用。</p>' +
             "</aside>")) +
         "</div>";
-      setupAltstoreVersionPicker(item);
       setupVersionedDownloads(item);
     } catch (error) {
       root.innerHTML = '<div class="empty-state"><h1>详情加载失败</h1><p>' + escapeHtml(error.message) + "</p></div>";

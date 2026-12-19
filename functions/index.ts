@@ -130,12 +130,20 @@ async function fetchSourcePayload(url) {
   throw lastError || new Error("source_unavailable");
 }
 
+function isBetaVersion(version) {
+  const value = version && typeof version === "object" ? version.version : version;
+  const text = String(value || "");
+  return /(?:^|[-._])beta(?:[.\-_]|$)/i.test(text) || Boolean(version && typeof version === "object" && (version.prerelease === true || version.channel === "beta"));
+}
+
 function normalizeAltStore(source) {
   if (!source || !Array.isArray(source.apps)) return null;
   return source.apps.map(function (app) {
     const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
     versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
     const latest = versions[0] || {};
+    const latestFormal = versions.find(function (version) { return !isBetaVersion(version); }) || {};
+    const showcase = latestFormal.version ? latestFormal : latest;
     const id = String(app.identifier || app.bundleIdentifier || app.name || "").trim();
     const licenseNotes = versions.map(function (version) {
       return [version.requiresLicense ? "需要授权" : "", version.trialNote || ""].filter(Boolean).join("；");
@@ -145,15 +153,15 @@ function normalizeAltStore(source) {
       name: String(app.name || id),
       shortName: String(app.name || id),
       category: "AltStore 软件源",
-      tagline: String(app.subtitle || latest.tagline || source.subtitle || "来自 AltStore 软件源"),
-      description: String(latest.localizedDescription || latest.description || app.localizedDescription || app.description || source.description || source.subtitle || ""),
-      version: String(latest.version || ""),
-      updated: String(latest.date || ""),
+      tagline: String(app.subtitle || showcase.tagline || source.subtitle || "来自 AltStore 软件源"),
+      description: String(showcase.localizedDescription || showcase.description || app.localizedDescription || app.description || source.description || source.subtitle || ""),
+      version: String(showcase.version || ""),
+      updated: String(showcase.date || ""),
       platforms: ["iOS", "iPadOS"],
       accent: String(app.tintColor || source.tintColor || "#2563eb"),
       iconURL: app.iconURL || source.iconURL || "",
       developerName: String(app.developerName || ""),
-      minOSVersion: String(latest.minOSVersion || app.minOSVersion || ""),
+      minOSVersion: String(showcase.minOSVersion || app.minOSVersion || ""),
       permissions: Array.isArray(app.permissions) ? app.permissions : (Array.isArray(app.appPermissions) ? app.appPermissions : []),
       sourceName: String(source.name || "AltStore 软件源"),
       sourceDescription: String(source.description || ""),
@@ -162,22 +170,24 @@ function normalizeAltStore(source) {
       kind: "altstore",
       altstore: app,
       altstoreSource: source,
-      downloads: latest.downloadURL ? [{
-        label: "下载 v" + String(latest.version || "最新版"),
-        detail: [latest.size ? formatSize(latest.size) : "", latest.minOSVersion ? "最低 " + latest.minOSVersion : "", latest.buildVersion ? "Build " + latest.buildVersion : ""].filter(Boolean).join(" · "),
-        file: latest.downloadURL,
-        size: formatSize(latest.size)
+      downloads: showcase.downloadURL ? [{
+        label: "下载 v" + String(showcase.version || "最新版"),
+        detail: [showcase.size ? formatSize(showcase.size) : "", showcase.minOSVersion ? "最低 " + showcase.minOSVersion : "", showcase.buildVersion ? "Build " + showcase.buildVersion : ""].filter(Boolean).join(" · "),
+        file: showcase.downloadURL,
+        size: formatSize(showcase.size)
       }] : [],
       features: [],
       steps: ["在 AltStore 中添加该软件源。", "选择此应用并下载最新版本。"],
-      requirements: [latest.minOSVersion ? "最低系统版本：" + latest.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源", licenseNotes[0] || ""].filter(Boolean),
+      requirements: [showcase.minOSVersion ? "最低系统版本：" + showcase.minOSVersion : "支持 AltStore 的 iOS/iPadOS 设备", app.developerName ? "开发者：" + app.developerName : "AltStore 软件源", licenseNotes[0] || ""].filter(Boolean),
       changelog: versions.map(function (version) {
-        const meta = [version.buildVersion ? "Build " + version.buildVersion : "", version.systemImage || "", version.requiresLicense ? "需要授权" : "免费版", version.trialNote || ""].filter(Boolean).join(" · ");
+        const stage = isBetaVersion(version) ? "测试版" : "正式版";
+        const meta = [stage, version.buildVersion ? "Build " + version.buildVersion : "", version.systemImage || "", version.requiresLicense ? "需要授权" : "免费版", version.trialNote || ""].filter(Boolean).join(" · ");
         return {
           version: version.version || "",
           date: version.date || "",
           text: version.localizedDescription || version.description || version.releaseNotes || "",
-          meta: meta
+          meta: meta,
+          stage: isBetaVersion(version) ? "beta" : "formal"
         };
       })
     };
