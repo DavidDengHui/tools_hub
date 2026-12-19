@@ -113,10 +113,24 @@
     return null;
   }
 
+  function altstoreVersionListFromApp(app) {
+    const versions = new Map();
+    function add(version) {
+      if (isPlainObject(version) && version.version) versions.set(String(version.version), version);
+    }
+    if (app && Array.isArray(app.versions)) app.versions.forEach(add);
+    if (app && Array.isArray(app.releaseTracks)) {
+      app.releaseTracks.forEach(function (track) {
+        if (isPlainObject(track) && Array.isArray(track.releases)) track.releases.forEach(add);
+      });
+    }
+    return Array.from(versions.values());
+  }
+
   function normalizeAltStore(source) {
     if (!source || !Array.isArray(source.apps)) return null;
     return source.apps.map(function (app) {
-      const versions = Array.isArray(app.versions) ? app.versions.slice() : [];
+      const versions = altstoreVersionListFromApp(app);
       versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
       const latest = versions[0] || {};
       const latestFormal = versions.find(function (version) { return !isBetaVersion(version); }) || {};
@@ -519,7 +533,7 @@
   }
 
   function altstoreVersions(item) {
-    const versions = item.altstore && Array.isArray(item.altstore.versions) ? item.altstore.versions.slice() : [];
+    const versions = altstoreVersionListFromApp(item.altstore || {});
     versions.sort(function (a, b) { return String(b.date || "").localeCompare(String(a.date || "")); });
     return versions;
   }
